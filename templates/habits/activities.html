@@ -1,0 +1,79 @@
+{% extends "layouts/app.html" %}
+{% load i18n %}
+{% block title %}{% trans "Activities" %}{% endblock %}
+{% block heading %}# {% trans "activities" %}{% endblock %}
+{% block subheading %}{% trans "What I track and what I aim for" %}{% endblock %}
+{% block main %}
+{% get_current_language as LANGUAGE_CODE %}
+<div class="stack">
+  <p class="hint">{% trans "Switch on what you want to track and set your own goal or limit for each activity. A switched-off activity disappears from your day and overview; its records stay." %}</p>
+
+  <details class="card add-activity"{% if is_activity_form_open %} open{% endif %}>
+    <summary>+ {% trans "New activity" %}</summary>
+    <form class="form" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add">
+      {{ activity_form.non_field_errors }}
+      <div class="two-fields">
+        <div class="field"><label for="{{ activity_form.name_cs.id_for_label }}">{{ activity_form.name_cs.label }} <span class="required">*</span></label>{{ activity_form.name_cs }}{{ activity_form.name_cs.errors }}</div>
+        <div class="field"><label for="{{ activity_form.name_en.id_for_label }}">{{ activity_form.name_en.label }}</label>{{ activity_form.name_en }}{{ activity_form.name_en.errors }}</div>
+      </div>
+      <div class="two-fields">
+        <div class="field"><label for="{{ activity_form.category.id_for_label }}">{{ activity_form.category.label }}</label>{{ activity_form.category }}{{ activity_form.category.errors }}</div>
+        <div class="field checkbox"><label>{{ activity_form.is_yes_no }} {{ activity_form.is_yes_no.label }}</label></div>
+      </div>
+      <div class="two-fields">
+        <div class="field"><label for="{{ activity_form.unit.id_for_label }}">{{ activity_form.unit.label }}</label>{{ activity_form.unit }}{{ activity_form.unit.errors }}</div>
+        <div class="field"><label for="{{ activity_form.step.id_for_label }}">{{ activity_form.step.label }}</label>{{ activity_form.step }}{{ activity_form.step.errors }}</div>
+      </div>
+      <p class="hint">{% trans "Everyone can use it: it's switched on for you and off for the others. Without an English name the Czech one is shown in English." %}</p>
+      <div><button class="btn primary" type="submit">{% trans "Add" %}</button></div>
+    </form>
+  </details>
+
+  {% for label, rows in categories %}
+    <section class="card">
+      <h2 class="card-title">{{ label }}</h2>
+      {% for row in rows %}
+        <div class="setting" id="activity-{{ row.activity.id }}">
+          <div class="name">
+            <b>{{ row.activity.name }}</b>
+            {% if LANGUAGE_CODE == 'cs' and row.activity.name_en %}<span class="hint">{{ row.activity.name_en }}</span>{% endif %}
+            {% if row.activity.paralympia_key %}<span class="tag mp" title="{% trans 'Syncs with Mr. Paralympia if you play there' %}">⇄ Mr. Paralympia</span>{% endif %}
+            {% if row.is_new %}<span class="tag new">{% trans "New" %}</span>{% endif %}
+            <small>{% trans "goal" %}: {{ row.goal|default_if_none:_("no goal") }}{% if row.is_paralympia %} · {% trans "during the challenge Mr. Paralympia's points instead" %}{% endif %}</small>
+          </div>
+          <details class="goal-edit"{% if row.is_goal_open %} open{% endif %}>
+            <summary class="btn">{% trans "Goal" %}</summary>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="goal">
+              <input type="hidden" name="activity" value="{{ row.activity.id }}">
+              <div class="goal-line">
+                {{ row.goal_form.direction }}
+                <span class="target">{{ row.goal_form.target }}{% if row.activity.is_yes_no %}×{% else %}{{ row.activity.unit }}{% endif %}</span>
+                {{ row.goal_form.period }}
+              </div>
+              {{ row.goal_form.target.errors }}
+              <p class="hint">{% trans "Valid from today; the days before keep the goal they had. A weekly or monthly goal counts the whole week or month: a sum, or the number of days for a tick." %}</p>
+              {% if row.history %}
+                <ul class="history">
+                  {% for goal in row.history %}<li>{% trans "from" %} {{ goal.valid_from|date:"j. n. Y" }}: {{ goal }}</li>{% endfor %}
+                  <li>{% trans "before" %}: {{ row.activity.default_goal }} ({% trans "default" %})</li>
+                </ul>
+              {% endif %}
+              <div><button class="btn primary" type="submit">{% trans "Save goal" %}</button></div>
+            </form>
+          </details>
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="track">
+            <input type="hidden" name="activity" value="{{ row.activity.id }}">
+            <button class="switch" type="submit" role="switch" aria-checked="{{ row.is_tracked|yesno:'true,false' }}" aria-label="{{ row.activity.name }}"{% if row.is_paralympia %} disabled title="{% trans 'Stays on while you play Mr. Paralympia' %}"{% endif %}></button>
+          </form>
+        </div>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "layouts/app.html" %}
+{% load i18n %}
+{% block title %}{% trans "Usage" %}{% endblock %}
+{% block heading %}⚙ {% trans "usage" %}{% endblock %}
+{% block subheading %}{% trans "Admin only" %}{% endblock %}
+{% block main %}
+<div class="stack">
+  <div class="kpis">
+    <div class="card kpi"><span>{% trans "Approved users" %}</span><b class="num">{{ user_count }}</b></div>
+    <div class="card kpi"><span>{% trans "Active today" %}</span><b class="num">{{ active_today }}</b></div>
+    <div class="card kpi"><span>{% trans "Active in the last 7 days" %}</span><b class="num">{{ active_last_week }}</b></div>
+    <div class="card kpi"><span>{% trans "Waiting for approval" %}</span><b class="num">{{ waiting|length }}</b></div>
+  </div>
+
+  <section class="card">
+    <h2 class="card-title">{% trans "People with a record, by day" %}<span class="hint">{% trans "last 30 days" %}</span></h2>
+    <div class="bars">
+      {% for day in daily_users %}<i style="height: {{ day.percent }}%" title="{{ day.date|date:'D j. n.' }}: {{ day.count }}"></i>{% endfor %}
+    </div>
+    <div class="bars-axis hint"><span>{{ daily_users.0.date|date:"j. n." }}</span><span>{% trans "today" %}</span></div>
+  </section>
+
+  {% if waiting %}
+    <section class="card">
+      <h2 class="card-title">{% trans "Waiting for approval" %}<a class="hint" href="{% url 'admin:accounts_user_changelist' %}?is_approved__exact=0">{% trans "Approve in Django admin" %}</a></h2>
+      <ul class="plain-list">
+        {% for waiting_user in waiting %}<li>{{ waiting_user.email }} <span class="hint">{{ waiting_user.date_joined|date:"j. n. Y H:i" }}</span></li>{% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  <section class="card">
+    <h2 class="card-title">{% trans "Users" %}<span class="hint">{% trans "read only; records are fixed in Django admin" %}</span></h2>
+    <div class="table-scroll flat">
+      <table class="list">
+        <thead><tr><th>{% trans "User" %}</th><th>{% trans "Last record" %}</th><th>{% trans "Days with a record (30)" %}</th><th>{% trans "Activities" %}</th><th>Mr. Paralympia</th><th></th></tr></thead>
+        <tbody>
+          {% for listed_user in users %}
+            <tr>
+              <td><b>{{ listed_user }}</b>{% if listed_user.get_full_name %}<br><span class="hint">{{ listed_user.email }}</span>{% endif %}</td>
+              <td>{{ listed_user.last_date|date:"j. n. Y"|default:"–" }}</td>
+              <td class="num">{{ listed_user.logged_days }}</td>
+              <td class="num">{{ listed_user.tracked_count }}</td>
+              <td>{% if listed_user.is_paralympia_player %}{% trans "plays" %}{% else %}–{% endif %}</td>
+              <td><a href="{% url 'user_overview' listed_user.id %}">{% trans "Overview" %}</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {% if user_activities %}
+    <section class="card">
+      <h2 class="card-title">{% trans "Activities added by users" %}</h2>
+      <ul class="plain-list">
+        {% for activity in user_activities %}
+          <li>
+            <a href="{% url 'admin:habits_activity_change' activity.id %}">{{ activity.name_cs }}</a>
+            {% if not activity.name_en %}<span class="tag new">{% trans "no English name" %}</span>{% endif %}
+            <span class="hint">{{ activity.created_by|default:"–" }} · {{ activity.created_at|date:"j. n. Y" }} · {% blocktrans with count=activity.tracker_count %}tracked by {{ count }}{% endblocktrans %}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

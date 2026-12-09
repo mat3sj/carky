@@ -1,0 +1,21 @@
+{% extends layout %}
+{% load i18n %}
+{% block title %}{% trans "Profile" %}{% endblock %}
+{% block heading %}@ {% trans "profile" %}{% endblock %}
+{% block subheading %}{{ user.email }}{% endblock %}
+{% block main %}
+<form class="form" method="post">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="two-fields">
+    <div class="field"><label for="{{ form.first_name.id_for_label }}">{% trans "First name" %}</label>{{ form.first_name }}{{ form.first_name.errors }}</div>
+    <div class="field"><label for="{{ form.last_name.id_for_label }}">{% trans "Last name" %}</label>{{ form.last_name }}{{ form.last_name.errors }}</div>
+  </div>
+  <div class="field">
+    <label for="{{ form.language.id_for_label }}">{% trans "Language" %}</label>{{ form.language }}
+    <span class="hint">{% trans "Saved to your account. Browser and system settings are ignored." %}</span>
+  </div>
+  <p class="hint">{% trans "Only you and the app's admin can see your records." %}</p>
+  <div><button class="btn primary" type="submit">{% trans "Save profile" %}</button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "layouts/app.html" %}
+{% load i18n %}
+{% block title %}{% trans "Overview" %}{% endblock %}
+{% block heading %}# {% trans "overview" %}{% endblock %}
+{% block subheading %}{% if not is_own %}{{ owner }} · {% trans "read only" %}{% endif %}{% endblock %}
+{% block main %}
+<div class="stack">
+  {% if not is_own %}
+    <div class="card note view-as">
+      <span>{% blocktrans with name=owner %}You are looking at the overview of {{ name }}. It is read only; records are fixed in Django admin.{% endblocktrans %}</span>
+      <a class="btn" href="{% url 'admin:habits_record_changelist' %}?user__id__exact={{ owner.id }}">{% trans "Records in Django admin" %}</a>
+    </div>
+  {% endif %}
+
+  <div class="toolbar">
+    <nav class="segment" aria-label="{% trans 'Period' %}">
+      <a class="{% if period == 'week' %}on{% endif %}" href="{{ week_url }}">{% trans "Week" %}</a>
+      <a class="{% if period == 'month' %}on{% endif %}" href="{{ month_url }}">{% trans "Month" %}</a>
+    </nav>
+    <nav class="segment" aria-label="{% trans 'Rows' %}">
+      <a class="{% if not only_categories %}on{% endif %}" href="{{ activities_url }}">{% trans "Activities" %}</a>
+      <a class="{% if only_categories %}on{% endif %}" href="{{ categories_url }}">{% trans "Categories" %}</a>
+    </nav>
+    <div class="period-nav">
+      <a class="icon-btn" href="{{ previous_url }}" aria-label="{% trans 'Earlier' %}">‹</a>
+      <b>{% if period == 'week' %}{{ first_date|date:"j. n." }} – {{ last_date|date:"j. n. Y" }}{% else %}{{ first_date|date:"F Y" }}{% endif %}</b>
+      {% if next_url %}<a class="icon-btn" href="{{ next_url }}" aria-label="{% trans 'Later' %}">›</a>{% else %}<span class="icon-btn off" aria-hidden="true">›</span>{% endif %}
+    </div>
+  </div>
+
+  {% if categories %}
+    <div class="table-scroll">
+      <table class="grid{% if period == 'month' %} month{% endif %}">
+        <thead>
+          <tr>
+            <th class="label">{% if only_categories %}{% trans "Category" %}{% else %}{% trans "Activity" %}{% endif %}</th>
+            {% for day in days %}
+              <th class="{% if day == today %}today{% endif %}{% if day.weekday >= 5 %} weekend{% endif %}">{% if period == 'week' %}{{ day|date:"D" }}<br>{% endif %}{{ day|date:"j." }}</th>
+            {% endfor %}
+            <th class="sum">{% trans "Met" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for category in categories %}
+            <tr class="category">
+              <th class="label" scope="row">{{ category.label }}</th>
+              {% for cell in category.cells %}
+                <td><span class="cell {{ cell.state }}{% if cell.date == today %} today{% endif %}">{% if period == 'week' and cell.percent is not None %}{{ cell.text }}{% endif %}</span></td>
+              {% endfor %}
+              <td class="sum">{% if category.average is not None %}{{ category.average }} %{% endif %}</td>
+            </tr>
+            {% if not only_categories %}
+              {% for row in category.rows %}
+                <tr>
+                  <th class="label sub" scope="row" title="{{ row.activity.name }}">{{ row.activity.name }}</th>
+                  {% for cell in row.cells %}
+                    <td>
+                      {% if cell.state == 'future' %}
+                        <span class="cell future"></span>
+                      {% elif is_own %}
+                        <a class="cell {{ cell.state }}{% if cell.date == today %} today{% endif %}" href="{% url 'day' cell.date.isoformat %}" title="{{ cell.title }}">{{ cell.text }}</a>
+                      {% else %}
+                        <span class="cell {{ cell.state }}{% if cell.date == today %} today{% endif %}" title="{{ cell.title }}">{{ cell.text }}</span>
+                      {% endif %}
+                    </td>
+                  {% endfor %}
+                  <td class="sum {{ row.summary.state }}">{{ row.summary.text }}</td>
+                </tr>
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><i class="cell ok"></i>{% trans "met" %}</span>
+      <span><i class="cell part"></i>{% trans "some, not enough" %}</span>
+      <span><i class="cell over"></i>{% trans "over the limit" %}</span>
+      <span><i class="cell logged"></i>{% trans "logged, judged by the week or month" %}</span>
+      <span><i class="cell low"></i>{% trans "category under 60 percent" %}</span>
+      <span><i class="cell"></i>{% trans "nothing" %}</span>
+    </div>
+    <p class="hint">
+      {% trans "Every day is judged by the goal it had then. The last column counts the days a daily goal was met, or shows the latest week or month of other goals." %}
+      {% if categories.0.label == 'Mr. Paralympia' %}{% trans "On the days of the Mr. Paralympia challenge its exercises count by its points: the row shows them, green once the daily minimum is there." %}{% endif %}
+      {% if is_own %}{% trans "Click a cell to change that day." %}{% endif %}
+    </p>
+  {% else %}
+    <div class="card note">{% trans "Nothing is tracked yet." %}</div>
+  {% endif %}
+</div>
+{% endblock %}

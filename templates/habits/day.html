@@ -1,0 +1,6 @@
+{% extends "layouts/app.html" %}
+{% load i18n %}
+{% block title %}{% trans "My day" %}{% endblock %}
+{% block heading %}# {% trans "my-day" %}{% endblock %}
+{% block subheading %}{{ date|date:"l j. n. Y" }}{% endblock %}
+{% block main %}{% include "habits/_day_panel.html" %}{% endblock %}
