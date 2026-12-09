@@ -1,0 +1,511 @@
+import datetime
+from decimal import Decimal
+from unittest import mock
+
+from allauth.account.models import EmailAddress
+from django.core import mail
+from django.test import TestCase
+from django.urls import reverse
+from django.utils import timezone, translation
+
+from accounts.models import User
+from habits import paralympia
+from habits.forms import ActivityForm, DayForm, GoalForm
+from habits.models import AT_LEAST, AT_MOST, DAY, WEEK, Activity, Challenge, Goal, Record
+from habits.paralympia import PULL, PUSH, merge
+from habits.progress import ONE_DAY, Journal
+
+TODAY = datetime.date(2027, 3, 17)  # a Wednesday
+MONDAY = datetime.date(2027, 3, 15)
+
+
+def create_user(email='anna@example.cz', **kwargs):
+    return User.objects.create_user(email=email, password='secret-password', is_approved=True, **kwargs)
+
+
+def create_activity(name, **kwargs):
+    return Activity.objects.create(category='sport', name_cs=name, **kwargs)
+
+
+def record(user, activity, date, value, **kwargs):
+    return Record.objects.create(user=user, activity=activity, date=date, value=Decimal(value), **kwargs)
+
+
+class GoalsTests(TestCase):
+    def setUp(self):
+        self.user = create_user()
+        self.pushups = create_activity('Kliky X', goal_direction=AT_LEAST, goal_target=50)
+        self.coffee = create_activity('Káva X', goal_direction=AT_MOST, goal_target=2)
+        self.bathroom = create_activity(
+            'Koupelna X', is_yes_no=True, goal_direction=AT_LEAST, goal_target=1, goal_period=WEEK,
+        )
+        self.activities = [self.pushups, self.coffee, self.bathroom]
+
+    def journal(self, first_date=MONDAY, last_date=TODAY):
+        return Journal(self.user, self.activities, first_date, last_date, TODAY)
+
+    def test_daily_minimum(self):
+        record(self.user, self.pushups, MONDAY, 50)
+        record(self.user, self.pushups, TODAY - ONE_DAY, 20)
+        journal = self.journal()
+
+        self.assertEqual(journal.day_state(self.pushups, MONDAY), 'ok')
+        self.assertEqual(journal.day_state(self.pushups, TODAY - ONE_DAY), 'part')
+        self.assertEqual(journal.day_state(self.pushups, TODAY), '')
+
+    def test_a_limit_is_kept_only_on_days_with_a_record(self):
+        record(self.user, self.pushups, MONDAY, 10)  # coffee not logged, but the day was
+        record(self.user, self.coffee, TODAY - ONE_DAY, 3)
+        journal = self.journal()
+
+        self.assertEqual(journal.day_state(self.coffee, MONDAY), 'ok')
+        self.assertEqual(journal.day_state(self.coffee, TODAY - ONE_DAY), 'over')
+        self.assertEqual(journal.day_state(self.coffee, TODAY), '')
+
+    def test_days_keep_the_goal_they_had(self):
+        Goal.objects.create(user=self.user, activity=self.pushups, valid_from=TODAY, direction=AT_LEAST, target=30)
+        record(self.user, self.pushups, MONDAY, 40)
+        record(self.user, self.pushups, TODAY, 40)
+        journal = self.journal()
+
+        self.assertEqual(journal.day_state(self.pushups, MONDAY), 'part')
+        self.assertEqual(journal.day_state(self.pushups, TODAY), 'ok')
+
+    def test_weekly_goal_counts_the_week_by_the_goal_at_its_end(self):
+        record(self.user, self.bathroom, MONDAY, 1)
+        Goal.objects.create(
+            user=self.user, activity=self.bathroom, valid_from=TODAY, direction=AT_LEAST, target=2, period=WEEK,
+        )
+        journal = self.journal()
+
+        progress = journal.progress(self.bathroom, MONDAY)
+        self.assertEqual((progress.total, progress.goal.target, progress.is_met), (1, 2, False))
+        self.assertEqual(journal.day_state(self.bathroom, MONDAY), 'logged')
+        self.assertFalse(journal.has_daily_goal(self.bathroom, MONDAY))
+
+    def test_no_goal(self):
+        Goal.objects.create(user=self.user, activity=self.pushups, valid_from=MONDAY, direction='')
+        record(self.user, self.pushups, TODAY, 5)
+        journal = self.journal()
+
+        self.assertIsNone(journal.goal_for(self.pushups, TODAY))
+        self.assertEqual(journal.day_state(self.pushups, TODAY), 'logged')
+        self.assertEqual(journal.goal_on(self.pushups, MONDAY - ONE_DAY).target, 50)
+
+    def test_goal_form_starts_today_and_going_back_drops_the_change(self):
+        def save(**data):
+            form = GoalForm({f'goal-{key}': value for key, value in data.items()}, prefix='goal')
+            self.assertTrue(form.is_valid(), form.errors)
+            form.save(self.user, self.pushups, self.journal())
+
+        save(direction=AT_LEAST, target='30', period=DAY)
+        self.assertEqual(list(Goal.objects.values_list('valid_from', 'target')), [(TODAY, 30)])
+        save(direction=AT_LEAST, target='50', period=DAY)  # yesterday's goal again
+        self.assertFalse(Goal.objects.exists())
+        save(direction='', target='12', period=WEEK)
+        goal = Goal.objects.get()
+        self.assertEqual((goal.direction, goal.target, goal.period), ('', None, DAY))
+
+    def test_goal_form_needs_a_target(self):
+        form = GoalForm({'goal-direction': AT_LEAST, 'goal-target': '', 'goal-period': DAY}, prefix='goal')
+        self.assertFalse(form.is_valid())
+        self.assertIn('target', form.errors)
+
+    def test_goal_text(self):
+        with translation.override('en'):
+            self.assertEqual(str(self.coffee.default_goal), 'at most 2 a day')
+            self.assertEqual(str(Goal(activity=self.coffee, direction=AT_MOST, target=0)), 'none at all')
+            self.assertEqual(str(self.bathroom.default_goal), 'at least 1× a week')
+        with translation.override('cs'):
+            self.assertEqual(str(self.bathroom.default_goal), 'alespoň 1× za týden')
+            self.assertEqual(str(Goal(activity=self.coffee, direction=AT_LEAST, target='2.5')), 'alespoň 2,5 za den')
+
+
+class FormsTests(TestCase):
+    def setUp(self):
+        self.user = create_user()
+        self.pushups = create_activity('Kliky X')
+        self.dishes = create_activity('Nádobí X', is_yes_no=True)
+
+    def save_day(self, activity_2_value):
+        form = DayForm(
+            {f'activity-{activity.id}': value for activity, value in activity_2_value.items()},
+            user=self.user, activities=[self.pushups, self.dishes], date=TODAY,
+        )
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save()
+        return sorted(Record.objects.values_list('value', flat=True))
+
+    def test_day_form_writes_only_changes_and_keeps_zeros(self):
+        self.assertEqual(self.save_day({}), [])
+        self.assertEqual(self.save_day({self.pushups: '12', self.dishes: 'on'}), [1, 12])
+        # A zero stays, so the sync tells a deletion from nothing.
+        self.assertEqual(self.save_day({self.pushups: '0'}), [0, 0])
+
+    def test_day_form_takes_czech_decimals(self):
+        with translation.override('cs'):
+            self.assertEqual(self.save_day({self.pushups: '2,5'}), [Decimal('2.5')])
+
+    def test_activity_form_refuses_a_name_that_exists(self):
+        create_activity('Úklid garáže', name_en='Garage cleaning')
+        for name_cs, name_en in [('uklid  GARAZE', ''), ('Garáž', 'garage cleaning')]:
+            form = ActivityForm({'name_cs': name_cs, 'name_en': name_en, 'category': 'home', 'step': '1'})
+            self.assertFalse(form.is_valid())
+
+    def test_activity_form_tick_has_no_unit(self):
+        form = ActivityForm({
+            'name_cs': 'Zalít kytky', 'category': 'home', 'is_yes_no': 'on', 'unit': 'l', 'step': '5',
+        })
+        self.assertTrue(form.is_valid(), form.errors)
+        activity = form.save()
+        self.assertEqual((activity.unit, activity.step), ('', 1))
+
+    def test_english_name_falls_back_to_czech(self):
+        activity = create_activity('Otužování X')
+        with translation.override('en'):
+            self.assertEqual(activity.name, 'Otužování X')
+        activity.name_en = 'Cold water'
+        with translation.override('en'):
+            self.assertEqual(activity.name, 'Cold water')
+
+
+@mock.patch('django.utils.timezone.localdate', lambda *args: TODAY)
+class ViewsTests(TestCase):
+    def setUp(self):
+        self.anna = create_user()
+        self.boris = create_user('boris@example.cz')
+        self.pushups = Activity.objects.get(name_cs='Kliky')
+        self.client.force_login(self.anna)
+
+    def test_new_users_track_the_default_activities(self):
+        self.assertEqual(
+            set(self.anna.tracked_activities.all()),
+            set(Activity.objects.filter(is_default=True)),
+        )
+
+    def test_unapproved_user_waits(self):
+        waiting = User.objects.create_user(email='new@example.cz', password='secret-password')
+        self.client.force_login(waiting)
+        self.assertRedirects(self.client.get(reverse('day')), reverse('waiting_for_approval'))
+
+    def test_day_saves_and_autosave_answers_with_the_panel(self):
+        url = reverse('day', args=[(TODAY - ONE_DAY).isoformat()])
+        response = self.client.post(url, {f'activity-{self.pushups.id}': '60'}, headers={'X-Autosave': '1'})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'habits/_day_panel.html')
+        self.assertContains(response, 'id="day-ring-%d" class="ring ok"' % self.pushups.id)
+        self.assertEqual(Record.objects.get(user=self.anna).value, 60)
+
+    def test_day_redirects_after_a_plain_post_and_never_goes_past_today(self):
+        response = self.client.post(reverse('day', args=['2099-01-01']), {f'activity-{self.pushups.id}': '5'})
+        self.assertRedirects(response, reverse('day', args=[TODAY.isoformat()]))
+        self.assertEqual(Record.objects.get().date, TODAY)
+        self.assertEqual(self.client.get(reverse('day', args=['nonsense'])).status_code, 404)
+
+    def test_pages_render(self):
+        record(self.anna, self.pushups, TODAY, 10)
+        for url in [
+            reverse('day'),
+            reverse('overview'),
+            reverse('overview') + '?period=month&categories=1',
+            reverse('activities'),
+            reverse('profile'),
+        ]:
+            with self.subTest(url=url):
+                self.assertEqual(self.client.get(url).status_code, 200)
+
+    def test_everyone_sees_only_their_own_records(self):
+        record(self.boris, self.pushups, TODAY, 77)
+        self.assertNotContains(self.client.get(reverse('overview')), '77')
+        self.assertNotContains(self.client.get(reverse('day')), '77')
+        for url in [reverse('usage'), reverse('user_overview', args=[self.boris.id])]:
+            self.assertEqual(self.client.get(url).status_code, 302)
+
+    def test_admin_sees_usage_and_anyones_overview_read_only(self):
+        admin = User.objects.create_superuser(email='admin@example.cz', password='secret-password')
+        record(self.boris, self.pushups, TODAY, 77)
+        self.client.force_login(admin)
+
+        self.assertContains(self.client.get(reverse('usage')), 'boris@example.cz')
+        response = self.client.get(reverse('user_overview', args=[self.boris.id]))
+        self.assertContains(response, '77')
+        self.assertNotContains(response, reverse('day', args=[TODAY.isoformat()]))
+
+    def test_new_activity_is_on_for_its_author_only(self):
+        response = self.client.post(reverse('activities'), {
+            'action': 'add', 'name_cs': 'Žonglování', 'category': 'mind', 'unit': 'min', 'step': '5',
+        })
+        activity = Activity.objects.get(name_cs='Žonglování')
+        self.assertRedirects(response, f'{reverse("activities")}#activity-{activity.id}')
+        self.assertEqual(list(activity.trackers.all()), [self.anna])
+        self.assertEqual(activity.created_by, self.anna)
+
+    def test_switch_and_goal(self):
+        url = reverse('activities')
+        self.client.post(url, {'action': 'track', 'activity': self.pushups.id})
+        self.assertFalse(self.anna.tracked_activities.filter(pk=self.pushups.pk).exists())
+        self.client.post(url, {'action': 'track', 'activity': self.pushups.id})
+        self.assertTrue(self.anna.tracked_activities.filter(pk=self.pushups.pk).exists())
+
+        prefix = f'goal-{self.pushups.id}'
+        self.client.post(url, {
+            'action': 'goal', 'activity': self.pushups.id,
+            f'{prefix}-direction': AT_LEAST, f'{prefix}-target': '4', f'{prefix}-period': WEEK,
+        })
+        goal = Goal.objects.get(user=self.anna)
+        self.assertEqual((goal.valid_from, goal.target, goal.period), (TODAY, 4, WEEK))
+        self.assertFalse(Goal.objects.filter(user=self.boris).exists())
+
+    def test_checklist_shows_unmet_weekly_goals(self):
+        bathroom = Activity.objects.get(name_cs='Úklid koupelny')
+        checklist_item = f'class="check-item" for="id_activity-{bathroom.id}"'
+        self.assertContains(self.client.get(reverse('day')), checklist_item)
+        record(self.anna, bathroom, MONDAY, 1)
+        self.assertNotContains(self.client.get(reverse('day')), checklist_item)
+
+
+class MergeTests(TestCase):
+    def test_merge(self):
+        cases = [
+            # local, remote, synced → action
+            ('5', '5', None, None),
+            ('5', '0', None, PUSH),  # new in Čárky
+            ('0', '5', None, PULL),  # new in Mr. Paralympia
+            ('7', '5', '5', PUSH),  # changed in Čárky
+            ('5', '7', '5', PULL),  # changed in Mr. Paralympia
+            ('0', '5', '5', PUSH),  # deleted in Čárky
+            ('5', '0', '5', PULL),  # deleted in Mr. Paralympia
+            ('6', '7', '5', PULL),  # changed on both sides: Mr. Paralympia wins
+        ]
+        for local, remote, synced, action in cases:
+            with self.subTest(local=local, remote=remote, synced=synced):
+                synced = Decimal(synced) if synced is not None else None
+                self.assertEqual(merge(Decimal(local), Decimal(remote), synced), action)
+
+
+class SyncTests(TestCase):
+    def setUp(self):
+        self.anna = create_user()
+        self.pushups = Activity.objects.get(paralympia_key='pushups')
+        self.running = Activity.objects.get(paralympia_key='running')
+        self.open_from = TODAY - datetime.timedelta(days=4)
+        self.locked_day = self.open_from - ONE_DAY
+        self.posted = []
+        self.state = {
+            'today': TODAY.isoformat(),
+            'challenge': {
+                'start_date': (TODAY - datetime.timedelta(days=30)).isoformat(),
+                'end_date': None,
+                'open_from': self.open_from.isoformat(),
+                'edit_days': 4,
+                'first_day_minimum': 10,
+                'minimum_increment': 5,
+                'exercises': [
+                    {'key': 'pushups', 'unit': 'reps', 'points_per_unit': '1'},
+                    {'key': 'running', 'unit': 'km', 'points_per_unit': '20'},
+                ],
+            },
+            'approved_emails': ['anna@example.cz'],
+            'players': ['anna@example.cz'],
+            'entries': [],
+        }
+
+    def entry(self, activity, date, amount):
+        return {'email': 'anna@example.cz', 'exercise': activity.paralympia_key, 'date': date.isoformat(),
+                'amount': amount}
+
+    def sync(self, results=None, all_days=False):
+        def call_api(method, query='', payload=None):
+            if method == 'GET':
+                return self.state
+            self.posted.extend(payload['entries'])
+            return {'results': results or ['saved'] * len(payload['entries'])}
+
+        with mock.patch('habits.paralympia.call_api', call_api):
+            paralympia.sync(all_days=all_days)
+
+    def values(self):
+        return {
+            (item.activity.paralympia_key, item.date): (item.value, item.synced_value)
+            for item in Record.objects.select_related('activity')
+        }
+
+    def test_pulls_new_entries_and_marks_players(self):
+        self.state['entries'] = [self.entry(self.running, TODAY, '5.5')]
+        self.sync()
+        self.assertEqual(self.values(), {('running', TODAY): (Decimal('5.5'), Decimal('5.5'))})
+        self.anna.refresh_from_db()
+        self.assertTrue(self.anna.is_paralympia_player)
+        self.assertEqual(self.posted, [])
+
+    def test_pushes_local_changes_on_open_days_only(self):
+        record(self.anna, self.pushups, TODAY, 40)
+        record(self.anna, self.pushups, self.locked_day, 30)
+        self.sync()
+        self.assertEqual(self.posted, [self.entry(self.pushups, TODAY, '40.00')])
+        self.assertEqual(self.values()[('pushups', TODAY)], (40, 40))
+
+        self.sync(all_days=True)
+        self.assertEqual(len(self.posted), 1)
+        self.assertEqual(self.values()[('pushups', self.locked_day)], (30, None))
+
+    def test_refused_push_stays_unsynced(self):
+        record(self.anna, self.pushups, TODAY, 40)
+        self.sync(results=['locked'])
+        self.assertEqual(self.values()[('pushups', TODAY)], (40, None))
+
+    def test_paralympia_wins_when_both_sides_changed(self):
+        record(self.anna, self.pushups, TODAY, 60, synced_value=40)
+        self.state['entries'] = [self.entry(self.pushups, TODAY, '50')]
+        self.sync()
+        self.assertEqual(self.values()[('pushups', TODAY)], (50, 50))
+        self.assertEqual(self.posted, [])
+
+    def test_deletion_in_paralympia_is_pulled(self):
+        record(self.anna, self.pushups, TODAY, 40, synced_value=40)
+        self.sync()
+        self.assertEqual(self.values()[('pushups', TODAY)], (0, 0))
+
+    def test_older_challenges_are_left_alone(self):
+        before_start = TODAY - datetime.timedelta(days=31)
+        record(self.anna, self.pushups, before_start, 40, synced_value=40)
+        self.sync(all_days=True)
+        self.assertEqual(self.values()[('pushups', before_start)], (40, 40))
+
+    def test_only_players_sync(self):
+        record(self.anna, self.pushups, TODAY, 40)
+        self.state['players'] = []
+        self.sync()
+        self.assertEqual(self.posted, [])
+        self.anna.refresh_from_db()
+        self.assertFalse(self.anna.is_paralympia_player)
+
+    def test_keeps_the_rules_of_the_challenge(self):
+        self.sync()
+        challenge = Challenge.objects.get()
+        self.assertEqual((challenge.minimum_points(challenge.start_date + ONE_DAY), challenge.edit_days), (15, 4))
+        self.running.refresh_from_db()
+        self.assertEqual((self.running.paralympia_points, self.running.unit), (20, 'km'))
+        self.assertIsNone(Activity.objects.get(paralympia_key='squats').paralympia_points)
+
+        self.state['challenge'] = None
+        self.sync()
+        self.assertFalse(Challenge.objects.exists())
+        self.assertFalse(Activity.objects.filter(paralympia_points__isnull=False).exists())
+
+    def test_approves_users_approved_in_paralympia(self):
+        waiting = User.objects.create_user(email='Boris@Example.cz', password='secret-password')
+        EmailAddress.objects.create(user=waiting, email=waiting.email, verified=True, primary=True)
+        self.state['approved_emails'].append('boris@example.cz')
+        self.sync()
+        waiting.refresh_from_db()
+        self.assertTrue(waiting.is_approved)
+        self.assertEqual(len(mail.outbox), 1)
+
+
+class UsageTests(TestCase):
+    def test_counts_days_with_records(self):
+        admin = User.objects.create_superuser(email='admin@example.cz', password='secret-password')
+        anna = create_user()
+        pushups = Activity.objects.get(name_cs='Kliky')
+        today = timezone.localdate()
+        record(anna, pushups, today, 10)
+        record(anna, pushups, today - ONE_DAY, 10)
+        record(anna, Activity.objects.get(name_cs='Dřepy'), today, 0)
+        self.client.force_login(admin)
+
+        response = self.client.get(reverse('usage'))
+
+        self.assertEqual(response.context['active_today'], 1)
+        self.assertEqual(response.context['active_last_week'], 1)
+        listed = {user.email: user for user in response.context['users']}
+        self.assertEqual(listed['anna@example.cz'].logged_days, 2)
+        self.assertEqual(listed['anna@example.cz'].last_date, today)
+
+
+@mock.patch('django.utils.timezone.localdate', lambda *args: TODAY)
+class ParalympiaRulesTests(TestCase):
+    """A player logs Mr. Paralympia's exercises by its rules on its days."""
+
+    def setUp(self):
+        self.anna = create_user(is_paralympia_player=True)
+        self.pushups = Activity.objects.get(paralympia_key='pushups')
+        self.running = Activity.objects.get(paralympia_key='running')
+        Activity.objects.filter(pk=self.pushups.pk).update(paralympia_points=1)
+        Activity.objects.filter(pk=self.running.pk).update(paralympia_points=20)
+        self.pushups.refresh_from_db()
+        self.running.refresh_from_db()
+        self.challenge = Challenge.objects.create(
+            start_date=MONDAY - datetime.timedelta(days=7),  # today is day 10: minimum 55
+            open_from=TODAY - datetime.timedelta(days=5),
+            edit_days=5,
+            first_day_minimum=10,
+            minimum_increment=5,
+        )
+        self.anna.tracked_activities.remove(self.running)
+        self.client.force_login(self.anna)
+
+    def journal(self):
+        return Journal(self.anna, [self.pushups, self.running], MONDAY, TODAY, TODAY, self.challenge)
+
+    def test_points_replace_the_goals_on_the_challenge_days(self):
+        record(self.anna, self.pushups, TODAY, 35)
+        record(self.anna, self.running, TODAY, 1)
+        record(self.anna, self.pushups, self.challenge.start_date - ONE_DAY, 50)
+        journal = self.journal()
+
+        self.assertEqual(journal.paralympia_points(TODAY), 55)
+        self.assertEqual(journal.paralympia_state(TODAY), 'ok')
+        self.assertIsNone(journal.goal_for(self.pushups, TODAY))
+        self.assertEqual(journal.day_state(self.pushups, TODAY), 'logged')
+        self.assertIsNone(journal.progress(self.running, TODAY))
+        before_the_start = self.challenge.start_date - ONE_DAY
+        self.assertEqual(journal.goal_for(self.pushups, before_the_start).target, 50)
+
+    def test_day_shows_the_points_with_every_exercise(self):
+        record(self.anna, self.running, TODAY, 1)
+        response = self.client.get(reverse('day'))
+
+        self.assertContains(response, 'id="day-paralympia"')
+        self.assertContains(response, f'name="activity-{self.running.id}"')  # switched off, still counts
+        section = response.context['sections'][0]
+        self.assertEqual(section['paralympia']['points'], 20)
+        self.assertEqual(section['paralympia']['minimum'], 55)
+        self.assertEqual([row['points'] for row in section['rows']], [1, 20])
+        self.assertEqual(response.context['daily_count'], 13)  # the push-ups' own goal gives way to the minimum
+
+    def test_locked_days_stay_as_they_are(self):
+        locked_day = TODAY - datetime.timedelta(days=6)
+        record(self.anna, self.pushups, locked_day, 20)
+        url = reverse('day', args=[locked_day.isoformat()])
+        response = self.client.post(url, {f'activity-{self.pushups.id}': '99'}, headers={'X-Autosave': '1'})
+
+        self.assertTrue(response.context['sections'][0]['paralympia']['is_locked'])
+        self.assertContains(response, f'name="activity-{self.pushups.id}" value="20"')
+        self.assertEqual(Record.objects.get(activity=self.pushups).value, 20)
+
+    def test_units_follow_paralympia(self):
+        form = DayForm(
+            {f'activity-{self.pushups.id}': '2.5', f'activity-{self.running.id}': '2.25'},
+            user=self.anna, activities=[self.pushups, self.running], date=TODAY,
+        )
+        self.assertEqual(set(form.errors), {f'activity-{self.pushups.id}', f'activity-{self.running.id}'})
+
+    def test_non_players_keep_their_goals(self):
+        User.objects.filter(pk=self.anna.pk).update(is_paralympia_player=False)
+        response = self.client.get(reverse('day'))
+        self.assertNotContains(response, 'id="day-paralympia"')
+        self.assertNotContains(response, f'name="activity-{self.running.id}"')
+
+    def test_overview_and_activities(self):
+        record(self.anna, self.pushups, TODAY - ONE_DAY, 60)
+        response = self.client.get(reverse('overview'))
+        self.assertEqual(response.context['categories'][0]['label'], 'Mr. Paralympia')
+        self.assertContains(response, '>60</span>')
+        response = self.client.get(reverse('activities'))
+        rows = [row for _label, rows in response.context['categories'] for row in rows]
+        self.assertEqual(
+            {row['activity'] for row in rows if row['is_paralympia']},
+            {self.pushups, self.running},
+        )

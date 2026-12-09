@@ -1,0 +1,139 @@
+{% load i18n l10n habits %}
+{% comment %}
+  "My day" saves itself (static/js/app.js): the page posts the form in the background once the user pauses. The inputs
+  are never replaced, so typing is never interrupted. Only the parts marked data-server-part (summary, checklist,
+  states, errors) are taken from the server's answer, and only when no newer change waits to be saved.
+{% endcomment %}
+<div class="stack">
+  <div class="day-head">
+    <nav class="segment" aria-label="{% trans 'Quick day' %}">
+      <a class="{% if date == yesterday %}on{% endif %}" href="{% url 'day' yesterday.isoformat %}">{% trans "Yesterday" %}<small>{{ yesterday|date:"D j. n." }}</small></a>
+      <a class="{% if date == today %}on{% endif %}" href="{% url 'day' %}">{% trans "Today" %}<small>{{ today|date:"D j. n." }}</small></a>
+    </nav>
+    <div class="day-nav">
+      <a class="icon-btn" href="{% url 'day' previous_date.isoformat %}" aria-label="{% trans 'Previous day' %}">‹</a>
+      <input type="date" value="{{ date.isoformat }}" max="{{ today.isoformat }}" data-day-url="{% url 'day' 'DATE' %}" aria-label="{% trans 'Another day' %}">
+      {% if next_date %}<a class="icon-btn" href="{% url 'day' next_date.isoformat %}" aria-label="{% trans 'Next day' %}">›</a>{% else %}<span class="icon-btn off" aria-hidden="true">›</span>{% endif %}
+    </div>
+  </div>
+
+  {% if is_yesterday_empty %}
+    <div class="card note">{% trans "Yesterday is empty." %} <a class="btn" href="{% url 'day' yesterday.isoformat %}">{% trans "Fill it in" %}</a></div>
+  {% endif %}
+
+  {% if not sections %}
+    <div class="card note">{% trans "You don't track anything yet." %} <a class="btn" href="{% url 'activities' %}">{% trans "Choose activities" %}</a></div>
+  {% endif %}
+
+  <div id="day-summary" data-server-part>
+    {% if daily_count %}
+      <div class="card summary">
+        <div class="summary-head">
+          <div>
+            <div class="hint">{% trans "Daily goals" %} · {{ date|date:"l j. n. Y" }}</div>
+            <div class="big num">{{ met_count }} <small>/ {{ daily_count }} {% trans "met" %}</small></div>
+          </div>
+          {% if not missing_count %}
+            <span class="pill ok">{% trans "All met" %}</span>
+          {% elif date == today %}
+            <span class="pill warn">{% blocktrans with count=missing_count %}To go: {{ count }}{% endblocktrans %}</span>
+          {% else %}
+            <span class="pill neutral">{% blocktrans with count=missing_count %}Missed: {{ count }}{% endblocktrans %}</span>
+          {% endif %}
+        </div>
+        <div class="bar"><i class="{% if not missing_count %}full{% endif %}" style="width: {{ met_percent }}%"></i></div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div id="day-checklist" data-server-part>
+    {% if checklist.groups or checklist.done %}
+      <section class="card checklist">
+        <h2 class="card-title">{% trans "Still to do" %}<span class="hint">{% trans "weekly and monthly goals" %}</span></h2>
+        {% for group in checklist.groups %}
+          <div class="check-head">
+            {% if group.period == 'week' %}{% trans "Week" %}{% else %}{% trans "Month" %}{% endif %} · {% trans "until" %} {{ group.last_date|date:"D j. n." }}
+            <span class="hint">{% if group.days_left > 0 %}{% blocktrans with count=group.days_left %}days left: {{ count }}{% endblocktrans %}{% else %}{% trans "over, missed" %}{% endif %}</span>
+          </div>
+          <div class="check-items">
+            {% for item in group.items %}
+              {# The label ticks the box (or focuses the field) of the activity further down, which then saves itself. #}
+              <label class="check-item" for="id_activity-{{ item.activity.id }}">
+                {% if item.activity.is_yes_no %}<span class="box" aria-hidden="true"></span>{% else %}<span class="ring" style="--p: {{ item.progress.percent }}"></span>{% endif %}
+                <span>
+                  <b>{{ item.activity.name }}</b>
+                  <small>{{ item.progress.total|amount:item.activity }} / {{ item.progress.goal.target|amount:item.activity }}{% if item.last_date %} · {% trans "last" %} {{ item.last_date|date:"D j. n." }}{% endif %}</small>
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+        {% empty %}
+          <p class="check-done">{% trans "Everything for this week and month is done." %}</p>
+        {% endfor %}
+        {% if checklist.groups and checklist.done %}
+          <p class="check-done">✓ {% trans "Done" %}: {% for activity in checklist.done %}{{ activity.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+        {% endif %}
+      </section>
+    {% endif %}
+  </div>
+
+  <form class="stack" method="post" action="{% url 'day' date.isoformat %}" data-autosave>
+    {% csrf_token %}
+    {% for section in sections %}
+      <section class="card">
+        <h2 class="card-title">{{ section.label }}{% with game=section.paralympia %}{% if game %}<span class="hint">{% blocktrans with number=game.day_number %}day {{ number }}{% endblocktrans %}{% if game.is_locked %} · {% trans "locked" %}{% endif %}</span>{% endif %}{% endwith %}</h2>
+        {% if section.paralympia %}
+          <div id="day-paralympia" class="paralympia" data-server-part>
+            {% with game=section.paralympia %}
+              <div class="summary-head">
+                <div class="big num">{{ game.points|number }} <small>/ {{ game.minimum }} {% trans "points" %}</small></div>
+                {% if game.state == 'ok' %}<span class="pill ok">{% trans "Minimum met" %}</span>{% endif %}
+              </div>
+              <div class="bar"><i class="{% if game.state == 'ok' %}full{% endif %}" style="width: {{ game.percent }}%"></i></div>
+              <p class="hint">
+                {% if game.is_locked %}{% trans "Mr. Paralympia has locked this day, so its exercises stay as they are." %}{% else %}{% trans "Mr. Paralympia's daily minimum stands in for your goals of these exercises; they sync both ways." %}{% endif %}
+              </p>
+            {% endwith %}
+          </div>
+        {% endif %}
+        {% for row in section.rows %}
+          <div class="activity">
+            <label for="{{ row.field.id_for_label }}">
+              <b>{{ row.activity.name }}</b>
+              <span id="day-meta-{{ row.activity.id }}" data-server-part>
+                {% if row.points is not None %}
+                  {% if row.activity.unit %}{% blocktrans with points=row.points|number unit=row.activity.unit %}{{ points }} points per {{ unit }}{% endblocktrans %}{% else %}{% blocktrans with points=row.points|number %}{{ points }} points each{% endblocktrans %}{% endif %}
+                {% else %}
+                  {{ row.goal|default_if_none:_("no goal") }}
+                  {% if row.progress %}
+                    · {% if row.progress.goal.period == 'week' %}{% trans "week" %}{% else %}{% trans "month" %}{% endif %} {{ row.progress.total|amount:row.activity }} / {{ row.progress.goal.target|amount:row.activity }}
+                  {% endif %}
+                  {% if row.ring == 'over' %} · <em class="bad">{% trans "over the limit" %}</em>{% endif %}
+                {% endif %}
+              </span>
+            </label>
+            <div class="control">
+              {% if row.activity.is_yes_no %}
+                <span class="tick">{{ row.field }}<span aria-hidden="true">{% trans "done" %}</span></span>
+              {% else %}
+                <div class="stepper">
+                  <button type="button" data-step="-{{ row.activity.step|unlocalize }}" aria-label="{% trans 'Less' %}"{% if row.field.field.disabled %} disabled{% endif %}>−</button>
+                  {{ row.field }}
+                  <button type="button" data-step="{{ row.activity.step|unlocalize }}" aria-label="{% trans 'More' %}"{% if row.field.field.disabled %} disabled{% endif %}>+</button>
+                </div>
+                <span class="unit">{{ row.activity.unit }}</span>
+              {% endif %}
+            </div>
+            <span id="day-ring-{{ row.activity.id }}" class="ring {{ row.ring }}" style="--p: {{ row.percent }}" data-server-part></span>
+            <div id="day-errors-{{ row.activity.id }}" class="field-errors" data-server-part>{{ row.field.errors }}</div>
+          </div>
+        {% endfor %}
+      </section>
+    {% endfor %}
+    <noscript><div><button class="btn primary" type="submit">{% trans "Save" %}</button></div></noscript>
+  </form>
+  <p id="day-sync" class="hint sync-note" hidden>{% trans "Not saved yet, trying again…" %}</p>
+  <p class="hint">
+    {% trans "Saves itself. You can change any day, as far back as you like." %}
+  </p>
+</div>

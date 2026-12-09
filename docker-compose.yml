@@ -1,0 +1,42 @@
+# The droplet hosts more sites than this one, so a shared Caddy there owns ports 80 and 443,
+# gets the HTTPS certificates and forwards this site's requests to 127.0.0.1:8003 (see README).
+#
+# There is no database here: the small droplet saves memory with one Postgres for all sites, the one of
+# Mr. Paralympia (database and user carky). These services join its network, where its Postgres is "db".
+# Their names must not clash with its services: its Caddy finds its Django as "web".
+
+# Docker keeps container logs forever by default, which slowly fills a small droplet's disk.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  carky:
+    build: .
+    restart: unless-stopped
+    logging: *logging
+    env_file: .env
+    ports:
+      # Reachable only from the droplet itself: the internet comes in through the shared Caddy.
+      - "127.0.0.1:8003:8000"
+    networks:
+      - paralympia
+
+  # Syncs exercises with Mr. Paralympia every minute; idles while PARALYMPIA_URL is empty.
+  carky-sync:
+    build: .
+    restart: unless-stopped
+    logging: *logging
+    env_file: .env
+    command: python manage.py sync_paralympia --forever
+    networks:
+      - paralympia
+    depends_on:
+      - carky
+
+networks:
+  paralympia:
+    external: true
+    name: mr_paralympia_default

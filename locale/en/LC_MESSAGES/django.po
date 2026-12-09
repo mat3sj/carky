@@ -1,0 +1,778 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 10:59+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: accounts/emails.py:11
+msgid "Čárky: your account is approved"
+msgstr ""
+
+#: accounts/emails.py:12
+#, python-format
+msgid "An admin approved your account. Sign in here: %(url)s"
+msgstr ""
+
+#: accounts/forms.py:41
+msgid "The anti-bot check failed. Reload the page and try again."
+msgstr ""
+
+#: accounts/models.py:45
+msgid "email"
+msgstr ""
+
+#: accounts/models.py:46
+msgid "language"
+msgstr ""
+
+#: accounts/models.py:47
+msgid "approved"
+msgstr ""
+
+#: accounts/models.py:49
+msgid "plays Mr. Paralympia"
+msgstr ""
+
+#: accounts/views.py:24
+msgid "Profile saved."
+msgstr ""
+
+#: config/settings.py:107
+msgid "Czech"
+msgstr ""
+
+#: config/settings.py:108
+msgid "English"
+msgstr ""
+
+#: habits/forms.py:64 templates/habits/activities.html:47
+msgid "Goal"
+msgstr ""
+
+#: habits/forms.py:66
+msgid "How much"
+msgstr ""
+
+#: habits/forms.py:74
+msgid "Per"
+msgstr ""
+
+#: habits/forms.py:79
+msgid "Enter how much."
+msgstr ""
+
+#: habits/forms.py:106
+msgid "Name in Czech"
+msgstr ""
+
+#: habits/forms.py:107
+msgid "Name in English (optional)"
+msgstr ""
+
+#: habits/forms.py:108
+msgid "Done or not, without a number"
+msgstr ""
+
+#: habits/forms.py:109
+msgid "Unit (optional), e.g. km, min, l"
+msgstr ""
+
+#: habits/forms.py:110
+msgid "Step of the − and + buttons"
+msgstr ""
+
+#: habits/forms.py:133
+#, python-format
+msgid "“%(name)s” already exists, just switch it on."
+msgstr ""
+
+#: habits/models.py:15 habits/models.py:133
+#: templates/habits/_day_panel.html:107 templates/habits/activities.html:44
+msgid "no goal"
+msgstr ""
+
+#: habits/models.py:16
+msgid "at least"
+msgstr ""
+
+#: habits/models.py:17
+msgid "at most"
+msgstr ""
+
+#: habits/models.py:23
+msgid "a day"
+msgstr ""
+
+#: habits/models.py:24
+msgid "a week"
+msgstr ""
+
+#: habits/models.py:25
+msgid "a month"
+msgstr ""
+
+#: habits/models.py:31
+msgid "Sport"
+msgstr ""
+
+#: habits/models.py:32
+msgid "Lifestyle"
+msgstr ""
+
+#: habits/models.py:33
+msgid "Hygiene"
+msgstr ""
+
+#: habits/models.py:34
+msgid "Household"
+msgstr ""
+
+#: habits/models.py:35
+msgid "Mind"
+msgstr ""
+
+#: habits/models.py:38
+msgid "category"
+msgstr ""
+
+#: habits/models.py:39
+msgid "name in Czech"
+msgstr ""
+
+#: habits/models.py:40
+msgid "name in English"
+msgstr ""
+
+#: habits/models.py:41
+msgid "done or not"
+msgstr ""
+
+#: habits/models.py:42
+msgid "unit"
+msgstr ""
+
+#: habits/models.py:43
+msgid "step"
+msgstr ""
+
+#: habits/models.py:45
+msgid "default goal"
+msgstr ""
+
+#: habits/models.py:46
+msgid "default target"
+msgstr ""
+
+#: habits/models.py:47
+msgid "default period"
+msgstr ""
+
+#: habits/models.py:48
+msgid "tracked by new users"
+msgstr ""
+
+#: habits/models.py:50
+msgid "Mr. Paralympia exercise"
+msgstr ""
+
+#: habits/models.py:57
+msgid "Mr. Paralympia points per unit"
+msgstr ""
+
+#: habits/models.py:64
+msgid "order"
+msgstr ""
+
+#: habits/models.py:116
+msgid "valid from"
+msgstr ""
+
+#: habits/models.py:117 templates/habits/activities.html:44
+msgid "goal"
+msgstr ""
+
+#: habits/models.py:118
+msgid "target"
+msgstr ""
+
+#: habits/models.py:119
+msgid "period"
+msgstr ""
+
+#: habits/models.py:135
+msgid "none at all"
+msgstr ""
+
+#: habits/models.py:137
+msgid "every day"
+msgstr ""
+
+#: habits/models.py:153
+msgid "date"
+msgstr ""
+
+#: habits/models.py:154
+msgid "value"
+msgstr ""
+
+#: habits/views.py:365
+#, python-format
+msgid "%(name)s added and switched on. Set its goal below."
+msgstr ""
+
+#: habits/views.py:383
+#, python-format
+msgid "Goal for %(name)s saved, valid from today."
+msgstr ""
+
+#: templates/account/_google_button.html:4
+msgid "Continue with Google"
+msgstr ""
+
+#: templates/account/_google_button.html:6
+msgid "or by email"
+msgstr ""
+
+#: templates/account/login.html:3 templates/account/login.html:5
+#: templates/account/login.html:13
+msgid "Sign in"
+msgstr ""
+
+#: templates/account/login.html:10 templates/account/signup.html:11
+msgid "Email"
+msgstr ""
+
+#: templates/account/login.html:11 templates/account/signup.html:12
+msgid "Password"
+msgstr ""
+
+#: templates/account/login.html:16
+#, python-format
+msgid ""
+"No account yet? <a href=\"%(signup_url)s\">Sign up</a>. Forgot your "
+"password? <a href=\"%(reset_url)s\">Reset it</a>."
+msgstr ""
+
+#: templates/account/signup.html:3 templates/account/signup.html:6
+#: templates/account/signup.html:16
+msgid "Sign up"
+msgstr ""
+
+#: templates/account/signup.html:13
+msgid "Password again"
+msgstr ""
+
+#: templates/account/signup.html:18
+msgid ""
+"After signing up you confirm your email and wait until an admin approves you."
+msgstr ""
+
+#: templates/account/signup.html:19
+#, python-format
+msgid "Already have an account? <a href=\"%(login_url)s\">Sign in</a>."
+msgstr ""
+
+#: templates/accounts/profile.html:3 templates/layouts/app.html:41
+msgid "Profile"
+msgstr ""
+
+#: templates/accounts/profile.html:4 templates/layouts/app.html:14
+msgid "profile"
+msgstr ""
+
+#: templates/accounts/profile.html:11
+msgid "First name"
+msgstr ""
+
+#: templates/accounts/profile.html:12
+msgid "Last name"
+msgstr ""
+
+#: templates/accounts/profile.html:15
+msgid "Language"
+msgstr ""
+
+#: templates/accounts/profile.html:16
+msgid "Saved to your account. Browser and system settings are ignored."
+msgstr ""
+
+#: templates/accounts/profile.html:18
+msgid "Only you and the app's admin can see your records."
+msgstr ""
+
+#: templates/accounts/profile.html:19
+msgid "Save profile"
+msgstr ""
+
+#: templates/accounts/waiting_for_approval.html:3
+#: templates/habits/usage.html:12 templates/habits/usage.html:25
+msgid "Waiting for approval"
+msgstr ""
+
+#: templates/accounts/waiting_for_approval.html:5
+msgid "Almost there"
+msgstr ""
+
+#: templates/accounts/waiting_for_approval.html:6
+msgid ""
+"An admin has to approve your account. You will get an email once it happens."
+msgstr ""
+
+#: templates/accounts/waiting_for_approval.html:7
+msgid "Only you and the app's admin will see your records."
+msgstr ""
+
+#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:24
+msgid "Sign out"
+msgstr ""
+
+#: templates/habits/_day_panel.html:9
+msgid "Quick day"
+msgstr ""
+
+#: templates/habits/_day_panel.html:10
+msgid "Yesterday"
+msgstr ""
+
+#: templates/habits/_day_panel.html:11
+msgid "Today"
+msgstr ""
+
+#: templates/habits/_day_panel.html:14
+msgid "Previous day"
+msgstr ""
+
+#: templates/habits/_day_panel.html:15
+msgid "Another day"
+msgstr ""
+
+#: templates/habits/_day_panel.html:16
+msgid "Next day"
+msgstr ""
+
+#: templates/habits/_day_panel.html:21
+msgid "Yesterday is empty."
+msgstr ""
+
+#: templates/habits/_day_panel.html:21
+msgid "Fill it in"
+msgstr ""
+
+#: templates/habits/_day_panel.html:25
+msgid "You don't track anything yet."
+msgstr ""
+
+#: templates/habits/_day_panel.html:25
+msgid "Choose activities"
+msgstr ""
+
+#: templates/habits/_day_panel.html:33
+msgid "Daily goals"
+msgstr ""
+
+#: templates/habits/_day_panel.html:34 templates/habits/overview.html:76
+msgid "met"
+msgstr ""
+
+#: templates/habits/_day_panel.html:37
+msgid "All met"
+msgstr ""
+
+#: templates/habits/_day_panel.html:39
+#, python-format
+msgid "To go: %(count)s"
+msgstr ""
+
+#: templates/habits/_day_panel.html:41
+#, python-format
+msgid "Missed: %(count)s"
+msgstr ""
+
+#: templates/habits/_day_panel.html:52
+msgid "Still to do"
+msgstr ""
+
+#: templates/habits/_day_panel.html:52
+msgid "weekly and monthly goals"
+msgstr ""
+
+#: templates/habits/_day_panel.html:55 templates/habits/overview.html:17
+msgid "Week"
+msgstr ""
+
+#: templates/habits/_day_panel.html:55 templates/habits/overview.html:18
+msgid "Month"
+msgstr ""
+
+#: templates/habits/_day_panel.html:55
+msgid "until"
+msgstr ""
+
+#: templates/habits/_day_panel.html:56
+#, python-format
+msgid "days left: %(count)s"
+msgstr ""
+
+#: templates/habits/_day_panel.html:56
+msgid "over, missed"
+msgstr ""
+
+#: templates/habits/_day_panel.html:65
+msgid "last"
+msgstr ""
+
+#: templates/habits/_day_panel.html:71
+msgid "Everything for this week and month is done."
+msgstr ""
+
+#: templates/habits/_day_panel.html:74
+msgid "Done"
+msgstr ""
+
+#: templates/habits/_day_panel.html:84
+#, python-format
+msgid "day %(number)s"
+msgstr ""
+
+#: templates/habits/_day_panel.html:84
+msgid "locked"
+msgstr ""
+
+#: templates/habits/_day_panel.html:89
+msgid "points"
+msgstr ""
+
+#: templates/habits/_day_panel.html:90
+msgid "Minimum met"
+msgstr ""
+
+#: templates/habits/_day_panel.html:94
+msgid "Mr. Paralympia has locked this day, so its exercises stay as they are."
+msgstr ""
+
+#: templates/habits/_day_panel.html:94
+msgid ""
+"Mr. Paralympia's daily minimum stands in for your goals of these exercises; "
+"they sync both ways."
+msgstr ""
+
+#: templates/habits/_day_panel.html:105
+#, python-format
+msgid "%(points)s points per %(unit)s"
+msgstr ""
+
+#: templates/habits/_day_panel.html:105
+#, python-format
+msgid "%(points)s points each"
+msgstr ""
+
+#: templates/habits/_day_panel.html:109
+msgid "week"
+msgstr ""
+
+#: templates/habits/_day_panel.html:109
+msgid "month"
+msgstr ""
+
+#: templates/habits/_day_panel.html:111 templates/habits/overview.html:78
+msgid "over the limit"
+msgstr ""
+
+#: templates/habits/_day_panel.html:117
+msgid "done"
+msgstr ""
+
+#: templates/habits/_day_panel.html:120
+msgid "Less"
+msgstr ""
+
+#: templates/habits/_day_panel.html:122
+msgid "More"
+msgstr ""
+
+#: templates/habits/_day_panel.html:133
+msgid "Save"
+msgstr ""
+
+#: templates/habits/_day_panel.html:135
+msgid "Not saved yet, trying again…"
+msgstr ""
+
+#: templates/habits/_day_panel.html:137
+msgid "Saves itself. You can change any day, as far back as you like."
+msgstr ""
+
+#: templates/habits/activities.html:3 templates/habits/overview.html:21
+#: templates/habits/usage.html:36 templates/layouts/app.html:40
+msgid "Activities"
+msgstr ""
+
+#: templates/habits/activities.html:4 templates/layouts/app.html:12
+msgid "activities"
+msgstr ""
+
+#: templates/habits/activities.html:5
+msgid "What I track and what I aim for"
+msgstr ""
+
+#: templates/habits/activities.html:9
+msgid ""
+"Switch on what you want to track and set your own goal or limit for each "
+"activity. A switched-off activity disappears from your day and overview; its "
+"records stay."
+msgstr ""
+
+#: templates/habits/activities.html:12
+msgid "New activity"
+msgstr ""
+
+#: templates/habits/activities.html:29
+msgid ""
+"Everyone can use it: it's switched on for you and off for the others. "
+"Without an English name the Czech one is shown in English."
+msgstr ""
+
+#: templates/habits/activities.html:30
+msgid "Add"
+msgstr ""
+
+#: templates/habits/activities.html:42
+msgid "Syncs with Mr. Paralympia if you play there"
+msgstr ""
+
+#: templates/habits/activities.html:43
+msgid "New"
+msgstr ""
+
+#: templates/habits/activities.html:44
+msgid "during the challenge Mr. Paralympia's points instead"
+msgstr ""
+
+#: templates/habits/activities.html:58
+msgid ""
+"Valid from today; the days before keep the goal they had. A weekly or "
+"monthly goal counts the whole week or month: a sum, or the number of days "
+"for a tick."
+msgstr ""
+
+#: templates/habits/activities.html:61
+msgid "from"
+msgstr ""
+
+#: templates/habits/activities.html:62
+msgid "before"
+msgstr ""
+
+#: templates/habits/activities.html:62
+msgid "default"
+msgstr ""
+
+#: templates/habits/activities.html:65
+msgid "Save goal"
+msgstr ""
+
+#: templates/habits/activities.html:72
+msgid "Stays on while you play Mr. Paralympia"
+msgstr ""
+
+#: templates/habits/day.html:3 templates/layouts/app.html:38
+msgid "My day"
+msgstr ""
+
+#: templates/habits/day.html:4 templates/layouts/app.html:10
+msgid "my-day"
+msgstr ""
+
+#: templates/habits/overview.html:3 templates/habits/usage.html:45
+#: templates/layouts/app.html:39
+msgid "Overview"
+msgstr ""
+
+#: templates/habits/overview.html:4 templates/layouts/app.html:11
+msgid "overview"
+msgstr ""
+
+#: templates/habits/overview.html:5
+msgid "read only"
+msgstr ""
+
+#: templates/habits/overview.html:10
+#, python-format
+msgid ""
+"You are looking at the overview of %(name)s. It is read only; records are "
+"fixed in Django admin."
+msgstr ""
+
+#: templates/habits/overview.html:11
+msgid "Records in Django admin"
+msgstr ""
+
+#: templates/habits/overview.html:16
+msgid "Period"
+msgstr ""
+
+#: templates/habits/overview.html:20
+msgid "Rows"
+msgstr ""
+
+#: templates/habits/overview.html:22
+msgid "Categories"
+msgstr ""
+
+#: templates/habits/overview.html:25
+msgid "Earlier"
+msgstr ""
+
+#: templates/habits/overview.html:27
+msgid "Later"
+msgstr ""
+
+#: templates/habits/overview.html:36
+msgid "Category"
+msgstr ""
+
+#: templates/habits/overview.html:36
+msgid "Activity"
+msgstr ""
+
+#: templates/habits/overview.html:40
+msgid "Met"
+msgstr ""
+
+#: templates/habits/overview.html:77
+msgid "some, not enough"
+msgstr ""
+
+#: templates/habits/overview.html:79
+msgid "logged, judged by the week or month"
+msgstr ""
+
+#: templates/habits/overview.html:80
+msgid "category under 60 percent"
+msgstr ""
+
+#: templates/habits/overview.html:81
+msgid "nothing"
+msgstr ""
+
+#: templates/habits/overview.html:84
+msgid ""
+"Every day is judged by the goal it had then. The last column counts the days "
+"a daily goal was met, or shows the latest week or month of other goals."
+msgstr ""
+
+#: templates/habits/overview.html:85
+msgid ""
+"On the days of the Mr. Paralympia challenge its exercises count by its "
+"points: the row shows them, green once the daily minimum is there."
+msgstr ""
+
+#: templates/habits/overview.html:86
+msgid "Click a cell to change that day."
+msgstr ""
+
+#: templates/habits/overview.html:89
+msgid "Nothing is tracked yet."
+msgstr ""
+
+#: templates/habits/usage.html:3
+msgid "Usage"
+msgstr ""
+
+#: templates/habits/usage.html:4 templates/layouts/app.html:17
+msgid "usage"
+msgstr ""
+
+#: templates/habits/usage.html:5 templates/layouts/app.html:16
+msgid "Admin only"
+msgstr ""
+
+#: templates/habits/usage.html:9
+msgid "Approved users"
+msgstr ""
+
+#: templates/habits/usage.html:10
+msgid "Active today"
+msgstr ""
+
+#: templates/habits/usage.html:11
+msgid "Active in the last 7 days"
+msgstr ""
+
+#: templates/habits/usage.html:16
+msgid "People with a record, by day"
+msgstr ""
+
+#: templates/habits/usage.html:16
+msgid "last 30 days"
+msgstr ""
+
+#: templates/habits/usage.html:20
+msgid "today"
+msgstr ""
+
+#: templates/habits/usage.html:25
+msgid "Approve in Django admin"
+msgstr ""
+
+#: templates/habits/usage.html:33
+msgid "Users"
+msgstr ""
+
+#: templates/habits/usage.html:33
+msgid "read only; records are fixed in Django admin"
+msgstr ""
+
+#: templates/habits/usage.html:36
+msgid "User"
+msgstr ""
+
+#: templates/habits/usage.html:36
+msgid "Last record"
+msgstr ""
+
+#: templates/habits/usage.html:36
+msgid "Days with a record (30)"
+msgstr ""
+
+#: templates/habits/usage.html:44
+msgid "plays"
+msgstr ""
+
+#: templates/habits/usage.html:55
+msgid "Activities added by users"
+msgstr ""
+
+#: templates/habits/usage.html:60
+msgid "no English name"
+msgstr ""
+
+#: templates/habits/usage.html:61
+#, python-format
+msgid "tracked by %(count)s"
+msgstr ""
+
+#: templates/layouts/app.html:7 templates/layouts/entrance.html:6
+msgid "If it isn't tallied, it doesn't count."
+msgstr ""
+
+#: templates/layouts/app.html:9
+msgid "Habits"
+msgstr ""
+
+#: templates/layouts/app.html:13
+msgid "Me"
+msgstr ""

@@ -1,2 +1,116 @@
-# carky
-Daily routine tracker for my friends
+# Čárky
+
+Co se nezapíše, to se nepočítá. Čárky jsou deník denních návyků: kliky, voda, spánek, nehty, nádobí…
+Každý si zapne, co chce sledovat, nastaví si vlastní cíle a každý den odškrtává.
+
+## Jak to funguje
+
+- Registrace e-mailem a heslem (s ověřením e-mailu a Cloudflare Turnstile proti botům) nebo přes Google.
+  Nový účet schvaluje admin; kdo je schválený v Mr. Paralympia, toho synchronizace schválí sama.
+- Každý vidí jen své záznamy. Admin vidí přehled kohokoli (jen ke čtení, `používání`) a opravuje v Django adminu.
+- **Aktivity** jsou společné pro všechny. Kdo přidá novou, má ji zapnutou on, ostatním se ukáže vypnutá
+  s cedulkou „Nové“. Duplicity hlídá porovnání názvů bez diakritiky a velikosti písmen.
+  Nový uživatel dostane zapnuté aktivity s `is_default`.
+- **Cíle**: aktivita má výchozí cíl, každý si ho může přepsat: alespoň / nejvýše / bez cíle, za den / týden / měsíc.
+  Změna platí od dneška, starší dny se dál hodnotí podle cíle, který tehdy platil (`habits.Goal.valid_from`).
+  Týdenní a měsíční cíl hodnotí celý týden nebo měsíc podle cíle platného na jeho konci.
+- **Můj den** se ukládá sám na pozadí (`static/js/app.js`). Zpětně jde upravit libovolný den,
+  včera a dnes jsou na jedno kliknutí. Týdenní a měsíční cíle, které ještě nejsou splněné, ukazuje checklist.
+- **Přehled** po týdnech a měsících, po aktivitách nebo po kategoriích. Nic se neukládá, všechno se počítá
+  ze záznamů a cílů při každém zobrazení (`habits/progress.py`).
+- Čeština je výchozí, angličtinu si uživatel přepne ručně. Aktivita bez anglického názvu se ukáže česky.
+- Výchozí aktivity a cíle zakládá datová migrace `habits/migrations/0002_default_activities.py`.
+
+## Synchronizace s Mr. Paralympia
+
+Worker `sync` (`python manage.py sync_paralympia --forever`) se každou minutu ptá API Mr. Paralympia
+(`/api/sync/`) a páruje uživatele podle e-mailu. Synchronizují se aktivity s vyplněným `paralympia_key`
+(kliky, dřepy, sedy-lehy, shyby, běh) a jen u hráčů, kteří mají ve výzvě zaplaceno.
+
+- U každé buňky (uživatel, cvik, den) si Čárky pamatují hodnotu, na které se obě aplikace shodly naposledy
+  (`Record.synced_value`). Změna na jedné straně se propíše na druhou, když se změnily obě, vyhrává Mr. Paralympia.
+- Do Mr. Paralympia jdou jen dny, které tam ještě nejsou zamčené. Starší změny zůstanou jen v Čárkách.
+- Každá šedesátá synchronizace (jednou za hodinu) projde celou výzvu, ne jen otevřené dny.
+  Ručně: `python manage.py sync_paralympia --all-days`.
+- Dny před startem aktuální výzvy se nesynchronizují.
+
+Hráč Mr. Paralympia zapisuje jeho cviky podle jeho pravidel, ve dnech výzvy (od startu do konce):
+
+- Místo vlastních cílů těch cviků platí jeden denní cíl: minimum bodů z Mr. Paralympia. Body za kus nebo
+  za km, jednotky, start, konec a zamykání dnů posílá API, synchronizace je ukládá do `habits.Challenge`
+  a `Activity.paralympia_points`.
+- Opakování se zapisují celá, kilometry na jedno desetinné místo (u cviků s `paralympia_key` pro všechny).
+- Den, který Mr. Paralympia zamkl, jde v Čárkách u jeho cviků jen číst.
+- Jeho cviky má hráč zapnuté všechny, protože se mu body sčítají ze všech.
+
+Zapíná se vyplněním `PARALYMPIA_URL` a `PARALYMPIA_SYNC_TOKEN` (stejná hodnota jako `SYNC_TOKEN` v Mr. Paralympia).
+
+## Lokální vývoj
+
+Potřebuješ Python 3.13 a `gettext` (kvůli překladům).
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+export DJANGO_DEBUG=1
+python manage.py compilemessages
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+python manage.py test
+```
+
+Bez `POSTGRES_DB` běží na SQLite, bez `EMAIL_HOST_USER` se e-maily vypisují do konzole,
+bez Turnstile klíčů se ochrana proti botům přeskočí a bez `PARALYMPIA_URL` se nesynchronizuje.
+
+Po změně textů:
+
+```bash
+python manage.py makemessages -l cs -l en --ignore='*/migrations/*' --ignore='.venv/*'
+python manage.py compilemessages
+```
+
+## Nasazení na DigitalOcean
+
+Běží na stejném dropletu (`207.154.251.240`) jako Mr. Paralympia a Zpěvník, za společným Caddy
+v `/srv/edge` (viz README Mr. Paralympia). Aplikace poslouchá jen na `127.0.0.1:8003`.
+
+Vlastní Postgres nemá: kvůli paměti používá ten z Mr. Paralympia (databáze a uživatel `carky`).
+Kontejnery se proto připojují do sítě `mr_paralympia_default`, kde je jeho Postgres pod jménem `db`.
+Služby se jmenují `carky` a `carky-sync`, protože jméno `web` v té síti patří Djangu Mr. Paralympia.
+Než se v Mr. Paralympia spustí `docker compose down`, je potřeba zastavit Čárky (`docker compose stop`),
+jinak síť nejde smazat.
+
+1. Databáze, jednou (heslo pak patří do `.env` jako `POSTGRES_PASSWORD`):
+
+   ```bash
+   cd /srv/mr_paralympia
+   docker compose exec -T db psql -U paralympia -d paralympia \
+     -c "CREATE ROLE carky LOGIN PASSWORD '<heslo>'" -c "CREATE DATABASE carky OWNER carky"
+   ```
+
+2. Kód se na droplet nahrává z počítače přes rsync, `.env` na serveru zůstává:
+
+   ```bash
+   rsync -av --delete --exclude .git --exclude .venv --exclude .env --exclude db.sqlite3 \
+     --exclude __pycache__ --exclude .idea --exclude '*.mo' --exclude staticfiles \
+     ./ root@207.154.251.240:/srv/carky/
+   ssh root@207.154.251.240 'cd /srv/carky && docker compose up -d --build'
+   ```
+
+   Poprvé ještě `cp .env.example .env` (a vyplnit) a admin:
+   `docker compose exec carky python manage.py createsuperuser`.
+
+3. V `/srv/edge/Caddyfile` je blok
+
+   ```
+   carky.mat3s.cz {
+       reverse_proxy 127.0.0.1:8003
+   }
+   ```
+
+   a po změně stačí `cd /srv/edge && docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
+
+4. Google OAuth klient má redirect URI `https://carky.mat3s.cz/accounts/google/login/callback/`.
+5. Zálohy databáze dělá každou noc `backup.sh` z repa `mat3s.cz` do `/srv/backups/carky/`.
