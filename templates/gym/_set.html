@@ -1,0 +1,9 @@
+{% load i18n %}{# One set; all four inputs always, so the page's lists of exercise, weight, reps and seconds stay in step. #}
+<div class="set">
+  <input type="hidden" name="exercise" value="{{ exercise_id }}">
+  <label class="w"><input name="weight" value="{{ set_weight }}" inputmode="decimal" autocomplete="off" aria-label="kg"><span>kg</span></label>
+  <span class="x w" aria-hidden="true">×</span>
+  <label class="r"><input name="reps" value="{{ set_reps }}" inputmode="numeric" autocomplete="off" aria-label="{% trans 'reps' %}"></label>
+  <label class="s"><input name="seconds" value="{{ set_seconds }}" inputmode="numeric" autocomplete="off" aria-label="{% trans 'seconds' %}"><span>s</span></label>
+  <button type="button" class="remove" data-remove-set aria-label="{% trans 'Remove the set' %}">×</button>
+</div>

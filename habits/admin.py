@@ -5,11 +5,13 @@ from habits.models import Activity, Goal, Record
 
 @admin.register(Activity)
 class ActivityAdmin(admin.ModelAdmin):
-    list_display = ['name_cs', 'name_en', 'category', 'is_default', 'paralympia_key', 'created_by', 'created_at']
+    list_display = [
+        'name_cs', 'name_en', 'category', 'is_default', 'paralympia_key', 'is_gym_log', 'created_by', 'created_at',
+    ]
     list_filter = ['category', 'is_default']
     search_fields = ['name_cs', 'name_en']
     exclude = ['trackers']
-    readonly_fields = ['created_by', 'created_at']
+    readonly_fields = ['is_gym_log', 'created_by', 'created_at']
 
 
 @admin.register(Goal)

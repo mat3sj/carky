@@ -1,0 +1,82 @@
+{% load i18n habits %}
+{% comment %}
+  The page builds the workout itself (static/js/app.js): adding sets and exercises needs no server. It sends the whole
+  workout in the background once the user pauses, and keeps it in the browser until the server has it, so a gym
+  without signal loses nothing. Only the parts marked data-server-part come back from the server's answer.
+{% endcomment %}
+<div class="stack">
+  {% include "partials/day_nav.html" with page_url_name="gym_workout" %}
+
+  <div id="gym-summary" data-server-part>
+    <div class="card summary">
+      <div class="summary-head">
+        <div>
+          <div class="hint">{% trans "Workout" %} · {{ date|date:"l j. n. Y" }}</div>
+          {% if set_count %}
+            <div class="big num">{{ blocks|length }} <small>{% blocktrans count count=blocks|length %}exercise{% plural %}exercises{% endblocktrans %}</small> · {{ set_count }} <small>{% blocktrans count count=set_count %}set{% plural %}sets{% endblocktrans %}</small></div>
+          {% else %}
+            <div class="big">– <small>{% trans "nothing yet" %}</small></div>
+          {% endif %}
+        </div>
+        {% if volume %}<span class="pill neutral" title="{% trans 'Weight × reps of the exercises with weights' %}">{% trans "volume" %} {{ volume|number }} kg</span>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div id="gym-repeat" data-server-part>
+    {% if last_workout %}
+      <form class="card note view-as" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="repeat">
+        <span>{% blocktrans with date=last_workout.date|date:"j. n." %}Last workout on {{ date }}{% endblocktrans %}: {{ last_workout_exercises|join:", " }}</span>
+        <button class="btn" type="submit">{% trans "Repeat it" %}</button>
+      </form>
+    {% endif %}
+  </div>
+
+  <p class="hint sync-note" data-sync-note hidden>{% trans "Not saved yet, kept in this browser and trying again…" %}</p>
+  <form class="stack" method="post" action="{% url 'gym_workout' date.isoformat %}" data-autosave="gym" data-saved-at="{{ version }}">
+    {% csrf_token %}
+    <div class="stack" data-blocks>
+      {% for block in blocks %}{% include "gym/_block.html" %}{% endfor %}
+    </div>
+    <div class="add-exercise">
+      <select data-add-exercise aria-label="{% trans 'Add an exercise' %}">
+        <option value="">+ {% trans "Add an exercise" %}</option>
+        {% for label, group_exercises in exercise_choices %}
+          <optgroup label="{{ label }}">
+            {% for exercise in group_exercises %}<option value="{{ exercise.id }}">{{ exercise.name }}</option>{% endfor %}
+          </optgroup>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="gym-note">{% trans "Note" %}</label>
+      <textarea id="gym-note" name="note" rows="2" maxlength="2000">{{ note }}</textarea>
+    </div>
+    <noscript><p class="hint">{% trans "Adding sets needs JavaScript." %}</p><div><button class="btn primary" type="submit">{% trans "Save" %}</button></div></noscript>
+  </form>
+  <div id="gym-errors" class="field-errors" data-server-part>{% if errors %}<ul class="errorlist">{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}</div>
+  <p class="hint">{% trans "Saves itself. + set copies the last set, so change only what's different. Your workouts are only yours." %}</p>
+
+  <details class="card add-activity"{% if is_exercise_form_open %} open{% endif %}>
+    <summary>+ {% trans "An exercise is missing from the list" %}</summary>
+    <form class="form" method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_exercise">
+      <div class="two-fields">
+        <div class="field"><label for="{{ exercise_form.name_cs.id_for_label }}">{{ exercise_form.name_cs.label }} <span class="required">*</span></label>{{ exercise_form.name_cs }}{{ exercise_form.name_cs.errors }}</div>
+        <div class="field"><label for="{{ exercise_form.name_en.id_for_label }}">{{ exercise_form.name_en.label }}</label>{{ exercise_form.name_en }}{{ exercise_form.name_en.errors }}</div>
+      </div>
+      <div class="two-fields">
+        <div class="field"><label for="{{ exercise_form.muscle_group.id_for_label }}">{{ exercise_form.muscle_group.label }}</label>{{ exercise_form.muscle_group }}{{ exercise_form.muscle_group.errors }}</div>
+        <div class="field"><label for="{{ exercise_form.kind.id_for_label }}">{{ exercise_form.kind.label }}</label>{{ exercise_form.kind }}{{ exercise_form.kind.errors }}</div>
+      </div>
+      <p class="hint">{% trans "The list is shared: everyone can use the new exercise. What you log stays yours." %}</p>
+      <div><button class="btn primary" type="submit">{% trans "Add to the list and the workout" %}</button></div>
+    </form>
+  </details>
+</div>
+<template id="gym-block">{% include "gym/_block.html" with block=None %}</template>
+<template id="gym-set">{% include "gym/_set.html" with exercise_id="" set_weight="" set_reps="" set_seconds="" %}</template>
+{{ exercises|json_script:"gym-exercises" }}

@@ -1,0 +1,13 @@
+{% load i18n habits %}{# An exercise of the workout and its sets; empty in the page's template for adding one. #}
+<section class="card block" data-exercise="{{ block.exercise.id }}" data-kind="{{ block.exercise.kind }}">
+  <h2 class="card-title">
+    <a href="{% if block %}{% url 'gym_exercise' block.exercise.id %}{% endif %}" data-name>{{ block.exercise.name }}</a>
+    <span class="hint" id="{% if block %}gym-meta-{{ block.exercise.id }}{% endif %}" data-server-part>{% if block.record %}<span class="pill ok" title="{{ block.record.text }}">{% trans "New record" %}</span> {% endif %}{{ block.last }}</span>
+  </h2>
+  <div class="sets">
+    {% for workout_set in block.sets %}
+      {% include "gym/_set.html" with exercise_id=block.exercise.id set_weight=workout_set.weight|input_number set_reps=workout_set.reps|default_if_none:"" set_seconds=workout_set.seconds|default_if_none:"" %}
+    {% endfor %}
+  </div>
+  <div class="block-foot"><button type="button" class="btn" data-add-set>+ {% trans "set" %}</button></div>
+</section>

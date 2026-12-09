@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 10:59+0100\n"
+"POT-Creation-Date: 2026-12-09 13:46+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,57 +50,201 @@ msgstr ""
 msgid "Profile saved."
 msgstr ""
 
-#: config/settings.py:107
+#: config/settings.py:109
 msgid "Czech"
 msgstr ""
 
-#: config/settings.py:108
+#: config/settings.py:110
 msgid "English"
 msgstr ""
 
-#: habits/forms.py:64 templates/habits/activities.html:47
-msgid "Goal"
+#: gym/forms.py:36
+msgid "The workout arrived incomplete. Reload the page."
 msgstr ""
 
-#: habits/forms.py:66
-msgid "How much"
+#: gym/forms.py:44
+msgid "An exercise is no longer on the list. Reload the page."
 msgstr ""
 
-#: habits/forms.py:74
-msgid "Per"
+#: gym/forms.py:50
+#, python-format
+msgid "%(exercise)s, set %(number)s: %(error)s"
 msgstr ""
 
-#: habits/forms.py:79
-msgid "Enter how much."
-msgstr ""
-
-#: habits/forms.py:106
+#: gym/forms.py:139 habits/forms.py:107
 msgid "Name in Czech"
 msgstr ""
 
-#: habits/forms.py:107
+#: gym/forms.py:140 habits/forms.py:108
 msgid "Name in English (optional)"
 msgstr ""
 
-#: habits/forms.py:108
-msgid "Done or not, without a number"
+#: gym/forms.py:141
+msgid "Muscle group"
+msgstr ""
+
+#: gym/forms.py:142
+msgid "What is logged"
+msgstr ""
+
+#: gym/forms.py:157
+#, python-format
+msgid "“%(name)s” is already on the list."
+msgstr ""
+
+#: gym/models.py:16
+msgid "weight × reps"
+msgstr ""
+
+#: gym/models.py:17
+msgid "bodyweight reps, optionally with extra weight"
+msgstr ""
+
+#: gym/models.py:18
+msgid "time in seconds"
+msgstr ""
+
+#: gym/models.py:28
+msgid "Chest"
+msgstr ""
+
+#: gym/models.py:29
+msgid "Back"
+msgstr ""
+
+#: gym/models.py:30
+msgid "Legs"
+msgstr ""
+
+#: gym/models.py:31
+msgid "Shoulders"
+msgstr ""
+
+#: gym/models.py:32
+msgid "Arms"
+msgstr ""
+
+#: gym/models.py:33
+msgid "Core"
+msgstr ""
+
+#: gym/models.py:35 habits/models.py:49
+msgid "name in Czech"
+msgstr ""
+
+#: gym/models.py:36 habits/models.py:50
+msgid "name in English"
+msgstr ""
+
+#: gym/models.py:37
+msgid "muscle group"
+msgstr ""
+
+#: gym/models.py:38
+msgid "what is logged"
+msgstr ""
+
+#: gym/models.py:58 habits/models.py:160
+msgid "date"
+msgstr ""
+
+#: gym/models.py:59
+msgid "note"
+msgstr ""
+
+#: gym/models.py:83
+msgid "kg"
+msgstr ""
+
+#: gym/models.py:84 templates/gym/_set.html:6
+msgid "reps"
+msgstr ""
+
+#: gym/models.py:85 templates/gym/_set.html:7
+msgid "seconds"
+msgstr ""
+
+#: gym/views.py:27
+#, python-format
+msgid "last time %(date)s: %(sets)s"
+msgstr ""
+
+#: gym/views.py:37
+msgid "Recently"
+msgstr ""
+
+#: gym/views.py:135
+#, python-format
+msgid "%(name)s added to the list of exercises."
+msgstr ""
+
+#: gym/views.py:179
+msgid "Longest"
+msgstr ""
+
+#: gym/views.py:181
+msgid "Most reps"
+msgstr ""
+
+#: gym/views.py:183
+msgid "Most extra weight"
+msgstr ""
+
+#: gym/views.py:186
+msgid "Heaviest"
+msgstr ""
+
+#: gym/views.py:187 templates/gym/exercise.html:36
+msgid "Estimated 1RM"
+msgstr ""
+
+#: gym/views.py:217
+msgid "estimated 1RM, kg"
+msgstr ""
+
+#: gym/views.py:218
+msgid "most reps in a set"
+msgstr ""
+
+#: gym/views.py:219
+msgid "longest, s"
+msgstr ""
+
+#: habits/forms.py:65 templates/habits/activities.html:48
+msgid "Goal"
+msgstr ""
+
+#: habits/forms.py:67
+msgid "How much"
+msgstr ""
+
+#: habits/forms.py:75
+msgid "Per"
+msgstr ""
+
+#: habits/forms.py:80
+msgid "Enter how much."
 msgstr ""
 
 #: habits/forms.py:109
-msgid "Unit (optional), e.g. km, min, l"
+msgid "Done or not, without a number"
 msgstr ""
 
 #: habits/forms.py:110
+msgid "Unit (optional), e.g. km, min, l"
+msgstr ""
+
+#: habits/forms.py:111
 msgid "Step of the − and + buttons"
 msgstr ""
 
-#: habits/forms.py:133
+#: habits/forms.py:134
 #, python-format
 msgid "“%(name)s” already exists, just switch it on."
 msgstr ""
 
-#: habits/models.py:15 habits/models.py:133
-#: templates/habits/_day_panel.html:107 templates/habits/activities.html:44
+#: habits/models.py:15 habits/models.py:140 templates/habits/_day_panel.html:98
+#: templates/habits/activities.html:45
 msgid "no goal"
 msgstr ""
 
@@ -124,116 +268,108 @@ msgstr ""
 msgid "a month"
 msgstr ""
 
-#: habits/models.py:31
+#: habits/models.py:41
 msgid "Sport"
 msgstr ""
 
-#: habits/models.py:32
+#: habits/models.py:42
 msgid "Lifestyle"
 msgstr ""
 
-#: habits/models.py:33
+#: habits/models.py:43
 msgid "Hygiene"
 msgstr ""
 
-#: habits/models.py:34
+#: habits/models.py:44
 msgid "Household"
 msgstr ""
 
-#: habits/models.py:35
+#: habits/models.py:45
 msgid "Mind"
 msgstr ""
 
-#: habits/models.py:38
+#: habits/models.py:48
 msgid "category"
 msgstr ""
 
-#: habits/models.py:39
-msgid "name in Czech"
-msgstr ""
-
-#: habits/models.py:40
-msgid "name in English"
-msgstr ""
-
-#: habits/models.py:41
+#: habits/models.py:51
 msgid "done or not"
 msgstr ""
 
-#: habits/models.py:42
+#: habits/models.py:52
 msgid "unit"
 msgstr ""
 
-#: habits/models.py:43
+#: habits/models.py:53
 msgid "step"
 msgstr ""
 
-#: habits/models.py:45
+#: habits/models.py:55
 msgid "default goal"
 msgstr ""
 
-#: habits/models.py:46
+#: habits/models.py:56
 msgid "default target"
 msgstr ""
 
-#: habits/models.py:47
+#: habits/models.py:57
 msgid "default period"
 msgstr ""
 
-#: habits/models.py:48
+#: habits/models.py:58
 msgid "tracked by new users"
 msgstr ""
 
-#: habits/models.py:50
+#: habits/models.py:60
 msgid "Mr. Paralympia exercise"
 msgstr ""
 
-#: habits/models.py:57
+#: habits/models.py:68
 msgid "Mr. Paralympia points per unit"
 msgstr ""
 
-#: habits/models.py:64
+#: habits/models.py:76 templates/habits/activities.html:42
+msgid "gym log"
+msgstr ""
+
+#: habits/models.py:77
 msgid "order"
 msgstr ""
 
-#: habits/models.py:116
+#: habits/models.py:123
 msgid "valid from"
 msgstr ""
 
-#: habits/models.py:117 templates/habits/activities.html:44
+#: habits/models.py:124 templates/habits/activities.html:45
 msgid "goal"
 msgstr ""
 
-#: habits/models.py:118
+#: habits/models.py:125
 msgid "target"
 msgstr ""
 
-#: habits/models.py:119
+#: habits/models.py:126
 msgid "period"
 msgstr ""
 
-#: habits/models.py:135
+#: habits/models.py:142
 msgid "none at all"
 msgstr ""
 
-#: habits/models.py:137
+#: habits/models.py:144
 msgid "every day"
 msgstr ""
 
-#: habits/models.py:153
-msgid "date"
-msgstr ""
-
-#: habits/models.py:154
+#: habits/models.py:161
 msgid "value"
 msgstr ""
 
-#: habits/views.py:365
+#: habits/views.py:380
 #, python-format
 msgid "%(name)s added and switched on. Set its goal below."
 msgstr ""
 
-#: habits/views.py:383
+#: habits/views.py:398
 #, python-format
 msgid "Goal for %(name)s saved, valid from today."
 msgstr ""
@@ -285,11 +421,11 @@ msgstr ""
 msgid "Already have an account? <a href=\"%(login_url)s\">Sign in</a>."
 msgstr ""
 
-#: templates/accounts/profile.html:3 templates/layouts/app.html:41
+#: templates/accounts/profile.html:3 templates/layouts/app.html:43
 msgid "Profile"
 msgstr ""
 
-#: templates/accounts/profile.html:4 templates/layouts/app.html:14
+#: templates/accounts/profile.html:4 templates/layouts/app.html:15
 msgid "profile"
 msgstr ""
 
@@ -335,188 +471,318 @@ msgstr ""
 msgid "Only you and the app's admin will see your records."
 msgstr ""
 
-#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:24
+#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:25
 msgid "Sign out"
 msgstr ""
 
-#: templates/habits/_day_panel.html:9
-msgid "Quick day"
+#: templates/gym/_block.html:5
+msgid "New record"
 msgstr ""
 
-#: templates/habits/_day_panel.html:10
-msgid "Yesterday"
+#: templates/gym/_block.html:12 templates/gym/_workout_panel.html:16
+msgid "set"
+msgid_plural "sets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/gym/_set.html:8
+msgid "Remove the set"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:14
+msgid "Workout"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:16
+msgid "exercise"
+msgid_plural "exercises"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/gym/_workout_panel.html:18
+msgid "nothing yet"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:21
+msgid "Weight × reps of the exercises with weights"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:21
+msgid "volume"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:31
+#, python-format
+msgid "Last workout on %(date)s"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:32
+msgid "Repeat it"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:37
+msgid "Not saved yet, kept in this browser and trying again…"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:44 templates/gym/_workout_panel.html:45
+msgid "Add an exercise"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:54
+msgid "Note"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:57
+msgid "Adding sets needs JavaScript."
+msgstr ""
+
+#: templates/gym/_workout_panel.html:57 templates/habits/_day_panel.html:126
+msgid "Save"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:60
+msgid ""
+"Saves itself. + set copies the last set, so change only what's different. "
+"Your workouts are only yours."
+msgstr ""
+
+#: templates/gym/_workout_panel.html:63
+msgid "An exercise is missing from the list"
+msgstr ""
+
+#: templates/gym/_workout_panel.html:75
+msgid ""
+"The list is shared: everyone can use the new exercise. What you log stays "
+"yours."
+msgstr ""
+
+#: templates/gym/_workout_panel.html:76
+msgid "Add to the list and the workout"
+msgstr ""
+
+#: templates/gym/exercise.html:4 templates/gym/workout.html:4
+#: templates/layouts/app.html:13
+msgid "gym"
+msgstr ""
+
+#: templates/gym/exercise.html:9
+msgid "Today's workout"
+msgstr ""
+
+#: templates/gym/exercise.html:18
+msgid "Workouts"
+msgstr ""
+
+#: templates/gym/exercise.html:18
+msgid "since"
+msgstr ""
+
+#: templates/gym/exercise.html:23 templates/gym/exercise.html:26
+msgid "Progress"
+msgstr ""
+
+#: templates/gym/exercise.html:33
+msgid "History"
+msgstr ""
+
+#: templates/gym/exercise.html:36
+msgid "Day"
+msgstr ""
+
+#: templates/gym/exercise.html:36
+msgid "Sets"
+msgstr ""
+
+#: templates/gym/exercise.html:36
+msgid "Best"
+msgstr ""
+
+#: templates/gym/exercise.html:36
+msgid "Volume"
+msgstr ""
+
+#: templates/gym/exercise.html:48
+msgid ""
+"The estimated 1RM is the weight you could lift once, by Epley's formula: "
+"weight × (1 + reps / 30). It is rough above ten reps."
+msgstr ""
+
+#: templates/gym/exercise.html:50
+msgid "You haven't logged this exercise yet."
+msgstr ""
+
+#: templates/gym/workout.html:3 templates/layouts/app.html:42
+msgid "Gym"
 msgstr ""
 
 #: templates/habits/_day_panel.html:11
-msgid "Today"
-msgstr ""
-
-#: templates/habits/_day_panel.html:14
-msgid "Previous day"
-msgstr ""
-
-#: templates/habits/_day_panel.html:15
-msgid "Another day"
-msgstr ""
-
-#: templates/habits/_day_panel.html:16
-msgid "Next day"
-msgstr ""
-
-#: templates/habits/_day_panel.html:21
 msgid "Yesterday is empty."
 msgstr ""
 
-#: templates/habits/_day_panel.html:21
+#: templates/habits/_day_panel.html:11
 msgid "Fill it in"
 msgstr ""
 
-#: templates/habits/_day_panel.html:25
+#: templates/habits/_day_panel.html:15
 msgid "You don't track anything yet."
 msgstr ""
 
-#: templates/habits/_day_panel.html:25
+#: templates/habits/_day_panel.html:15
 msgid "Choose activities"
 msgstr ""
 
-#: templates/habits/_day_panel.html:33
+#: templates/habits/_day_panel.html:23
 msgid "Daily goals"
 msgstr ""
 
-#: templates/habits/_day_panel.html:34 templates/habits/overview.html:76
+#: templates/habits/_day_panel.html:24 templates/habits/overview.html:76
 msgid "met"
 msgstr ""
 
-#: templates/habits/_day_panel.html:37
+#: templates/habits/_day_panel.html:27
 msgid "All met"
 msgstr ""
 
-#: templates/habits/_day_panel.html:39
+#: templates/habits/_day_panel.html:29
 #, python-format
 msgid "To go: %(count)s"
 msgstr ""
 
-#: templates/habits/_day_panel.html:41
+#: templates/habits/_day_panel.html:31
 #, python-format
 msgid "Missed: %(count)s"
 msgstr ""
 
-#: templates/habits/_day_panel.html:52
+#: templates/habits/_day_panel.html:42
 msgid "Still to do"
 msgstr ""
 
-#: templates/habits/_day_panel.html:52
+#: templates/habits/_day_panel.html:42
 msgid "weekly and monthly goals"
 msgstr ""
 
-#: templates/habits/_day_panel.html:55 templates/habits/overview.html:17
+#: templates/habits/_day_panel.html:45 templates/habits/overview.html:17
 msgid "Week"
 msgstr ""
 
-#: templates/habits/_day_panel.html:55 templates/habits/overview.html:18
+#: templates/habits/_day_panel.html:45 templates/habits/overview.html:18
 msgid "Month"
 msgstr ""
 
-#: templates/habits/_day_panel.html:55
+#: templates/habits/_day_panel.html:45
 msgid "until"
 msgstr ""
 
-#: templates/habits/_day_panel.html:56
+#: templates/habits/_day_panel.html:46
 #, python-format
 msgid "days left: %(count)s"
 msgstr ""
 
-#: templates/habits/_day_panel.html:56
+#: templates/habits/_day_panel.html:46
 msgid "over, missed"
 msgstr ""
 
-#: templates/habits/_day_panel.html:65
+#: templates/habits/_day_panel.html:56
 msgid "last"
 msgstr ""
 
-#: templates/habits/_day_panel.html:71
+#: templates/habits/_day_panel.html:62
 msgid "Everything for this week and month is done."
 msgstr ""
 
-#: templates/habits/_day_panel.html:74
+#: templates/habits/_day_panel.html:65
 msgid "Done"
 msgstr ""
 
-#: templates/habits/_day_panel.html:84
+#: templates/habits/_day_panel.html:75
 #, python-format
 msgid "day %(number)s"
 msgstr ""
 
-#: templates/habits/_day_panel.html:84
+#: templates/habits/_day_panel.html:75
 msgid "locked"
 msgstr ""
 
-#: templates/habits/_day_panel.html:89
+#: templates/habits/_day_panel.html:80
 msgid "points"
 msgstr ""
 
-#: templates/habits/_day_panel.html:90
+#: templates/habits/_day_panel.html:81
 msgid "Minimum met"
 msgstr ""
 
-#: templates/habits/_day_panel.html:94
+#: templates/habits/_day_panel.html:85
 msgid "Mr. Paralympia has locked this day, so its exercises stay as they are."
 msgstr ""
 
-#: templates/habits/_day_panel.html:94
+#: templates/habits/_day_panel.html:85
 msgid ""
 "Mr. Paralympia's daily minimum stands in for your goals of these exercises; "
 "they sync both ways."
 msgstr ""
 
-#: templates/habits/_day_panel.html:105
+#: templates/habits/_day_panel.html:96
 #, python-format
 msgid "%(points)s points per %(unit)s"
 msgstr ""
 
-#: templates/habits/_day_panel.html:105
+#: templates/habits/_day_panel.html:96
 #, python-format
 msgid "%(points)s points each"
 msgstr ""
 
-#: templates/habits/_day_panel.html:109
+#: templates/habits/_day_panel.html:100
 msgid "week"
 msgstr ""
 
-#: templates/habits/_day_panel.html:109
+#: templates/habits/_day_panel.html:100
 msgid "month"
 msgstr ""
 
-#: templates/habits/_day_panel.html:111 templates/habits/overview.html:78
+#: templates/habits/_day_panel.html:102 templates/habits/overview.html:78
 msgid "over the limit"
 msgstr ""
 
-#: templates/habits/_day_panel.html:117
+#: templates/habits/_day_panel.html:108
+#, python-format
+msgid "%(count)s exercise"
+msgid_plural "%(count)s exercises"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/habits/_day_panel.html:108
+#, python-format
+msgid "%(count)s set"
+msgid_plural "%(count)s sets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/habits/_day_panel.html:108
+msgid "Log a workout"
+msgstr ""
+
+#: templates/habits/_day_panel.html:110
 msgid "done"
 msgstr ""
 
-#: templates/habits/_day_panel.html:120
+#: templates/habits/_day_panel.html:113
 msgid "Less"
 msgstr ""
 
-#: templates/habits/_day_panel.html:122
+#: templates/habits/_day_panel.html:115
 msgid "More"
 msgstr ""
 
-#: templates/habits/_day_panel.html:133
-msgid "Save"
-msgstr ""
-
-#: templates/habits/_day_panel.html:135
+#: templates/habits/_day_panel.html:128
 msgid "Not saved yet, trying again…"
 msgstr ""
 
-#: templates/habits/_day_panel.html:137
+#: templates/habits/_day_panel.html:130
 msgid "Saves itself. You can change any day, as far back as you like."
 msgstr ""
 
 #: templates/habits/activities.html:3 templates/habits/overview.html:21
-#: templates/habits/usage.html:36 templates/layouts/app.html:40
+#: templates/habits/usage.html:36 templates/layouts/app.html:41
 msgid "Activities"
 msgstr ""
 
@@ -550,45 +816,49 @@ msgid "Add"
 msgstr ""
 
 #: templates/habits/activities.html:42
-msgid "Syncs with Mr. Paralympia if you play there"
+msgid "Ticked off by the gym log on the days with a workout"
 msgstr ""
 
 #: templates/habits/activities.html:43
-msgid "New"
+msgid "Syncs with Mr. Paralympia if you play there"
 msgstr ""
 
 #: templates/habits/activities.html:44
+msgid "New"
+msgstr ""
+
+#: templates/habits/activities.html:45
 msgid "during the challenge Mr. Paralympia's points instead"
 msgstr ""
 
-#: templates/habits/activities.html:58
+#: templates/habits/activities.html:59
 msgid ""
 "Valid from today; the days before keep the goal they had. A weekly or "
 "monthly goal counts the whole week or month: a sum, or the number of days "
 "for a tick."
 msgstr ""
 
-#: templates/habits/activities.html:61
+#: templates/habits/activities.html:62
 msgid "from"
 msgstr ""
 
-#: templates/habits/activities.html:62
+#: templates/habits/activities.html:63
 msgid "before"
 msgstr ""
 
-#: templates/habits/activities.html:62
+#: templates/habits/activities.html:63
 msgid "default"
 msgstr ""
 
-#: templates/habits/activities.html:65
+#: templates/habits/activities.html:66
 msgid "Save goal"
 msgstr ""
 
-#: templates/habits/activities.html:72
+#: templates/habits/activities.html:73
 msgid "Stays on while you play Mr. Paralympia"
 msgstr ""
 
-#: templates/habits/day.html:3 templates/layouts/app.html:38
+#: templates/habits/day.html:3 templates/layouts/app.html:39
 msgid "My day"
 msgstr ""
 
@@ -597,7 +867,7 @@ msgid "my-day"
 msgstr ""
 
 #: templates/habits/overview.html:3 templates/habits/usage.html:45
-#: templates/layouts/app.html:39
+#: templates/layouts/app.html:40
 msgid "Overview"
 msgstr ""
 
@@ -692,11 +962,11 @@ msgstr ""
 msgid "Usage"
 msgstr ""
 
-#: templates/habits/usage.html:4 templates/layouts/app.html:17
+#: templates/habits/usage.html:4 templates/layouts/app.html:18
 msgid "usage"
 msgstr ""
 
-#: templates/habits/usage.html:5 templates/layouts/app.html:16
+#: templates/habits/usage.html:5 templates/layouts/app.html:17
 msgid "Admin only"
 msgstr ""
 
@@ -773,6 +1043,30 @@ msgstr ""
 msgid "Habits"
 msgstr ""
 
-#: templates/layouts/app.html:13
+#: templates/layouts/app.html:14
 msgid "Me"
+msgstr ""
+
+#: templates/partials/day_nav.html:3
+msgid "Quick day"
+msgstr ""
+
+#: templates/partials/day_nav.html:4
+msgid "Yesterday"
+msgstr ""
+
+#: templates/partials/day_nav.html:5
+msgid "Today"
+msgstr ""
+
+#: templates/partials/day_nav.html:8
+msgid "Previous day"
+msgstr ""
+
+#: templates/partials/day_nav.html:9
+msgid "Another day"
+msgstr ""
+
+#: templates/partials/day_nav.html:10
+msgid "Next day"
 msgstr ""

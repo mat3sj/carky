@@ -289,3 +289,28 @@ table.list { width: 100%; border-collapse: collapse; font-size: 14px; }
 .paralympia .big small { font-size: 14px; color: var(--muted); font-weight: 700; }
 .stepper button:disabled, .switch:disabled { opacity: .45; cursor: not-allowed; }
 .stepper input:disabled { color: var(--muted); }
+
+/* Gym */
+.tag.gym { text-decoration: none; color: var(--accent); }
+.activity .gym-link { font-size: 13.5px; min-height: 38px; }
+.block .card-title a { color: inherit; text-decoration: none; }
+.block .card-title a:hover { text-decoration: underline; }
+.block .card-title .hint { font-weight: 400; }
+.sets { counter-reset: set; }
+.set { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-top: 1px solid var(--border); }
+.set:first-child { border-top: 0; }
+.set::before { counter-increment: set; content: counter(set); width: 18px; flex: none; text-align: right; font-size: 13px; font-weight: 700; color: var(--muted); }
+.set label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); }
+.set input { width: 72px; height: 38px; border: 1px solid var(--border); border-radius: 8px; text-align: center; font: inherit; font-size: 16px; font-weight: 700; background: var(--surface); color: var(--fg); }
+.set .x { color: var(--muted); font-weight: 700; }
+.set .remove { margin-left: auto; width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 20px; }
+.set .remove:hover { background: var(--danger-bg); color: var(--danger); }
+.block[data-kind="time"] .w, .block[data-kind="time"] .r, .block:not([data-kind="time"]) .s { display: none; }
+.block[data-kind="bodyweight"] label.w::before { content: "+"; font-size: 15px; font-weight: 700; }
+.block-foot { padding: 4px 14px 12px; }
+.add-exercise select { font: inherit; font-size: 16px; font-weight: 700; width: 100%; min-height: 44px; padding: 8px 12px; border: 1px dashed var(--accent); border-radius: 10px; background: var(--surface); color: var(--accent); }
+.chart { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 12px 14px 0; }
+.chart-scale { display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; color: var(--muted); text-align: right; }
+.chart svg { width: 100%; height: 150px; display: block; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.chart polyline { fill: none; stroke: var(--ok-strong); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.list td.num { white-space: nowrap; }

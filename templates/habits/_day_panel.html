@@ -5,17 +5,7 @@
   states, errors) are taken from the server's answer, and only when no newer change waits to be saved.
 {% endcomment %}
 <div class="stack">
-  <div class="day-head">
-    <nav class="segment" aria-label="{% trans 'Quick day' %}">
-      <a class="{% if date == yesterday %}on{% endif %}" href="{% url 'day' yesterday.isoformat %}">{% trans "Yesterday" %}<small>{{ yesterday|date:"D j. n." }}</small></a>
-      <a class="{% if date == today %}on{% endif %}" href="{% url 'day' %}">{% trans "Today" %}<small>{{ today|date:"D j. n." }}</small></a>
-    </nav>
-    <div class="day-nav">
-      <a class="icon-btn" href="{% url 'day' previous_date.isoformat %}" aria-label="{% trans 'Previous day' %}">‹</a>
-      <input type="date" value="{{ date.isoformat }}" max="{{ today.isoformat }}" data-day-url="{% url 'day' 'DATE' %}" aria-label="{% trans 'Another day' %}">
-      {% if next_date %}<a class="icon-btn" href="{% url 'day' next_date.isoformat %}" aria-label="{% trans 'Next day' %}">›</a>{% else %}<span class="icon-btn off" aria-hidden="true">›</span>{% endif %}
-    </div>
-  </div>
+  {% include "partials/day_nav.html" with page_url_name="day" %}
 
   {% if is_yesterday_empty %}
     <div class="card note">{% trans "Yesterday is empty." %} <a class="btn" href="{% url 'day' yesterday.isoformat %}">{% trans "Fill it in" %}</a></div>
@@ -57,14 +47,15 @@
           </div>
           <div class="check-items">
             {% for item in group.items %}
-              {# The label ticks the box (or focuses the field) of the activity further down, which then saves itself. #}
-              <label class="check-item" for="id_activity-{{ item.activity.id }}">
+              {# The label ticks the box (or focuses the field) of the activity further down, which then saves itself; #}
+              {# the gym activity is ticked off by a workout. #}
+              {% if item.activity.is_gym_log %}<a class="check-item" href="{% url 'gym_workout' date.isoformat %}">{% else %}<label class="check-item" for="id_activity-{{ item.activity.id }}">{% endif %}
                 {% if item.activity.is_yes_no %}<span class="box" aria-hidden="true"></span>{% else %}<span class="ring" style="--p: {{ item.progress.percent }}"></span>{% endif %}
                 <span>
                   <b>{{ item.activity.name }}</b>
                   <small>{{ item.progress.total|amount:item.activity }} / {{ item.progress.goal.target|amount:item.activity }}{% if item.last_date %} · {% trans "last" %} {{ item.last_date|date:"D j. n." }}{% endif %}</small>
                 </span>
-              </label>
+              {% if item.activity.is_gym_log %}</a>{% else %}</label>{% endif %}
             {% endfor %}
           </div>
         {% empty %}
@@ -77,7 +68,7 @@
     {% endif %}
   </div>
 
-  <form class="stack" method="post" action="{% url 'day' date.isoformat %}" data-autosave>
+  <form class="stack" method="post" action="{% url 'day' date.isoformat %}" data-autosave="day">
     {% csrf_token %}
     {% for section in sections %}
       <section class="card">
@@ -113,7 +104,9 @@
               </span>
             </label>
             <div class="control">
-              {% if row.activity.is_yes_no %}
+              {% if row.gym %}
+                <a class="btn gym-link" href="{{ row.gym.url }}">{% if row.gym.set_count %}{% blocktrans count count=row.gym.exercise_count %}{{ count }} exercise{% plural %}{{ count }} exercises{% endblocktrans %} · {% blocktrans count count=row.gym.set_count %}{{ count }} set{% plural %}{{ count }} sets{% endblocktrans %}{% else %}{% trans "Log a workout" %}{% endif %} →</a>
+              {% elif row.activity.is_yes_no %}
                 <span class="tick">{{ row.field }}<span aria-hidden="true">{% trans "done" %}</span></span>
               {% else %}
                 <div class="stepper">
@@ -132,7 +125,7 @@
     {% endfor %}
     <noscript><div><button class="btn primary" type="submit">{% trans "Save" %}</button></div></noscript>
   </form>
-  <p id="day-sync" class="hint sync-note" hidden>{% trans "Not saved yet, trying again…" %}</p>
+  <p class="hint sync-note" data-sync-note hidden>{% trans "Not saved yet, trying again…" %}</p>
   <p class="hint">
     {% trans "Saves itself. You can change any day, as far back as you like." %}
   </p>

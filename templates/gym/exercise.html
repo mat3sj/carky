@@ -1,0 +1,53 @@
+{% extends "layouts/app.html" %}
+{% load i18n habits %}
+{% block title %}{{ exercise.name }}{% endblock %}
+{% block heading %}# {% trans "gym" %}{% endblock %}
+{% block subheading %}{{ exercise.name }}{% endblock %}
+{% block main %}
+<div class="stack">
+  <div class="toolbar">
+    <a class="btn" href="{% url 'gym_workout' %}">‹ {% trans "Today's workout" %}</a>
+    <span class="hint">{{ exercise.get_muscle_group_display }} · {{ exercise.get_kind_display }}</span>
+  </div>
+
+  {% if rows %}
+    <div class="kpis">
+      {% for label, text, date in records %}
+        <div class="card kpi"><span>{{ label }}</span><b class="num">{{ text }}</b><span>{{ date|date:"j. n. Y" }}</span></div>
+      {% endfor %}
+      <div class="card kpi"><span>{% trans "Workouts" %}</span><b class="num">{{ rows|length }}</b><span>{% trans "since" %} {{ first_date|date:"j. n. Y" }}</span></div>
+    </div>
+
+    {% if chart %}
+      <section class="card">
+        <h2 class="card-title">{% trans "Progress" %}<span class="hint">{{ measure_label }}</span></h2>
+        <div class="chart">
+          <div class="chart-scale num"><span>{{ chart_high|number }}</span><span>{{ chart_low|number }}</span></div>
+          <svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="{% trans 'Progress' %}: {{ measure_label }}"><polyline points="{{ chart }}"/></svg>
+        </div>
+        <div class="bars-axis hint"><span>{{ first_date|date:"j. n. Y" }}</span><span>{{ rows.0.date|date:"j. n. Y" }}</span></div>
+      </section>
+    {% endif %}
+
+    <section class="card">
+      <h2 class="card-title">{% trans "History" %}</h2>
+      <div class="table-scroll flat">
+        <table class="list">
+          <tr><th>{% trans "Day" %}</th><th>{% trans "Sets" %}</th><th>{% if is_weight %}{% trans "Estimated 1RM" %}{% else %}{% trans "Best" %}{% endif %}</th>{% if is_weight %}<th>{% trans "Volume" %}</th>{% endif %}</tr>
+          {% for row in rows %}
+            <tr>
+              <td class="num"><a href="{% url 'gym_workout' row.date.isoformat %}">{{ row.date|date:"j. n. Y" }}</a></td>
+              <td>{% for workout_set in row.sets %}{{ workout_set.text }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+              <td class="num">{% if is_weight %}{{ row.measure|number }} kg{% else %}{{ row.best.text }}{% endif %}</td>
+              {% if is_weight %}<td class="num">{{ row.volume|number }} kg</td>{% endif %}
+            </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </section>
+    {% if is_weight %}<p class="hint">{% trans "The estimated 1RM is the weight you could lift once, by Epley's formula: weight × (1 + reps / 30). It is rough above ten reps." %}</p>{% endif %}
+  {% else %}
+    <div class="card note">{% trans "You haven't logged this exercise yet." %}</div>
+  {% endif %}
+</div>
+{% endblock %}
