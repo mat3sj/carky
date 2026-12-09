@@ -21,6 +21,24 @@ Každý si zapne, co chce sledovat, nastaví si vlastní cíle a každý den od�
 - Čeština je výchozí, angličtinu si uživatel přepne ručně. Aktivita bez anglického názvu se ukáže česky.
 - Výchozí aktivity a cíle zakládá datová migrace `habits/migrations/0002_default_activities.py`.
 
+## Tréninkový deník do posilovny
+
+Aplikace `gym`, oddělená od aktivit: u posilovny se zapisují série (váha × opakování) a důležité je, jestli zvedáš
+víc než minule, ne denní součet.
+
+- **Cviky** jsou společné jako aktivity (32 výchozích v `gym/migrations/0002_default_exercises.py`, nové přidá kdokoli).
+  Každý cvik má partii a druh: váha × opakování, vlastní váha (opakování, případně + kg zátěže), nebo čas.
+- **Trénink** je jeden na den (`gym.Workout`): série v pořadí, jak se cvičily, a poznámka. Nový cvik se předvyplní
+  první sérií z minula, „+ série“ zkopíruje poslední sérii, prázdný den nabídne zopakovat minulý trénink.
+- Stránka si trénink skládá sama a posílá ho na pozadí celý (`gym/forms.py`, `static/js/app.js`). Co server ještě
+  nemá, drží v prohlížeči (`localStorage`) a pošle, až bude signál, i po zavření a novém otevření stránky.
+  Rozpracovaná verze se vrátí jen na tu verzi tréninku, ze které vznikla, nikdy přes změny z jiného zařízení.
+- **Napojení na čárky**: aktivita Posilovna (`Activity.is_gym_log`) se odškrtává sama ve dnech s tréninkem, takže
+  cíl „2× týdně“, checklist i přehled fungují jako u jiných aktivit. Kdo má Posilovnu zapnutou, vidí deník v menu.
+- **Stránka cviku**: historie, rekordy a graf vývoje. U cviků se závažím se porovnává odhad 1RM podle Epleyho vzorce,
+  váha × (1 + opakování / 30); u vlastní váhy opakování, u času sekundy.
+- Cviky z deníku se do Mr. Paralympia nepočítají (shyby se zátěží nejsou shyby bez ní).
+
 ## Synchronizace s Mr. Paralympia
 
 Worker `sync` (`python manage.py sync_paralympia --forever`) se každou minutu ptá API Mr. Paralympia

@@ -26,7 +26,17 @@ PERIOD_CHOICES = [
 ]
 
 
-class Activity(models.Model):
+class NamedInTwoLanguages:
+    """A thing named in Czech and, optionally, in English."""
+
+    @property
+    def name(self):
+        if get_language() == 'en':
+            return self.name_en or self.name_cs
+        return self.name_cs
+
+
+class Activity(NamedInTwoLanguages, models.Model):
     CATEGORY_CHOICES = [
         ('sport', _('Sport')),
         ('lifestyle', _('Lifestyle')),
@@ -62,6 +72,8 @@ class Activity(models.Model):
         blank=True,
         editable=False,
     )
+    # Ticked off by the gym log (the gym app) on the days with a workout, never by hand.
+    is_gym_log = models.BooleanField(_('gym log'), default=False, editable=False)
     order = models.PositiveSmallIntegerField(_('order'), default=1000)
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -85,12 +97,6 @@ class Activity(models.Model):
 
     def __str__(self):
         return self.name
-
-    @property
-    def name(self):
-        if get_language() == 'en':
-            return self.name_en or self.name_cs
-        return self.name_cs
 
     @property
     def decimal_places(self):

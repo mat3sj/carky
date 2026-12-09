@@ -1,0 +1,12 @@
+{% load i18n %}{# Yesterday, today, the days around and any other day, of the page named page_url_name. #}
+<div class="day-head">
+  <nav class="segment" aria-label="{% trans 'Quick day' %}">
+    <a class="{% if date == yesterday %}on{% endif %}" href="{% url page_url_name yesterday.isoformat %}">{% trans "Yesterday" %}<small>{{ yesterday|date:"D j. n." }}</small></a>
+    <a class="{% if date == today %}on{% endif %}" href="{% url page_url_name %}">{% trans "Today" %}<small>{{ today|date:"D j. n." }}</small></a>
+  </nav>
+  <div class="day-nav">
+    <a class="icon-btn" href="{% url page_url_name previous_date.isoformat %}" aria-label="{% trans 'Previous day' %}">‹</a>
+    <input type="date" value="{{ date.isoformat }}" max="{{ today.isoformat }}" data-day-url="{% url page_url_name 'DATE' %}" aria-label="{% trans 'Another day' %}">
+    {% if next_date %}<a class="icon-btn" href="{% url page_url_name next_date.isoformat %}" aria-label="{% trans 'Next day' %}">›</a>{% else %}<span class="icon-btn off" aria-hidden="true">›</span>{% endif %}
+  </div>
+</div>

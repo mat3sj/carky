@@ -13,6 +13,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from gym.models import Workout
 from habits.amounts import format_amount, plain, short_amount
 from habits.forms import ActivityForm, DayForm, GoalForm
 from habits.models import AT_LEAST, AT_MOST, DAY, MONTH, WEEK, Activity, Challenge, Record
@@ -81,6 +82,19 @@ def checklist(journal, date):
     return {'groups': sorted(groups.values(), key=lambda group: group['last_date']), 'done': done}
 
 
+def gym_summary(user, date):
+    """What the gym activity shows on "my day" instead of a tick: the day's workout and a link to it."""
+    workout = Workout.objects \
+        .filter(user=user, date=date) \
+        .annotate(set_count=Count('sets'), exercise_count=Count('sets__exercise', distinct=True)) \
+        .first()
+    return {
+        'url': reverse('gym_workout', args=[date.isoformat()]),
+        'set_count': workout.set_count if workout else 0,
+        'exercise_count': workout.exercise_count if workout else 0,
+    }
+
+
 def day_row(journal, form, activity, date):
     goal = journal.goal_for(activity, date)
     progress = journal.progress(activity, date)
@@ -96,6 +110,7 @@ def day_row(journal, form, activity, date):
         'field': form.field_for(activity),
         'goal': goal,
         'points': activity.paralympia_points if journal.follows_paralympia(activity, date) else None,
+        'gym': gym_summary(journal.user, date) if activity.is_gym_log else None,
         'state': state,
         'progress': progress,
         'ring': ring,

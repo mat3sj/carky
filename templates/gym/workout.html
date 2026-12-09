@@ -1,0 +1,6 @@
+{% extends "layouts/app.html" %}
+{% load i18n %}
+{% block title %}{% trans "Gym" %}{% endblock %}
+{% block heading %}# {% trans "gym" %}{% endblock %}
+{% block subheading %}{{ date|date:"l j. n. Y" }}{% endblock %}
+{% block main %}{% include "gym/_workout_panel.html" %}{% endblock %}

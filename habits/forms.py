@@ -41,8 +41,9 @@ class DayForm(forms.Form):
                     widget=forms.TextInput(attrs={'inputmode': 'decimal', 'autocomplete': 'off'}),
                 )
             field.label = activity.name
-            # A day Mr. Paralympia has locked stays as it is there; a disabled field keeps its initial value.
-            field.disabled = is_paralympia_locked and activity.paralympia_points is not None
+            # A day Mr. Paralympia has locked stays as it is there, and the gym log ticks off its activity; a
+            # disabled field keeps its initial value.
+            field.disabled = (is_paralympia_locked and activity.paralympia_points is not None) or activity.is_gym_log
             self.fields[field_name(activity)] = field
 
     def field_for(self, activity):

@@ -39,6 +39,7 @@
           <div class="name">
             <b>{{ row.activity.name }}</b>
             {% if LANGUAGE_CODE == 'cs' and row.activity.name_en %}<span class="hint">{{ row.activity.name_en }}</span>{% endif %}
+            {% if row.activity.is_gym_log %}<a class="tag gym" href="{% url 'gym_workout' %}" title="{% trans 'Ticked off by the gym log on the days with a workout' %}">{% trans "gym log" %} →</a>{% endif %}
             {% if row.activity.paralympia_key %}<span class="tag mp" title="{% trans 'Syncs with Mr. Paralympia if you play there' %}">⇄ Mr. Paralympia</span>{% endif %}
             {% if row.is_new %}<span class="tag new">{% trans "New" %}</span>{% endif %}
             <small>{% trans "goal" %}: {{ row.goal|default_if_none:_("no goal") }}{% if row.is_paralympia %} · {% trans "during the challenge Mr. Paralympia's points instead" %}{% endif %}</small>

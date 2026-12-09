@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 10:59+0100\n"
+"POT-Creation-Date: 2026-12-09 13:46+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,7 +29,8 @@ msgstr "Admin schválil tvůj účet. Přihlas se tady: %(url)s"
 
 #: accounts/forms.py:41
 msgid "The anti-bot check failed. Reload the page and try again."
-msgstr "Kontrola proti botům selhala. Načti stránku znovu a zkus to ještě jednou."
+msgstr ""
+"Kontrola proti botům selhala. Načti stránku znovu a zkus to ještě jednou."
 
 #: accounts/models.py:45
 msgid "email"
@@ -51,57 +52,201 @@ msgstr "hraje Mr. Paralympia"
 msgid "Profile saved."
 msgstr "Profil je uložený."
 
-#: config/settings.py:107
+#: config/settings.py:109
 msgid "Czech"
 msgstr "Čeština"
 
-#: config/settings.py:108
+#: config/settings.py:110
 msgid "English"
 msgstr "Angličtina"
 
-#: habits/forms.py:64 templates/habits/activities.html:47
-msgid "Goal"
-msgstr "Cíl"
+#: gym/forms.py:36
+msgid "The workout arrived incomplete. Reload the page."
+msgstr "Trénink nedorazil celý. Načti stránku znovu."
 
-#: habits/forms.py:66
-msgid "How much"
-msgstr "Kolik"
+#: gym/forms.py:44
+msgid "An exercise is no longer on the list. Reload the page."
+msgstr "Jeden cvik už v seznamu není. Načti stránku znovu."
 
-#: habits/forms.py:74
-msgid "Per"
-msgstr "Za"
+#: gym/forms.py:50
+#, python-format
+msgid "%(exercise)s, set %(number)s: %(error)s"
+msgstr "%(exercise)s, %(number)s. série: %(error)s"
 
-#: habits/forms.py:79
-msgid "Enter how much."
-msgstr "Zadej kolik."
-
-#: habits/forms.py:106
+#: gym/forms.py:139 habits/forms.py:107
 msgid "Name in Czech"
 msgstr "Název česky"
 
-#: habits/forms.py:107
+#: gym/forms.py:140 habits/forms.py:108
 msgid "Name in English (optional)"
 msgstr "Název anglicky (nepovinné)"
 
-#: habits/forms.py:108
+#: gym/forms.py:141
+msgid "Muscle group"
+msgstr "Partie"
+
+#: gym/forms.py:142
+msgid "What is logged"
+msgstr "Co se zapisuje"
+
+#: gym/forms.py:157
+#, python-format
+msgid "“%(name)s” is already on the list."
+msgstr "„%(name)s“ už v seznamu je."
+
+#: gym/models.py:16
+msgid "weight × reps"
+msgstr "váha × opakování"
+
+#: gym/models.py:17
+msgid "bodyweight reps, optionally with extra weight"
+msgstr "opakování s vlastní vahou, případně se zátěží navíc"
+
+#: gym/models.py:18
+msgid "time in seconds"
+msgstr "čas v sekundách"
+
+#: gym/models.py:28
+msgid "Chest"
+msgstr "Prsa"
+
+#: gym/models.py:29
+msgid "Back"
+msgstr "Záda"
+
+#: gym/models.py:30
+msgid "Legs"
+msgstr "Nohy"
+
+#: gym/models.py:31
+msgid "Shoulders"
+msgstr "Ramena"
+
+#: gym/models.py:32
+msgid "Arms"
+msgstr "Ruce"
+
+#: gym/models.py:33
+msgid "Core"
+msgstr "Střed těla"
+
+#: gym/models.py:35 habits/models.py:49
+msgid "name in Czech"
+msgstr "název česky"
+
+#: gym/models.py:36 habits/models.py:50
+msgid "name in English"
+msgstr "název anglicky"
+
+#: gym/models.py:37
+msgid "muscle group"
+msgstr "partie"
+
+#: gym/models.py:38
+msgid "what is logged"
+msgstr "co se zapisuje"
+
+#: gym/models.py:58 habits/models.py:160
+msgid "date"
+msgstr "datum"
+
+#: gym/models.py:59
+msgid "note"
+msgstr "poznámka"
+
+#: gym/models.py:83
+msgid "kg"
+msgstr "kg"
+
+#: gym/models.py:84 templates/gym/_set.html:6
+msgid "reps"
+msgstr "opakování"
+
+#: gym/models.py:85 templates/gym/_set.html:7
+msgid "seconds"
+msgstr "sekundy"
+
+#: gym/views.py:27
+#, python-format
+msgid "last time %(date)s: %(sets)s"
+msgstr "minule %(date)s: %(sets)s"
+
+#: gym/views.py:37
+msgid "Recently"
+msgstr "Naposledy"
+
+#: gym/views.py:135
+#, python-format
+msgid "%(name)s added to the list of exercises."
+msgstr "Cvik %(name)s je přidaný do seznamu."
+
+#: gym/views.py:179
+msgid "Longest"
+msgstr "Nejdéle"
+
+#: gym/views.py:181
+msgid "Most reps"
+msgstr "Nejvíc opakování"
+
+#: gym/views.py:183
+msgid "Most extra weight"
+msgstr "Největší zátěž navíc"
+
+#: gym/views.py:186
+msgid "Heaviest"
+msgstr "Nejtěžší série"
+
+#: gym/views.py:187 templates/gym/exercise.html:36
+msgid "Estimated 1RM"
+msgstr "Odhad 1RM"
+
+#: gym/views.py:217
+msgid "estimated 1RM, kg"
+msgstr "odhad 1RM, kg"
+
+#: gym/views.py:218
+msgid "most reps in a set"
+msgstr "nejvíc opakování v sérii"
+
+#: gym/views.py:219
+msgid "longest, s"
+msgstr "nejdéle, s"
+
+#: habits/forms.py:65 templates/habits/activities.html:48
+msgid "Goal"
+msgstr "Cíl"
+
+#: habits/forms.py:67
+msgid "How much"
+msgstr "Kolik"
+
+#: habits/forms.py:75
+msgid "Per"
+msgstr "Za"
+
+#: habits/forms.py:80
+msgid "Enter how much."
+msgstr "Zadej kolik."
+
+#: habits/forms.py:109
 msgid "Done or not, without a number"
 msgstr "Jen splněno, nebo ne, bez čísla"
 
-#: habits/forms.py:109
+#: habits/forms.py:110
 msgid "Unit (optional), e.g. km, min, l"
 msgstr "Jednotka (nepovinné), třeba km, min, l"
 
-#: habits/forms.py:110
+#: habits/forms.py:111
 msgid "Step of the − and + buttons"
 msgstr "Krok tlačítek − a +"
 
-#: habits/forms.py:133
+#: habits/forms.py:134
 #, python-format
 msgid "“%(name)s” already exists, just switch it on."
 msgstr "„%(name)s“ už existuje, stačí ji zapnout."
 
-#: habits/models.py:15 habits/models.py:133
-#: templates/habits/_day_panel.html:107 templates/habits/activities.html:44
+#: habits/models.py:15 habits/models.py:140 templates/habits/_day_panel.html:98
+#: templates/habits/activities.html:45
 msgid "no goal"
 msgstr "bez cíle"
 
@@ -125,117 +270,108 @@ msgstr "za týden"
 msgid "a month"
 msgstr "za měsíc"
 
-#: habits/models.py:31
+#: habits/models.py:41
 msgid "Sport"
 msgstr "Sport"
 
-#: habits/models.py:32
+#: habits/models.py:42
 msgid "Lifestyle"
 msgstr "Životní styl"
 
-#: habits/models.py:33
+#: habits/models.py:43
 msgid "Hygiene"
 msgstr "Hygiena"
 
-#: habits/models.py:34
+#: habits/models.py:44
 msgid "Household"
 msgstr "Domácnost"
 
-#: habits/models.py:35
+#: habits/models.py:45
 msgid "Mind"
 msgstr "Mysl"
 
-#: habits/models.py:38
+#: habits/models.py:48
 msgid "category"
 msgstr "kategorie"
 
-#: habits/models.py:39
-msgid "name in Czech"
-msgstr "název česky"
-
-#: habits/models.py:40
-msgid "name in English"
-msgstr "název anglicky"
-
-#: habits/models.py:41
+#: habits/models.py:51
 msgid "done or not"
 msgstr "splněno, nebo ne"
 
-#: habits/models.py:42
+#: habits/models.py:52
 msgid "unit"
 msgstr "jednotka"
 
-#: habits/models.py:43
+#: habits/models.py:53
 msgid "step"
 msgstr "krok"
 
-#: habits/models.py:45
+#: habits/models.py:55
 msgid "default goal"
 msgstr "výchozí cíl"
 
-#: habits/models.py:46
+#: habits/models.py:56
 msgid "default target"
 msgstr "výchozí hodnota"
 
-#: habits/models.py:47
+#: habits/models.py:57
 msgid "default period"
 msgstr "výchozí období"
 
-#: habits/models.py:48
+#: habits/models.py:58
 msgid "tracked by new users"
 msgstr "zapnutá novým uživatelům"
 
-#: habits/models.py:50
+#: habits/models.py:60
 msgid "Mr. Paralympia exercise"
 msgstr "cvik v Mr. Paralympia"
 
-#: habits/models.py:57
-#| msgid "Mr. Paralympia exercise"
+#: habits/models.py:68
 msgid "Mr. Paralympia points per unit"
 msgstr "body v Mr. Paralympia za jednotku"
 
-#: habits/models.py:64
+#: habits/models.py:76 templates/habits/activities.html:42
+msgid "gym log"
+msgstr "tréninkový deník"
+
+#: habits/models.py:77
 msgid "order"
 msgstr "pořadí"
 
-#: habits/models.py:116
+#: habits/models.py:123
 msgid "valid from"
 msgstr "platí od"
 
-#: habits/models.py:117 templates/habits/activities.html:44
+#: habits/models.py:124 templates/habits/activities.html:45
 msgid "goal"
 msgstr "cíl"
 
-#: habits/models.py:118
+#: habits/models.py:125
 msgid "target"
 msgstr "hodnota"
 
-#: habits/models.py:119
+#: habits/models.py:126
 msgid "period"
 msgstr "období"
 
-#: habits/models.py:135
+#: habits/models.py:142
 msgid "none at all"
 msgstr "vůbec ne"
 
-#: habits/models.py:137
+#: habits/models.py:144
 msgid "every day"
 msgstr "každý den"
 
-#: habits/models.py:153
-msgid "date"
-msgstr "datum"
-
-#: habits/models.py:154
+#: habits/models.py:161
 msgid "value"
 msgstr "hodnota"
 
-#: habits/views.py:365
+#: habits/views.py:380
 #, python-format
 msgid "%(name)s added and switched on. Set its goal below."
 msgstr "Aktivita %(name)s je přidaná a zapnutá. Níže jí nastav cíl."
 
-#: habits/views.py:383
+#: habits/views.py:398
 #, python-format
 msgid "Goal for %(name)s saved, valid from today."
 msgstr "Cíl pro %(name)s je uložený, platí od dneška."
@@ -266,7 +402,9 @@ msgstr "Heslo"
 msgid ""
 "No account yet? <a href=\"%(signup_url)s\">Sign up</a>. Forgot your "
 "password? <a href=\"%(reset_url)s\">Reset it</a>."
-msgstr "Ještě nemáš účet? <a href=\"%(signup_url)s\">Zaregistruj se</a>. Zapomněl(a) jsi heslo? <a href=\"%(reset_url)s\">Obnov si ho</a>."
+msgstr ""
+"Ještě nemáš účet? <a href=\"%(signup_url)s\">Zaregistruj se</a>. Zapomněl(a) "
+"jsi heslo? <a href=\"%(reset_url)s\">Obnov si ho</a>."
 
 #: templates/account/signup.html:3 templates/account/signup.html:6
 #: templates/account/signup.html:16
@@ -287,11 +425,11 @@ msgstr "Po registraci potvrdíš e-mail a počkáš, až tě admin schválí."
 msgid "Already have an account? <a href=\"%(login_url)s\">Sign in</a>."
 msgstr "Už máš účet? <a href=\"%(login_url)s\">Přihlas se</a>."
 
-#: templates/accounts/profile.html:3 templates/layouts/app.html:41
+#: templates/accounts/profile.html:3 templates/layouts/app.html:43
 msgid "Profile"
 msgstr "Profil"
 
-#: templates/accounts/profile.html:4 templates/layouts/app.html:14
+#: templates/accounts/profile.html:4 templates/layouts/app.html:15
 msgid "profile"
 msgstr "profil"
 
@@ -337,188 +475,334 @@ msgstr "Účet ještě musí schválit admin. Až se to stane, přijde ti e-mail
 msgid "Only you and the app's admin will see your records."
 msgstr "Tvoje záznamy uvidíš jen ty a admin aplikace."
 
-#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:24
+#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:25
 msgid "Sign out"
 msgstr "Odhlásit"
 
-#: templates/habits/_day_panel.html:9
-msgid "Quick day"
-msgstr "Rychlá volba dne"
+#: templates/gym/_block.html:5
+msgid "New record"
+msgstr "Nový rekord"
 
-#: templates/habits/_day_panel.html:10
-msgid "Yesterday"
-msgstr "Včera"
+#: templates/gym/_block.html:12 templates/gym/_workout_panel.html:16
+msgid "set"
+msgid_plural "sets"
+msgstr[0] "série"
+msgstr[1] "série"
+msgstr[2] "série"
+msgstr[3] "sérií"
+
+#: templates/gym/_set.html:8
+msgid "Remove the set"
+msgstr "Smazat sérii"
+
+#: templates/gym/_workout_panel.html:14
+msgid "Workout"
+msgstr "Trénink"
+
+#: templates/gym/_workout_panel.html:16
+msgid "exercise"
+msgid_plural "exercises"
+msgstr[0] "cvik"
+msgstr[1] "cviky"
+msgstr[2] "cviku"
+msgstr[3] "cviků"
+
+#: templates/gym/_workout_panel.html:18
+msgid "nothing yet"
+msgstr "zatím nic"
+
+#: templates/gym/_workout_panel.html:21
+msgid "Weight × reps of the exercises with weights"
+msgstr "Váha × opakování u cviků se závažím"
+
+#: templates/gym/_workout_panel.html:21
+msgid "volume"
+msgstr "objem"
+
+#: templates/gym/_workout_panel.html:31
+#, python-format
+msgid "Last workout on %(date)s"
+msgstr "Minulý trénink %(date)s"
+
+#: templates/gym/_workout_panel.html:32
+msgid "Repeat it"
+msgstr "Zopakovat"
+
+#: templates/gym/_workout_panel.html:37
+msgid "Not saved yet, kept in this browser and trying again…"
+msgstr "Zatím neuloženo, schované v prohlížeči, zkouším to znovu…"
+
+#: templates/gym/_workout_panel.html:44 templates/gym/_workout_panel.html:45
+msgid "Add an exercise"
+msgstr "Přidat cvik"
+
+#: templates/gym/_workout_panel.html:54
+msgid "Note"
+msgstr "Poznámka"
+
+#: templates/gym/_workout_panel.html:57
+msgid "Adding sets needs JavaScript."
+msgstr "Přidávání sérií potřebuje JavaScript."
+
+#: templates/gym/_workout_panel.html:57 templates/habits/_day_panel.html:126
+msgid "Save"
+msgstr "Uložit"
+
+#: templates/gym/_workout_panel.html:60
+msgid ""
+"Saves itself. + set copies the last set, so change only what's different. "
+"Your workouts are only yours."
+msgstr ""
+"Ukládá se samo. + série zkopíruje poslední sérii, takže změníš jen to, co se "
+"liší. Tvoje tréninky vidíš jen ty."
+
+#: templates/gym/_workout_panel.html:63
+msgid "An exercise is missing from the list"
+msgstr "Cvik v seznamu chybí"
+
+#: templates/gym/_workout_panel.html:75
+msgid ""
+"The list is shared: everyone can use the new exercise. What you log stays "
+"yours."
+msgstr ""
+"Seznam je společný: nový cvik můžou používat všichni. Co zapíšeš, zůstává "
+"tvoje."
+
+#: templates/gym/_workout_panel.html:76
+msgid "Add to the list and the workout"
+msgstr "Přidat do seznamu a do tréninku"
+
+#: templates/gym/exercise.html:4 templates/gym/workout.html:4
+#: templates/layouts/app.html:13
+msgid "gym"
+msgstr "posilovna"
+
+#: templates/gym/exercise.html:9
+msgid "Today's workout"
+msgstr "Dnešní trénink"
+
+#: templates/gym/exercise.html:18
+msgid "Workouts"
+msgstr "Tréninky"
+
+#: templates/gym/exercise.html:18
+msgid "since"
+msgstr "od"
+
+#: templates/gym/exercise.html:23 templates/gym/exercise.html:26
+msgid "Progress"
+msgstr "Vývoj"
+
+#: templates/gym/exercise.html:33
+msgid "History"
+msgstr "Historie"
+
+#: templates/gym/exercise.html:36
+msgid "Day"
+msgstr "Den"
+
+#: templates/gym/exercise.html:36
+msgid "Sets"
+msgstr "Série"
+
+#: templates/gym/exercise.html:36
+msgid "Best"
+msgstr "Nejlepší"
+
+#: templates/gym/exercise.html:36
+msgid "Volume"
+msgstr "Objem"
+
+#: templates/gym/exercise.html:48
+msgid ""
+"The estimated 1RM is the weight you could lift once, by Epley's formula: "
+"weight × (1 + reps / 30). It is rough above ten reps."
+msgstr ""
+"Odhad 1RM je váha na jedno opakování podle Epleyho vzorce: váha × (1 + "
+"opakování / 30). Nad deset opakování je jen hrubý."
+
+#: templates/gym/exercise.html:50
+msgid "You haven't logged this exercise yet."
+msgstr "Tenhle cvik zatím nemáš zapsaný."
+
+#: templates/gym/workout.html:3 templates/layouts/app.html:42
+msgid "Gym"
+msgstr "Posilovna"
 
 #: templates/habits/_day_panel.html:11
-msgid "Today"
-msgstr "Dnes"
-
-#: templates/habits/_day_panel.html:14
-msgid "Previous day"
-msgstr "Předchozí den"
-
-#: templates/habits/_day_panel.html:15
-msgid "Another day"
-msgstr "Jiný den"
-
-#: templates/habits/_day_panel.html:16
-msgid "Next day"
-msgstr "Další den"
-
-#: templates/habits/_day_panel.html:21
 msgid "Yesterday is empty."
 msgstr "Včerejšek je prázdný."
 
-#: templates/habits/_day_panel.html:21
+#: templates/habits/_day_panel.html:11
 msgid "Fill it in"
 msgstr "Doplnit"
 
-#: templates/habits/_day_panel.html:25
+#: templates/habits/_day_panel.html:15
 msgid "You don't track anything yet."
 msgstr "Zatím nic nesleduješ."
 
-#: templates/habits/_day_panel.html:25
+#: templates/habits/_day_panel.html:15
 msgid "Choose activities"
 msgstr "Vybrat aktivity"
 
-#: templates/habits/_day_panel.html:33
+#: templates/habits/_day_panel.html:23
 msgid "Daily goals"
 msgstr "Denní cíle"
 
-#: templates/habits/_day_panel.html:34 templates/habits/overview.html:76
+#: templates/habits/_day_panel.html:24 templates/habits/overview.html:76
 msgid "met"
 msgstr "splněno"
 
-#: templates/habits/_day_panel.html:37
+#: templates/habits/_day_panel.html:27
 msgid "All met"
 msgstr "Vše splněno"
 
-#: templates/habits/_day_panel.html:39
+#: templates/habits/_day_panel.html:29
 #, python-format
 msgid "To go: %(count)s"
 msgstr "Zbývá: %(count)s"
 
-#: templates/habits/_day_panel.html:41
+#: templates/habits/_day_panel.html:31
 #, python-format
 msgid "Missed: %(count)s"
 msgstr "Nesplněno: %(count)s"
 
-#: templates/habits/_day_panel.html:52
+#: templates/habits/_day_panel.html:42
 msgid "Still to do"
 msgstr "Ještě chybí"
 
-#: templates/habits/_day_panel.html:52
+#: templates/habits/_day_panel.html:42
 msgid "weekly and monthly goals"
 msgstr "týdenní a měsíční cíle"
 
-#: templates/habits/_day_panel.html:55 templates/habits/overview.html:17
+#: templates/habits/_day_panel.html:45 templates/habits/overview.html:17
 msgid "Week"
 msgstr "Týden"
 
-#: templates/habits/_day_panel.html:55 templates/habits/overview.html:18
+#: templates/habits/_day_panel.html:45 templates/habits/overview.html:18
 msgid "Month"
 msgstr "Měsíc"
 
-#: templates/habits/_day_panel.html:55
+#: templates/habits/_day_panel.html:45
 msgid "until"
 msgstr "do"
 
-#: templates/habits/_day_panel.html:56
+#: templates/habits/_day_panel.html:46
 #, python-format
 msgid "days left: %(count)s"
 msgstr "zbývá dní: %(count)s"
 
-#: templates/habits/_day_panel.html:56
+#: templates/habits/_day_panel.html:46
 msgid "over, missed"
 msgstr "skončilo, nesplněno"
 
-#: templates/habits/_day_panel.html:65
+#: templates/habits/_day_panel.html:56
 msgid "last"
 msgstr "naposledy"
 
-#: templates/habits/_day_panel.html:71
+#: templates/habits/_day_panel.html:62
 msgid "Everything for this week and month is done."
 msgstr "Na tento týden a měsíc je vše hotovo."
 
-#: templates/habits/_day_panel.html:74
+#: templates/habits/_day_panel.html:65
 msgid "Done"
 msgstr "Hotovo"
 
-#: templates/habits/_day_panel.html:84
+#: templates/habits/_day_panel.html:75
 #, python-format
 msgid "day %(number)s"
 msgstr "%(number)s. den"
 
-#: templates/habits/_day_panel.html:84
+#: templates/habits/_day_panel.html:75
 msgid "locked"
 msgstr "zamčeno"
 
-#: templates/habits/_day_panel.html:89
+#: templates/habits/_day_panel.html:80
 msgid "points"
 msgstr "bodů"
 
-#: templates/habits/_day_panel.html:90
+#: templates/habits/_day_panel.html:81
 msgid "Minimum met"
 msgstr "Minimum splněno"
 
-#: templates/habits/_day_panel.html:94
+#: templates/habits/_day_panel.html:85
 msgid "Mr. Paralympia has locked this day, so its exercises stay as they are."
 msgstr "Mr. Paralympia už tenhle den zamkl, cviky v něm zůstanou, jak jsou."
 
-#: templates/habits/_day_panel.html:94
+#: templates/habits/_day_panel.html:85
 msgid ""
 "Mr. Paralympia's daily minimum stands in for your goals of these exercises; "
 "they sync both ways."
-msgstr "U těchto cviků místo tvých cílů platí denní minimum z Mr. Paralympia. Synchronizují se oběma směry."
+msgstr ""
+"U těchto cviků místo tvých cílů platí denní minimum z Mr. Paralympia. "
+"Synchronizují se oběma směry."
 
-#: templates/habits/_day_panel.html:105
+#: templates/habits/_day_panel.html:96
 #, python-format
 msgid "%(points)s points per %(unit)s"
 msgstr "%(points)s b. za %(unit)s"
 
-#: templates/habits/_day_panel.html:105
+#: templates/habits/_day_panel.html:96
 #, python-format
 msgid "%(points)s points each"
 msgstr "%(points)s b. za kus"
 
-#: templates/habits/_day_panel.html:109
+#: templates/habits/_day_panel.html:100
 msgid "week"
 msgstr "týden"
 
-#: templates/habits/_day_panel.html:109
+#: templates/habits/_day_panel.html:100
 msgid "month"
 msgstr "měsíc"
 
-#: templates/habits/_day_panel.html:111 templates/habits/overview.html:78
+#: templates/habits/_day_panel.html:102 templates/habits/overview.html:78
 msgid "over the limit"
 msgstr "přes limit"
 
-#: templates/habits/_day_panel.html:117
+#: templates/habits/_day_panel.html:108
+#, python-format
+msgid "%(count)s exercise"
+msgid_plural "%(count)s exercises"
+msgstr[0] "%(count)s cvik"
+msgstr[1] "%(count)s cviky"
+msgstr[2] "%(count)s cviku"
+msgstr[3] "%(count)s cviků"
+
+#: templates/habits/_day_panel.html:108
+#, python-format
+msgid "%(count)s set"
+msgid_plural "%(count)s sets"
+msgstr[0] "%(count)s série"
+msgstr[1] "%(count)s série"
+msgstr[2] "%(count)s série"
+msgstr[3] "%(count)s sérií"
+
+#: templates/habits/_day_panel.html:108
+msgid "Log a workout"
+msgstr "Zapsat trénink"
+
+#: templates/habits/_day_panel.html:110
 msgid "done"
 msgstr "hotovo"
 
-#: templates/habits/_day_panel.html:120
+#: templates/habits/_day_panel.html:113
 msgid "Less"
 msgstr "Méně"
 
-#: templates/habits/_day_panel.html:122
+#: templates/habits/_day_panel.html:115
 msgid "More"
 msgstr "Více"
 
-#: templates/habits/_day_panel.html:133
-msgid "Save"
-msgstr "Uložit"
-
-#: templates/habits/_day_panel.html:135
+#: templates/habits/_day_panel.html:128
 msgid "Not saved yet, trying again…"
 msgstr "Zatím neuloženo, zkouším to znovu…"
 
-#: templates/habits/_day_panel.html:137
+#: templates/habits/_day_panel.html:130
 msgid "Saves itself. You can change any day, as far back as you like."
 msgstr "Ukládá se samo. Upravit jde jakýkoli den, klidně hodně dozadu."
 
 #: templates/habits/activities.html:3 templates/habits/overview.html:21
-#: templates/habits/usage.html:36 templates/layouts/app.html:40
+#: templates/habits/usage.html:36 templates/layouts/app.html:41
 msgid "Activities"
 msgstr "Aktivity"
 
@@ -535,7 +819,9 @@ msgid ""
 "Switch on what you want to track and set your own goal or limit for each "
 "activity. A switched-off activity disappears from your day and overview; its "
 "records stay."
-msgstr "Zapni si, co chceš sledovat, a ke každé aktivitě si nastav vlastní cíl nebo limit. Vypnutá aktivita zmizí z tvého dne a přehledu, záznamy zůstanou."
+msgstr ""
+"Zapni si, co chceš sledovat, a ke každé aktivitě si nastav vlastní cíl nebo "
+"limit. Vypnutá aktivita zmizí z tvého dne a přehledu, záznamy zůstanou."
 
 #: templates/habits/activities.html:12
 msgid "New activity"
@@ -545,53 +831,60 @@ msgstr "Nová aktivita"
 msgid ""
 "Everyone can use it: it's switched on for you and off for the others. "
 "Without an English name the Czech one is shown in English."
-msgstr "Bude ji moct používat každý: tobě se zapne, ostatním bude vypnutá. Bez anglického názvu se v angličtině ukáže český."
+msgstr ""
+"Bude ji moct používat každý: tobě se zapne, ostatním bude vypnutá. Bez "
+"anglického názvu se v angličtině ukáže český."
 
 #: templates/habits/activities.html:30
 msgid "Add"
 msgstr "Přidat"
 
 #: templates/habits/activities.html:42
+msgid "Ticked off by the gym log on the days with a workout"
+msgstr "Odškrtává ji tréninkový deník ve dnech s tréninkem"
+
+#: templates/habits/activities.html:43
 msgid "Syncs with Mr. Paralympia if you play there"
 msgstr "Synchronizuje se s Mr. Paralympia, pokud tam hraješ"
 
-#: templates/habits/activities.html:43
+#: templates/habits/activities.html:44
 msgid "New"
 msgstr "Nové"
 
-#: templates/habits/activities.html:44
+#: templates/habits/activities.html:45
 msgid "during the challenge Mr. Paralympia's points instead"
 msgstr "během výzvy místo něj body z Mr. Paralympia"
 
-#: templates/habits/activities.html:58
+#: templates/habits/activities.html:59
 msgid ""
 "Valid from today; the days before keep the goal they had. A weekly or "
 "monthly goal counts the whole week or month: a sum, or the number of days "
 "for a tick."
-msgstr "Platí od dneška, dřívější dny si nechají cíl, který tehdy měly. Týdenní nebo měsíční cíl počítá celý týden nebo měsíc: součet, u odškrtávání počet dní."
+msgstr ""
+"Platí od dneška, dřívější dny si nechají cíl, který tehdy měly. Týdenní nebo "
+"měsíční cíl počítá celý týden nebo měsíc: součet, u odškrtávání počet dní."
 
-#: templates/habits/activities.html:61
+#: templates/habits/activities.html:62
 msgid "from"
 msgstr "od"
 
-#: templates/habits/activities.html:62
+#: templates/habits/activities.html:63
 msgid "before"
 msgstr "předtím"
 
-#: templates/habits/activities.html:62
+#: templates/habits/activities.html:63
 msgid "default"
 msgstr "výchozí"
 
-#: templates/habits/activities.html:65
+#: templates/habits/activities.html:66
 msgid "Save goal"
 msgstr "Uložit cíl"
 
-#: templates/habits/activities.html:72
-#| msgid "plays Mr. Paralympia"
+#: templates/habits/activities.html:73
 msgid "Stays on while you play Mr. Paralympia"
 msgstr "Zůstává zapnutá, dokud hraješ Mr. Paralympia"
 
-#: templates/habits/day.html:3 templates/layouts/app.html:38
+#: templates/habits/day.html:3 templates/layouts/app.html:39
 msgid "My day"
 msgstr "Můj den"
 
@@ -600,7 +893,7 @@ msgid "my-day"
 msgstr "můj-den"
 
 #: templates/habits/overview.html:3 templates/habits/usage.html:45
-#: templates/layouts/app.html:39
+#: templates/layouts/app.html:40
 msgid "Overview"
 msgstr "Přehled"
 
@@ -617,7 +910,9 @@ msgstr "jen ke čtení"
 msgid ""
 "You are looking at the overview of %(name)s. It is read only; records are "
 "fixed in Django admin."
-msgstr "Díváš se na přehled uživatele %(name)s. Je jen ke čtení, záznamy se opravují v Django adminu."
+msgstr ""
+"Díváš se na přehled uživatele %(name)s. Je jen ke čtení, záznamy se opravují "
+"v Django adminu."
 
 #: templates/habits/overview.html:11
 msgid "Records in Django admin"
@@ -675,13 +970,18 @@ msgstr "nic"
 msgid ""
 "Every day is judged by the goal it had then. The last column counts the days "
 "a daily goal was met, or shows the latest week or month of other goals."
-msgstr "Každý den se hodnotí podle cíle, který tehdy platil. Poslední sloupec počítá dny se splněným denním cílem, u ostatních cílů ukazuje poslední týden nebo měsíc."
+msgstr ""
+"Každý den se hodnotí podle cíle, který tehdy platil. Poslední sloupec počítá "
+"dny se splněným denním cílem, u ostatních cílů ukazuje poslední týden nebo "
+"měsíc."
 
 #: templates/habits/overview.html:85
 msgid ""
 "On the days of the Mr. Paralympia challenge its exercises count by its "
 "points: the row shows them, green once the daily minimum is there."
-msgstr "Ve dnech výzvy Mr. Paralympia se jeho cviky počítají na body: řádek je ukazuje a zezelená, když je denní minimum splněné."
+msgstr ""
+"Ve dnech výzvy Mr. Paralympia se jeho cviky počítají na body: řádek je "
+"ukazuje a zezelená, když je denní minimum splněné."
 
 #: templates/habits/overview.html:86
 msgid "Click a cell to change that day."
@@ -695,11 +995,11 @@ msgstr "Zatím se nic nesleduje."
 msgid "Usage"
 msgstr "Používání"
 
-#: templates/habits/usage.html:4 templates/layouts/app.html:17
+#: templates/habits/usage.html:4 templates/layouts/app.html:18
 msgid "usage"
 msgstr "používání"
 
-#: templates/habits/usage.html:5 templates/layouts/app.html:16
+#: templates/habits/usage.html:5 templates/layouts/app.html:17
 msgid "Admin only"
 msgstr "Jen pro admina"
 
@@ -776,9 +1076,33 @@ msgstr "Co se nezapíše, to se nepočítá."
 msgid "Habits"
 msgstr "Návyky"
 
-#: templates/layouts/app.html:13
+#: templates/layouts/app.html:14
 msgid "Me"
 msgstr "Já"
+
+#: templates/partials/day_nav.html:3
+msgid "Quick day"
+msgstr "Rychlá volba dne"
+
+#: templates/partials/day_nav.html:4
+msgid "Yesterday"
+msgstr "Včera"
+
+#: templates/partials/day_nav.html:5
+msgid "Today"
+msgstr "Dnes"
+
+#: templates/partials/day_nav.html:8
+msgid "Previous day"
+msgstr "Předchozí den"
+
+#: templates/partials/day_nav.html:9
+msgid "Another day"
+msgstr "Jiný den"
+
+#: templates/partials/day_nav.html:10
+msgid "Next day"
+msgstr "Další den"
 
 #~ msgid ""
 #~ "Exercise syncs with Mr. Paralympia within a minute, as long as the day "
