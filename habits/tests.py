@@ -389,6 +389,17 @@ class SyncTests(TestCase):
         self.assertEqual((self.running.paralympia_points, self.running.unit), (20, 'km'))
         self.assertIsNone(Activity.objects.get(paralympia_key='squats').paralympia_points)
 
+        self.state['challenge']['exercises'] += [
+            {'key': 'dips', 'unit': 'reps', 'points_per_unit': '3'},
+            {'key': 'plank', 'unit': 's', 'points_per_unit': '0.2'},
+        ]
+        self.sync()
+        units = {
+            activity.paralympia_key: (activity.paralympia_points, activity.unit, activity.decimal_places)
+            for activity in Activity.objects.filter(paralympia_key__in=['dips', 'plank'])
+        }
+        self.assertEqual(units, {'dips': (3, '', 0), 'plank': (Decimal('0.2'), 's', 0)})
+
         self.state['challenge'] = None
         self.sync()
         self.assertFalse(Challenge.objects.exists())

@@ -50,7 +50,8 @@ class Activity(models.Model):
         _('Mr. Paralympia exercise'),
         max_length=20,
         blank=True,
-        help_text='Exercise key in Mr. Paralympia (pushups, squats, situps, pullups, running); synced both ways.',
+        help_text='Exercise key in Mr. Paralympia (pushups, squats, situps, pullups, dips, plank, running); '
+                  'syncs both ways.',
     )
     # Set by the sync while the exercise is in Mr. Paralympia's current challenge, None otherwise.
     paralympia_points = models.DecimalField(
@@ -93,7 +94,7 @@ class Activity(models.Model):
 
     @property
     def decimal_places(self):
-        """Mr. Paralympia takes whole repetitions and kilometres to one decimal place."""
+        """Mr. Paralympia takes whole repetitions and seconds, and kilometres to one decimal place."""
         if self.paralympia_key:
             return 1 if self.unit == 'km' else 0
         return 2
