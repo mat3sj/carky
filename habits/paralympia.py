@@ -21,6 +21,8 @@ logger = logging.getLogger(__name__)
 
 PULL = 'pull'
 PUSH = 'push'
+# Mr. Paralympia's units as Čárky shows them; repetitions have none.
+PARALYMPIA_UNIT_2_UNIT = {'km': 'km', 's': 's'}
 
 
 def call_api(method, query='', payload=None):
@@ -76,7 +78,7 @@ def save_rules(rules):
     for activity in Activity.objects.exclude(paralympia_key=''):
         exercise = key_2_exercise.get(activity.paralympia_key)
         points = Decimal(exercise['points_per_unit']) if exercise else None
-        unit = ('km' if exercise['unit'] == 'km' else '') if exercise else activity.unit
+        unit = PARALYMPIA_UNIT_2_UNIT.get(exercise['unit'], '') if exercise else activity.unit
         if (activity.paralympia_points, activity.unit) != (points, unit):
             activity.paralympia_points = points
             activity.unit = unit
