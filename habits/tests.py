@@ -392,13 +392,14 @@ class SyncTests(TestCase):
         self.state['challenge']['exercises'] += [
             {'key': 'dips', 'unit': 'reps', 'points_per_unit': '3'},
             {'key': 'plank', 'unit': 's', 'points_per_unit': '0.2'},
+            {'key': 'bulgariansquats', 'unit': 'reps', 'points_per_unit': '2'},
         ]
         self.sync()
         units = {
             activity.paralympia_key: (activity.paralympia_points, activity.unit, activity.decimal_places)
-            for activity in Activity.objects.filter(paralympia_key__in=['dips', 'plank'])
+            for activity in Activity.objects.filter(paralympia_key__in=['dips', 'plank', 'bulgariansquats'])
         }
-        self.assertEqual(units, {'dips': (3, '', 0), 'plank': (Decimal('0.2'), 's', 0)})
+        self.assertEqual(units, {'dips': (3, '', 0), 'plank': (Decimal('0.2'), 's', 0), 'bulgariansquats': (2, '', 0)})
 
         self.state['challenge'] = None
         self.sync()
