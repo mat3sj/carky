@@ -357,7 +357,7 @@ def activities_context(user, journal, bound_goal_form=None, bound_goal_activity=
             (label, [row for row in rows if row['activity'] in activities])
             for label, activities in by_category(journal.activities)
         ],
-        'activity_form': activity_form or ActivityForm(),
+        'activity_form': activity_form or ActivityForm(user=user),
         'is_activity_form_open': activity_form is not None,
     }
 
@@ -366,12 +366,12 @@ def activities_context(user, journal, bound_goal_form=None, bound_goal_activity=
 def activities(request):
     user = request.user
     today = timezone.localdate()
-    # Every activity, also the ones switched off: their goals stay for when they are switched on again.
-    journal = Journal(user, list(Activity.objects.all()), today, today, today, Challenge.of(user))
+    # Every activity they can see, also the ones switched off: their goals stay for when they are switched on again.
+    journal = Journal(user, list(Activity.objects.visible_to(user)), today, today, today, Challenge.of(user))
     if request.method == 'POST':
         action = request.POST.get('action')
         if action == 'add':
-            form = ActivityForm(request.POST)
+            form = ActivityForm(request.POST, user=user)
             if form.is_valid():
                 activity = form.save(commit=False)
                 activity.created_by = user
@@ -382,7 +382,7 @@ def activities(request):
                 })
                 return redirect(f'{reverse("activities")}#activity-{activity.id}')
             return render(request, 'habits/activities.html', activities_context(user, journal, activity_form=form))
-        activity = get_object_or_404(Activity, pk=request.POST.get('activity'))
+        activity = get_object_or_404(Activity.objects.visible_to(user), pk=request.POST.get('activity'))
         if action == 'track':
             if activity.trackers.filter(pk=user.pk).exists():
                 activity.trackers.remove(user)

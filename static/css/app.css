@@ -117,6 +117,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tag { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 0 7px; margin-left: 6px; vertical-align: 1px; background: var(--cell); color: var(--muted); }
 .tag.mp { color: var(--mp); }
 .tag.new { background: var(--warn-bg); color: var(--warn); }
+.tag.private { color: var(--fg); }
 .messages { display: grid; gap: 8px; margin-bottom: 14px; }
 .message { padding: 10px 14px; border-radius: 8px; background: var(--ok-bg); color: var(--ok); font-weight: 700; font-size: 14px; }
 .message.error { background: var(--danger-bg); color: var(--danger); }

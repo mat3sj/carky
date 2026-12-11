@@ -68,6 +68,24 @@ def mark_players(player_emails):
     return {user.email.lower(): user for user in players}
 
 
+def track_challenge_exercises(players):
+    """Players have the challenge's exercises switched on: from the sync after they join it, and from the sync after it
+    adds one. They stay on after the challenge, for the player to switch off."""
+    Tracking = Activity.trackers.through
+    exercise_ids = set(Activity.objects.filter(paralympia_points__isnull=False).values_list('id', flat=True))
+    tracked = set(
+        Tracking.objects
+        .filter(user__in=players, activity_id__in=exercise_ids)
+        .values_list('user_id', 'activity_id')
+    )
+    Tracking.objects.bulk_create([
+        Tracking(user_id=player.id, activity_id=exercise_id)
+        for player in players
+        for exercise_id in exercise_ids
+        if (player.id, exercise_id) not in tracked
+    ])
+
+
 def parse_date(text):
     return datetime.date.fromisoformat(text) if text else None
 
@@ -112,6 +130,7 @@ def sync(all_days=False):
     challenge = save_rules(state['challenge'])
     if challenge is None or not email_2_user:
         return
+    track_challenge_exercises(list(email_2_user.values()))
     open_from = challenge.open_from
     first_date = challenge.start_date if all_days else open_from
     if first_date is None:

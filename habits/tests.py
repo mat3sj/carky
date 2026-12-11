@@ -149,13 +149,30 @@ class FormsTests(TestCase):
     def test_activity_form_refuses_a_name_that_exists(self):
         create_activity('Úklid garáže', name_en='Garage cleaning')
         for name_cs, name_en in [('uklid  GARAZE', ''), ('Garáž', 'garage cleaning')]:
-            form = ActivityForm({'name_cs': name_cs, 'name_en': name_en, 'category': 'home', 'step': '1'})
+            form = ActivityForm(
+                {'name_cs': name_cs, 'name_en': name_en, 'category': 'home', 'step': '1'}, user=self.user,
+            )
             self.assertFalse(form.is_valid())
+
+    def test_private_activity_names_are_unique_per_author(self):
+        boris = create_user('boris@example.cz')
+        create_activity('Sauna', is_private=True, created_by=boris)
+        data = {'name_cs': 'sauna', 'category': 'sport', 'step': '1', 'is_private': 'on'}
+
+        form = ActivityForm(data, user=self.user)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.instance.created_by = self.user
+        form.save()
+        # Boris's own and the shared one are both there for him, Anna's isn't.
+        form = ActivityForm({**data, 'name_cs': 'Sauna', 'is_private': ''}, user=self.user)
+        self.assertFalse(form.is_valid())
+        form = ActivityForm({**data, 'name_cs': 'Sauna', 'is_private': ''}, user=boris)
+        self.assertFalse(form.is_valid())
 
     def test_activity_form_tick_has_no_unit(self):
         form = ActivityForm({
             'name_cs': 'Zalít kytky', 'category': 'home', 'is_yes_no': 'on', 'unit': 'l', 'step': '5',
-        })
+        }, user=self.user)
         self.assertTrue(form.is_valid(), form.errors)
         activity = form.save()
         self.assertEqual((activity.unit, activity.step), ('', 1))
@@ -175,12 +192,13 @@ class ViewsTests(TestCase):
         self.anna = create_user()
         self.boris = create_user('boris@example.cz')
         self.pushups = Activity.objects.get(name_cs='Kliky')
+        self.pushups.trackers.add(self.anna, self.boris)
         self.client.force_login(self.anna)
 
     def test_new_users_track_the_default_activities(self):
         self.assertEqual(
-            set(self.anna.tracked_activities.all()),
-            set(Activity.objects.filter(is_default=True)),
+            set(create_user('cyril@example.cz').tracked_activities.values_list('name_cs', flat=True)),
+            {'Spánek', 'Kroky', 'Voda', 'Sportovní aktivita', 'Čtení'},
         )
 
     def test_unapproved_user_waits(self):
@@ -241,6 +259,20 @@ class ViewsTests(TestCase):
         self.assertEqual(list(activity.trackers.all()), [self.anna])
         self.assertEqual(activity.created_by, self.anna)
 
+    def test_private_activity_is_hidden_from_the_others(self):
+        self.client.post(reverse('activities'), {
+            'action': 'add', 'name_cs': 'Krmení rybiček', 'category': 'home', 'step': '1', 'is_private': 'on',
+        })
+        activity = Activity.objects.get(name_cs='Krmení rybiček')
+        self.assertTrue(activity.is_private)
+        self.assertContains(self.client.get(reverse('activities')), 'Krmení rybiček')
+
+        self.client.force_login(self.boris)
+        self.assertNotContains(self.client.get(reverse('activities')), 'Krmení rybiček')
+        response = self.client.post(reverse('activities'), {'action': 'track', 'activity': activity.id})
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(list(activity.trackers.all()), [self.anna])
+
     def test_switch_and_goal(self):
         url = reverse('activities')
         self.client.post(url, {'action': 'track', 'activity': self.pushups.id})
@@ -259,6 +291,7 @@ class ViewsTests(TestCase):
 
     def test_checklist_shows_unmet_weekly_goals(self):
         bathroom = Activity.objects.get(name_cs='Úklid koupelny')
+        bathroom.trackers.add(self.anna)
         checklist_item = f'class="check-item" for="id_activity-{bathroom.id}"'
         self.assertContains(self.client.get(reverse('day')), checklist_item)
         record(self.anna, bathroom, MONDAY, 1)
@@ -414,6 +447,21 @@ class SyncTests(TestCase):
         self.assertFalse(Challenge.objects.exists())
         self.assertFalse(Activity.objects.filter(paralympia_points__isnull=False).exists())
 
+    def test_players_get_the_challenge_exercises_switched_on(self):
+        squats = Activity.objects.get(paralympia_key='squats')
+        self.anna.tracked_activities.clear()
+        self.state['players'] = []
+        self.sync()
+        self.assertFalse(self.anna.tracked_activities.exists())
+
+        self.state['players'] = ['anna@example.cz']
+        self.sync()
+        self.assertEqual(set(self.anna.tracked_activities.all()), {self.pushups, self.running})
+
+        self.state['challenge']['exercises'].append({'key': 'squats', 'unit': 'reps', 'points_per_unit': '0.5'})
+        self.sync()
+        self.assertEqual(set(self.anna.tracked_activities.all()), {self.pushups, self.running, squats})
+
     def test_approves_users_approved_in_paralympia(self):
         waiting = User.objects.create_user(email='Boris@Example.cz', password='secret-password')
         EmailAddress.objects.create(user=waiting, email=waiting.email, verified=True, primary=True)
@@ -493,7 +541,8 @@ class ParalympiaRulesTests(TestCase):
         self.assertEqual(section['paralympia']['points'], 20)
         self.assertEqual(section['paralympia']['minimum'], 55)
         self.assertEqual([row['points'] for row in section['rows']], [1, 20])
-        self.assertEqual(response.context['daily_count'], 13)  # the push-ups' own goal gives way to the minimum
+        # Four daily defaults and the minimum: the push-ups' own goal gives way to it.
+        self.assertEqual(response.context['daily_count'], 5)
 
     def test_locked_days_stay_as_they_are(self):
         locked_day = TODAY - datetime.timedelta(days=6)

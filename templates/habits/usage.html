@@ -57,6 +57,7 @@
         {% for activity in user_activities %}
           <li>
             <a href="{% url 'admin:habits_activity_change' activity.id %}">{{ activity.name_cs }}</a>
+            {% if activity.is_private %}<span class="tag private">{% trans "private" %}</span>{% endif %}
             {% if not activity.name_en %}<span class="tag new">{% trans "no English name" %}</span>{% endif %}
             <span class="hint">{{ activity.created_by|default:"–" }} · {{ activity.created_at|date:"j. n. Y" }} · {% blocktrans with count=activity.tracker_count %}tracked by {{ count }}{% endblocktrans %}</span>
           </li>

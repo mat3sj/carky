@@ -102,20 +102,22 @@ def simplified(name):
 class ActivityForm(forms.ModelForm):
     class Meta:
         model = Activity
-        fields = ['name_cs', 'name_en', 'category', 'is_yes_no', 'unit', 'step']
+        fields = ['name_cs', 'name_en', 'category', 'is_yes_no', 'unit', 'step', 'is_private']
         labels = {
             'name_cs': _('Name in Czech'),
             'name_en': _('Name in English (optional)'),
             'is_yes_no': _('Done or not, without a number'),
             'unit': _('Unit (optional), e.g. km, min, l'),
             'step': _('Step of the − and + buttons'),
+            'is_private': _('Only for me, the others won’t see it'),
         }
         widgets = {
             'step': forms.TextInput(attrs={'inputmode': 'decimal'}),
         }
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, user, **kwargs):
         super().__init__(*args, **kwargs)
+        self.user = user
         self.fields['step'].localize = True
         self.fields['step'].min_value = Decimal('0.01')
 
@@ -123,7 +125,7 @@ class ActivityForm(forms.ModelForm):
         cleaned_data = super().clean()
         taken_names = {
             simplified(name): activity
-            for activity in Activity.objects.all()
+            for activity in Activity.objects.visible_to(self.user)
             for name in [activity.name_cs, activity.name_en]
             if name
         }

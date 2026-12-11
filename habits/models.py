@@ -37,6 +37,12 @@ class NamedInTwoLanguages:
         return self.name_cs
 
 
+class ActivityQuerySet(models.QuerySet):
+    def visible_to(self, user):
+        """The shared activities and the user's private ones; someone else's private activity doesn't exist for them."""
+        return self.filter(models.Q(is_private=False) | models.Q(created_by=user))
+
+
 class Activity(NamedInTwoLanguages, models.Model):
     CATEGORY_CHOICES = [
         ('sport', _('Sport')),
@@ -47,7 +53,8 @@ class Activity(NamedInTwoLanguages, models.Model):
     ]
 
     category = models.CharField(_('category'), max_length=10, choices=CATEGORY_CHOICES)
-    name_cs = models.CharField(_('name in Czech'), max_length=60, unique=True)
+    # Unique among the shared activities, and among each user's private ones.
+    name_cs = models.CharField(_('name in Czech'), max_length=60)
     name_en = models.CharField(_('name in English'), max_length=60, blank=True)
     is_yes_no = models.BooleanField(_('done or not'), default=False, help_text='A tick instead of a number.')
     unit = models.CharField(_('unit'), max_length=10, blank=True)
@@ -86,12 +93,26 @@ class Activity(NamedInTwoLanguages, models.Model):
         related_name='created_activities',
     )
     created_at = models.DateTimeField(auto_now_add=True)
+    # Only its author sees it; the others can't switch it on, and may add a shared activity of the same name.
+    is_private = models.BooleanField(_('only for its author'), default=False)
     trackers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='tracked_activities', blank=True)
+
+    objects = ActivityQuerySet.as_manager()
 
     class Meta:
         verbose_name_plural = 'activities'
         ordering = ['order', 'name_cs']
         constraints = [
+            models.UniqueConstraint(
+                fields=['name_cs'],
+                condition=models.Q(is_private=False),
+                name='unique_shared_activity_name',
+            ),
+            models.UniqueConstraint(
+                fields=['created_by', 'name_cs'],
+                condition=models.Q(is_private=True),
+                name='unique_private_activity_name',
+            ),
             models.CheckConstraint(
                 condition=models.Q(goal_direction='') | models.Q(goal_target__isnull=False),
                 name='activity_goal_has_target',
