@@ -79,10 +79,13 @@ def save_rules(rules):
         exercise = key_2_exercise.get(activity.paralympia_key)
         points = Decimal(exercise['points_per_unit']) if exercise else None
         unit = PARALYMPIA_UNIT_2_UNIT.get(exercise['unit'], '') if exercise else activity.unit
-        if (activity.paralympia_points, activity.unit) != (points, unit):
+        whole_points = bool(exercise.get('whole_points')) if exercise else False
+        exercise_rules = (points, unit, whole_points)
+        if (activity.paralympia_points, activity.unit, activity.paralympia_whole_points) != exercise_rules:
             activity.paralympia_points = points
             activity.unit = unit
-            activity.save(update_fields=['paralympia_points', 'unit'])
+            activity.paralympia_whole_points = whole_points
+            activity.save(update_fields=['paralympia_points', 'unit', 'paralympia_whole_points'])
     if rules is None:
         Challenge.objects.all().delete()
         return None
