@@ -134,7 +134,7 @@ class Journal:
 
     def paralympia_points(self, date):
         return sum(
-            (self.value(activity, date) * activity.paralympia_points for activity in self.paralympia_activities),
+            (activity.paralympia_points_for(self.value(activity, date)) for activity in self.paralympia_activities),
             Decimal(0),
         )
 

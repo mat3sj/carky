@@ -1,5 +1,6 @@
 """What people track (activities), what they aim for (goals, kept over time) and what they did (records)."""
 import datetime
+from decimal import ROUND_FLOOR
 
 from django.conf import settings
 from django.db import models
@@ -72,6 +73,8 @@ class Activity(NamedInTwoLanguages, models.Model):
         blank=True,
         editable=False,
     )
+    # Set by the sync: Mr. Paralympia rounds a day's points for the exercise down to whole points.
+    paralympia_whole_points = models.BooleanField(default=False, editable=False)
     # Ticked off by the gym log (the gym app) on the days with a workout, never by hand.
     is_gym_log = models.BooleanField(_('gym log'), default=False, editable=False)
     order = models.PositiveSmallIntegerField(_('order'), default=1000)
@@ -97,6 +100,11 @@ class Activity(NamedInTwoLanguages, models.Model):
 
     def __str__(self):
         return self.name
+
+    def paralympia_points_for(self, value):
+        """A day's Mr. Paralympia points for the value, rounded down where it counts whole points only."""
+        points = value * self.paralympia_points
+        return points.to_integral_value(rounding=ROUND_FLOOR) if self.paralympia_whole_points else points
 
     @property
     def decimal_places(self):
