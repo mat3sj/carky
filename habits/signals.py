@@ -9,4 +9,4 @@ from habits.models import Activity
 def track_default_activities(sender, instance, created, raw=False, **kwargs):
     """A new user starts with the default activities switched on."""
     if created and not raw:
-        instance.tracked_activities.add(*Activity.objects.filter(is_default=True))
+        instance.tracked_activities.add(*Activity.objects.filter(is_default=True, is_private=False))

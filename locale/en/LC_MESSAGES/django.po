@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 13:46+0100\n"
+"POT-Creation-Date: 2026-12-11 20:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -128,11 +128,11 @@ msgstr ""
 msgid "Core"
 msgstr ""
 
-#: gym/models.py:35 habits/models.py:49
+#: gym/models.py:35 habits/models.py:57
 msgid "name in Czech"
 msgstr ""
 
-#: gym/models.py:36 habits/models.py:50
+#: gym/models.py:36 habits/models.py:58
 msgid "name in English"
 msgstr ""
 
@@ -144,7 +144,7 @@ msgstr ""
 msgid "what is logged"
 msgstr ""
 
-#: gym/models.py:58 habits/models.py:160
+#: gym/models.py:58 habits/models.py:189
 msgid "date"
 msgstr ""
 
@@ -210,7 +210,7 @@ msgstr ""
 msgid "longest, s"
 msgstr ""
 
-#: habits/forms.py:65 templates/habits/activities.html:48
+#: habits/forms.py:65 templates/habits/activities.html:50
 msgid "Goal"
 msgstr ""
 
@@ -238,129 +238,137 @@ msgstr ""
 msgid "Step of the − and + buttons"
 msgstr ""
 
-#: habits/forms.py:134
+#: habits/forms.py:112
+msgid "Only for me, the others won’t see it"
+msgstr ""
+
+#: habits/forms.py:136
 #, python-format
 msgid "“%(name)s” already exists, just switch it on."
 msgstr ""
 
-#: habits/models.py:15 habits/models.py:140 templates/habits/_day_panel.html:98
-#: templates/habits/activities.html:45
+#: habits/models.py:16 habits/models.py:169 templates/habits/_day_panel.html:98
+#: templates/habits/activities.html:47
 msgid "no goal"
 msgstr ""
 
-#: habits/models.py:16
+#: habits/models.py:17
 msgid "at least"
 msgstr ""
 
-#: habits/models.py:17
+#: habits/models.py:18
 msgid "at most"
 msgstr ""
 
-#: habits/models.py:23
+#: habits/models.py:24
 msgid "a day"
 msgstr ""
 
-#: habits/models.py:24
+#: habits/models.py:25
 msgid "a week"
 msgstr ""
 
-#: habits/models.py:25
+#: habits/models.py:26
 msgid "a month"
 msgstr ""
 
-#: habits/models.py:41
+#: habits/models.py:48
 msgid "Sport"
 msgstr ""
 
-#: habits/models.py:42
+#: habits/models.py:49
 msgid "Lifestyle"
 msgstr ""
 
-#: habits/models.py:43
+#: habits/models.py:50
 msgid "Hygiene"
 msgstr ""
 
-#: habits/models.py:44
+#: habits/models.py:51
 msgid "Household"
 msgstr ""
 
-#: habits/models.py:45
+#: habits/models.py:52
 msgid "Mind"
 msgstr ""
 
-#: habits/models.py:48
+#: habits/models.py:55
 msgid "category"
 msgstr ""
 
-#: habits/models.py:51
+#: habits/models.py:59
 msgid "done or not"
 msgstr ""
 
-#: habits/models.py:52
+#: habits/models.py:60
 msgid "unit"
 msgstr ""
 
-#: habits/models.py:53
+#: habits/models.py:61
 msgid "step"
 msgstr ""
 
-#: habits/models.py:55
+#: habits/models.py:63
 msgid "default goal"
 msgstr ""
 
-#: habits/models.py:56
+#: habits/models.py:64
 msgid "default target"
 msgstr ""
 
-#: habits/models.py:57
+#: habits/models.py:65
 msgid "default period"
 msgstr ""
 
-#: habits/models.py:58
+#: habits/models.py:66
 msgid "tracked by new users"
 msgstr ""
 
-#: habits/models.py:60
+#: habits/models.py:68
 msgid "Mr. Paralympia exercise"
 msgstr ""
 
-#: habits/models.py:68
+#: habits/models.py:76
 msgid "Mr. Paralympia points per unit"
 msgstr ""
 
-#: habits/models.py:76 templates/habits/activities.html:42
+#: habits/models.py:86 templates/habits/activities.html:43
 msgid "gym log"
 msgstr ""
 
-#: habits/models.py:77
+#: habits/models.py:87
 msgid "order"
 msgstr ""
 
-#: habits/models.py:123
+#: habits/models.py:97
+msgid "only for its author"
+msgstr ""
+
+#: habits/models.py:152
 msgid "valid from"
 msgstr ""
 
-#: habits/models.py:124 templates/habits/activities.html:45
+#: habits/models.py:153 templates/habits/activities.html:47
 msgid "goal"
 msgstr ""
 
-#: habits/models.py:125
+#: habits/models.py:154
 msgid "target"
 msgstr ""
 
-#: habits/models.py:126
+#: habits/models.py:155
 msgid "period"
 msgstr ""
 
-#: habits/models.py:142
+#: habits/models.py:171
 msgid "none at all"
 msgstr ""
 
-#: habits/models.py:144
+#: habits/models.py:173
 msgid "every day"
 msgstr ""
 
-#: habits/models.py:161
+#: habits/models.py:190
 msgid "value"
 msgstr ""
 
@@ -805,56 +813,65 @@ msgstr ""
 msgid "New activity"
 msgstr ""
 
-#: templates/habits/activities.html:29
+#: templates/habits/activities.html:30
 msgid ""
-"Everyone can use it: it's switched on for you and off for the others. "
-"Without an English name the Czech one is shown in English."
+"Unless it's only for you, everyone can use it: it's switched on for you and "
+"off for the others. Without an English name the Czech one is shown in "
+"English."
 msgstr ""
 
-#: templates/habits/activities.html:30
+#: templates/habits/activities.html:31
 msgid "Add"
 msgstr ""
 
-#: templates/habits/activities.html:42
+#: templates/habits/activities.html:43
 msgid "Ticked off by the gym log on the days with a workout"
 msgstr ""
 
-#: templates/habits/activities.html:43
+#: templates/habits/activities.html:44
 msgid "Syncs with Mr. Paralympia if you play there"
 msgstr ""
 
-#: templates/habits/activities.html:44
-msgid "New"
+#: templates/habits/activities.html:45
+msgid "The others don’t see it"
 msgstr ""
 
 #: templates/habits/activities.html:45
+msgid "only for me"
+msgstr ""
+
+#: templates/habits/activities.html:46
+msgid "New"
+msgstr ""
+
+#: templates/habits/activities.html:47
 msgid "during the challenge Mr. Paralympia's points instead"
 msgstr ""
 
-#: templates/habits/activities.html:59
+#: templates/habits/activities.html:61
 msgid ""
 "Valid from today; the days before keep the goal they had. A weekly or "
 "monthly goal counts the whole week or month: a sum, or the number of days "
 "for a tick."
 msgstr ""
 
-#: templates/habits/activities.html:62
+#: templates/habits/activities.html:64
 msgid "from"
 msgstr ""
 
-#: templates/habits/activities.html:63
+#: templates/habits/activities.html:65
 msgid "before"
 msgstr ""
 
-#: templates/habits/activities.html:63
+#: templates/habits/activities.html:65
 msgid "default"
 msgstr ""
 
-#: templates/habits/activities.html:66
+#: templates/habits/activities.html:68
 msgid "Save goal"
 msgstr ""
 
-#: templates/habits/activities.html:73
+#: templates/habits/activities.html:75
 msgid "Stays on while you play Mr. Paralympia"
 msgstr ""
 
@@ -1027,10 +1044,14 @@ msgid "Activities added by users"
 msgstr ""
 
 #: templates/habits/usage.html:60
-msgid "no English name"
+msgid "private"
 msgstr ""
 
 #: templates/habits/usage.html:61
+msgid "no English name"
+msgstr ""
+
+#: templates/habits/usage.html:62
 #, python-format
 msgid "tracked by %(count)s"
 msgstr ""

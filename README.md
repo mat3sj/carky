@@ -10,7 +10,10 @@ Každý si zapne, co chce sledovat, nastaví si vlastní cíle a každý den od�
 - Každý vidí jen své záznamy. Admin vidí přehled kohokoli (jen ke čtení, `používání`) a opravuje v Django adminu.
 - **Aktivity** jsou společné pro všechny. Kdo přidá novou, má ji zapnutou on, ostatním se ukáže vypnutá
   s cedulkou „Nové“. Duplicity hlídá porovnání názvů bez diakritiky a velikosti písmen.
-  Nový uživatel dostane zapnuté aktivity s `is_default`.
+  Novou aktivitu si autor může nechat jen pro sebe (`Activity.is_private`): ostatní ji nevidí a můžou si založit
+  společnou se stejným názvem. Názvy jsou jedinečné mezi společnými a mezi soukromými jednoho autora.
+- Nový uživatel dostane zapnutých pět aktivit s `is_default`: spánek, kroky, vodu, sportovní aktivitu a čtení
+  (`habits/migrations/0009_catalog_update.py`). Ostatní si zapne sám.
 - **Cíle**: aktivita má výchozí cíl, každý si ho může přepsat: alespoň / nejvýše / bez cíle, za den / týden / měsíc.
   Změna platí od dneška, starší dny se dál hodnotí podle cíle, který tehdy platil (`habits.Goal.valid_from`).
   Týdenní a měsíční cíl hodnotí celý týden nebo měsíc podle cíle platného na jeho konci.
@@ -59,7 +62,8 @@ Hráč Mr. Paralympia zapisuje jeho cviky podle jeho pravidel, ve dnech výzvy (
   a `Activity.paralympia_points`.
 - Opakování se zapisují celá, kilometry na jedno desetinné místo (u cviků s `paralympia_key` pro všechny).
 - Den, který Mr. Paralympia zamkl, jde v Čárkách u jeho cviků jen číst.
-- Jeho cviky má hráč zapnuté všechny, protože se mu body sčítají ze všech.
+- Jeho cviky má hráč zapnuté všechny, protože se mu body sčítají ze všech. Synchronizace mu je zapne, jakmile
+  se do výzvy přidá, a taky každý cvik, který výzva přidá později. Po konci výzvy zůstanou zapnuté, vypne si je sám.
 
 Zapíná se vyplněním `PARALYMPIA_URL` a `PARALYMPIA_SYNC_TOKEN` (stejná hodnota jako `SYNC_TOKEN` v Mr. Paralympia).
 
