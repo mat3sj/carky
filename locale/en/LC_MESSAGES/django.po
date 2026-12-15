@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:43+0100\n"
+"POT-Creation-Date: 2026-12-15 12:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -431,7 +431,8 @@ msgstr ""
 #: templates/account/email/account_approved_message.html:6
 #: templates/account/email/account_approved_message.txt:4
 msgid ""
-"An admin approved your account. Now you can tally whatever you do, every day."
+"An admin approved your account. Now you can tally whatever you do, every "
+"day. Fourth coffee included."
 msgstr ""
 
 #: templates/account/email/account_approved_message.html:8
@@ -451,7 +452,7 @@ msgid "Your account is approved"
 msgstr ""
 
 #: templates/account/email/email_confirmation_message.html:3
-msgid "One click and it's done."
+msgid "One click. The first tally is free."
 msgstr ""
 
 #: templates/account/email/email_confirmation_message.html:4
@@ -502,7 +503,7 @@ msgstr ""
 
 #: templates/account/email/new_registration_message.html:4
 #: templates/account/email/new_registration_message.txt:3
-msgid "New registration"
+msgid "Someone new wants to tally"
 msgstr ""
 
 #: templates/account/email/new_registration_message.html:6
@@ -602,7 +603,7 @@ msgstr ""
 #, python-format
 msgid ""
 "No account yet? <a href=\"%(signup_url)s\">Sign up</a>. Forgot your "
-"password? <a href=\"%(reset_url)s\">Reset it</a>."
+"password? Happens to the best of us, <a href=\"%(reset_url)s\">reset it</a>."
 msgstr ""
 
 #: templates/account/signup.html:3 templates/account/signup.html:6
@@ -616,7 +617,8 @@ msgstr ""
 
 #: templates/account/signup.html:18
 msgid ""
-"After signing up you confirm your email and wait until an admin approves you."
+"After signing up you confirm your email and wait until an admin approves "
+"you. There's just one admin, so give them a moment."
 msgstr ""
 
 #: templates/account/signup.html:19
@@ -667,7 +669,8 @@ msgstr ""
 
 #: templates/accounts/waiting_for_approval.html:6
 msgid ""
-"An admin has to approve your account. You will get an email once it happens."
+"An admin has to approve your account. You will get an email once it happens. "
+"Until then, paper works too."
 msgstr ""
 
 #: templates/accounts/waiting_for_approval.html:7
@@ -820,7 +823,7 @@ msgid ""
 msgstr ""
 
 #: templates/gym/exercise.html:50
-msgid "You haven't logged this exercise yet."
+msgid "You haven't logged this exercise yet. The chart is bored."
 msgstr ""
 
 #: templates/gym/workout.html:3 templates/layouts/app.html:42
@@ -828,7 +831,7 @@ msgid "Gym"
 msgstr ""
 
 #: templates/habits/_day_panel.html:11
-msgid "Yesterday is empty."
+msgid "Yesterday is empty. A day off?"
 msgstr ""
 
 #: templates/habits/_day_panel.html:11
@@ -836,7 +839,7 @@ msgid "Fill it in"
 msgstr ""
 
 #: templates/habits/_day_panel.html:15
-msgid "You don't track anything yet."
+msgid "You don't track anything yet, so you meet every goal."
 msgstr ""
 
 #: templates/habits/_day_panel.html:15
@@ -899,7 +902,9 @@ msgid "last"
 msgstr ""
 
 #: templates/habits/_day_panel.html:62
-msgid "Everything for this week and month is done."
+msgid ""
+"Everything for this week and month is done. The well-earned beer gets "
+"tallied too."
 msgstr ""
 
 #: templates/habits/_day_panel.html:65
@@ -990,7 +995,8 @@ msgid "Not saved yet, trying again…"
 msgstr ""
 
 #: templates/habits/_day_panel.html:130
-msgid "Saves itself. You can change any day, as far back as you like."
+msgid ""
+"Saves itself. You can change any day, as far back as you like (and remember)."
 msgstr ""
 
 #: templates/habits/activities.html:3 templates/habits/overview.html:21
@@ -1176,7 +1182,7 @@ msgid "Click a cell to change that day."
 msgstr ""
 
 #: templates/habits/overview.html:89
-msgid "Nothing is tracked yet."
+msgid "Nothing is tracked yet, so the overview is perfectly clear."
 msgstr ""
 
 #: templates/habits/usage.html:3
@@ -1266,6 +1272,10 @@ msgstr ""
 
 #: templates/layouts/app.html:14
 msgid "Me"
+msgstr ""
+
+#: templates/layouts/entrance.html:6
+msgid "Like tally marks on a pub tab, only for more useful things."
 msgstr ""
 
 #: templates/partials/day_nav.html:3

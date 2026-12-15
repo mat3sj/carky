@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 11:43+0100\n"
+"POT-Creation-Date: 2026-12-15 12:42+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -437,9 +437,11 @@ msgstr "Můžeš čárkovat"
 #: templates/account/email/account_approved_message.html:6
 #: templates/account/email/account_approved_message.txt:4
 msgid ""
-"An admin approved your account. Now you can tally whatever you do, every day."
+"An admin approved your account. Now you can tally whatever you do, every "
+"day. Fourth coffee included."
 msgstr ""
-"Admin schválil tvůj účet. Teď už si můžeš každý den čárkovat, co uděláš."
+"Admin schválil tvůj účet. Teď už si můžeš každý den čárkovat, co uděláš. "
+"Včetně čtvrté kávy."
 
 #: templates/account/email/account_approved_message.html:8
 #: templates/account/email/account_approved_message.txt:5
@@ -451,15 +453,16 @@ msgstr "Otevřít Čárky"
 msgid ""
 "Tip: under #activities, switch on what you want to track and set your own "
 "goals."
-msgstr "Tip: V sekci #aktivity si zapni, co chceš sledovat, a nastav si vlastní cíle."
+msgstr ""
+"Tip: V sekci #aktivity si zapni, co chceš sledovat, a nastav si vlastní cíle."
 
 #: templates/account/email/account_approved_subject.txt:1
 msgid "Your account is approved"
 msgstr "Tvůj účet je schválený"
 
 #: templates/account/email/email_confirmation_message.html:3
-msgid "One click and it's done."
-msgstr "Stačí jedno kliknutí."
+msgid "One click. The first tally is free."
+msgstr "Jedno kliknutí. První čárka je zadarmo."
 
 #: templates/account/email/email_confirmation_message.html:4
 #: templates/account/email/email_confirmation_message.txt:3
@@ -509,8 +512,8 @@ msgstr "%(email)s čeká na schválení."
 
 #: templates/account/email/new_registration_message.html:4
 #: templates/account/email/new_registration_message.txt:3
-msgid "New registration"
-msgstr "Nová registrace"
+msgid "Someone new wants to tally"
+msgstr "Někdo nový chce čárkovat"
 
 #: templates/account/email/new_registration_message.html:6
 #: templates/account/email/new_registration_message.txt:4
@@ -612,10 +615,10 @@ msgstr "Heslo"
 #, python-format
 msgid ""
 "No account yet? <a href=\"%(signup_url)s\">Sign up</a>. Forgot your "
-"password? <a href=\"%(reset_url)s\">Reset it</a>."
+"password? Happens to the best of us, <a href=\"%(reset_url)s\">reset it</a>."
 msgstr ""
-"Ještě nemáš účet? <a href=\"%(signup_url)s\">Zaregistruj se</a>. Zapomněl(a) "
-"jsi heslo? <a href=\"%(reset_url)s\">Obnov si ho</a>."
+"Ještě nemáš účet? <a href=\"%(signup_url)s\">Zaregistruj se</a>. Zapomenuté "
+"heslo? Stává se i nejlepším, <a href=\"%(reset_url)s\">obnov si ho</a>."
 
 #: templates/account/signup.html:3 templates/account/signup.html:6
 #: templates/account/signup.html:16
@@ -628,8 +631,11 @@ msgstr "Heslo znovu"
 
 #: templates/account/signup.html:18
 msgid ""
-"After signing up you confirm your email and wait until an admin approves you."
-msgstr "Po registraci potvrdíš e-mail a počkáš, až tě admin schválí."
+"After signing up you confirm your email and wait until an admin approves "
+"you. There's just one admin, so give them a moment."
+msgstr ""
+"Po registraci potvrdíš e-mail a počkáš, až tě admin schválí. Admin je jen "
+"jeden, tak mu dej chvilku."
 
 #: templates/account/signup.html:19
 #, python-format
@@ -679,8 +685,11 @@ msgstr "Skoro hotovo"
 
 #: templates/accounts/waiting_for_approval.html:6
 msgid ""
-"An admin has to approve your account. You will get an email once it happens."
-msgstr "Účet ještě musí schválit admin. Až se to stane, přijde ti e-mail."
+"An admin has to approve your account. You will get an email once it happens. "
+"Until then, paper works too."
+msgstr ""
+"Účet ještě musí schválit admin. Až se to stane, přijde ti e-mail. Do té doby "
+"můžeš čárkovat na papír."
 
 #: templates/accounts/waiting_for_approval.html:7
 msgid "Only you and the app's admin will see your records."
@@ -842,24 +851,24 @@ msgstr ""
 "opakování / 30). Nad deset opakování je jen hrubý."
 
 #: templates/gym/exercise.html:50
-msgid "You haven't logged this exercise yet."
-msgstr "Tenhle cvik zatím nemáš zapsaný."
+msgid "You haven't logged this exercise yet. The chart is bored."
+msgstr "Tenhle cvik zatím nemáš zapsaný. Graf se nudí."
 
 #: templates/gym/workout.html:3 templates/layouts/app.html:42
 msgid "Gym"
 msgstr "Posilovna"
 
 #: templates/habits/_day_panel.html:11
-msgid "Yesterday is empty."
-msgstr "Včerejšek je prázdný."
+msgid "Yesterday is empty. A day off?"
+msgstr "Včerejšek je prázdný. Den volna?"
 
 #: templates/habits/_day_panel.html:11
 msgid "Fill it in"
 msgstr "Doplnit"
 
 #: templates/habits/_day_panel.html:15
-msgid "You don't track anything yet."
-msgstr "Zatím nic nesleduješ."
+msgid "You don't track anything yet, so you meet every goal."
+msgstr "Zatím nic nesleduješ, takže všechno plníš na sto procent."
 
 #: templates/habits/_day_panel.html:15
 msgid "Choose activities"
@@ -921,8 +930,11 @@ msgid "last"
 msgstr "naposledy"
 
 #: templates/habits/_day_panel.html:62
-msgid "Everything for this week and month is done."
-msgstr "Na tento týden a měsíc je vše hotovo."
+msgid ""
+"Everything for this week and month is done. The well-earned beer gets "
+"tallied too."
+msgstr ""
+"Na tento týden a měsíc je vše hotovo. Zasloužené pivo se taky zapisuje."
 
 #: templates/habits/_day_panel.html:65
 msgid "Done"
@@ -1018,8 +1030,11 @@ msgid "Not saved yet, trying again…"
 msgstr "Zatím neuloženo, zkouším to znovu…"
 
 #: templates/habits/_day_panel.html:130
-msgid "Saves itself. You can change any day, as far back as you like."
-msgstr "Ukládá se samo. Upravit jde jakýkoli den, klidně hodně dozadu."
+msgid ""
+"Saves itself. You can change any day, as far back as you like (and remember)."
+msgstr ""
+"Ukládá se samo. Upravit jde jakýkoli den, klidně hodně dozadu (pokud si "
+"ještě pamatuješ)."
 
 #: templates/habits/activities.html:3 templates/habits/overview.html:21
 #: templates/habits/usage.html:36 templates/layouts/app.html:41
@@ -1217,8 +1232,8 @@ msgid "Click a cell to change that day."
 msgstr "Kliknutím na buňku ten den upravíš."
 
 #: templates/habits/overview.html:89
-msgid "Nothing is tracked yet."
-msgstr "Zatím se nic nesleduje."
+msgid "Nothing is tracked yet, so the overview is perfectly clear."
+msgstr "Zatím se nic nesleduje, takže přehled je dokonale přehledný."
 
 #: templates/habits/usage.html:3
 msgid "Usage"
@@ -1308,6 +1323,10 @@ msgstr "Návyky"
 #: templates/layouts/app.html:14
 msgid "Me"
 msgstr "Já"
+
+#: templates/layouts/entrance.html:6
+msgid "Like tally marks on a pub tab, only for more useful things."
+msgstr "Jako čárky na lístku v hospodě, jen za užitečnější věci."
 
 #: templates/partials/day_nav.html:3
 msgid "Quick day"

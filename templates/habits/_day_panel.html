@@ -8,11 +8,11 @@
   {% include "partials/day_nav.html" with page_url_name="day" %}
 
   {% if is_yesterday_empty %}
-    <div class="card note">{% trans "Yesterday is empty." %} <a class="btn" href="{% url 'day' yesterday.isoformat %}">{% trans "Fill it in" %}</a></div>
+    <div class="card note">{% trans "Yesterday is empty. A day off?" %} <a class="btn" href="{% url 'day' yesterday.isoformat %}">{% trans "Fill it in" %}</a></div>
   {% endif %}
 
   {% if not sections %}
-    <div class="card note">{% trans "You don't track anything yet." %} <a class="btn" href="{% url 'activities' %}">{% trans "Choose activities" %}</a></div>
+    <div class="card note">{% trans "You don't track anything yet, so you meet every goal." %} <a class="btn" href="{% url 'activities' %}">{% trans "Choose activities" %}</a></div>
   {% endif %}
 
   <div id="day-summary" data-server-part>
@@ -59,7 +59,7 @@
             {% endfor %}
           </div>
         {% empty %}
-          <p class="check-done">{% trans "Everything for this week and month is done." %}</p>
+          <p class="check-done">{% trans "Everything for this week and month is done. The well-earned beer gets tallied too." %}</p>
         {% endfor %}
         {% if checklist.groups and checklist.done %}
           <p class="check-done">✓ {% trans "Done" %}: {% for activity in checklist.done %}{{ activity.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
@@ -127,6 +127,6 @@
   </form>
   <p class="hint sync-note" data-sync-note hidden>{% trans "Not saved yet, trying again…" %}</p>
   <p class="hint">
-    {% trans "Saves itself. You can change any day, as far back as you like." %}
+    {% trans "Saves itself. You can change any day, as far back as you like (and remember)." %}
   </p>
 </div>

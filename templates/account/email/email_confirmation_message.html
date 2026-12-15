@@ -1,6 +1,6 @@
 {% extends "emails/layout.html" %}
 {% load i18n %}
-{% block preheader %}{% trans "One click and it's done." %}{% endblock %}
+{% block preheader %}{% trans "One click. The first tally is free." %}{% endblock %}
 {% block heading %}{% trans "Confirm your email" %}{% endblock %}
 {% block content %}
   <p class="text" style="{{ p }}{{ font }}">{% blocktrans trimmed %}Confirm that {{ email }} is your address.{% endblocktrans %}</p>
