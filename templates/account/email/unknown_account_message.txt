@@ -1,0 +1,8 @@
+{% extends "emails/layout.txt" %}
+{% load i18n %}
+{% block heading %}{% trans "No account with this email" %}{% endblock %}
+{% block content %}{% blocktrans trimmed %}Someone, probably you, asked for a new password for {{ email }}, but there is no account with this address.{% endblocktrans %}
+
+{% trans "Maybe your account uses another address. If you don't have one yet, sign up:" %}{% endblock %}
+{% block action %}{% trans "Sign up" context "button" %}: {{ signup_url }}{% endblock %}
+{% block note %}{% trans "If you don't know what this is about, ignore this email." %}{% endblock %}

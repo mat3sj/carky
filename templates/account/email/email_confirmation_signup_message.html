@@ -1,0 +1,7 @@
+{% extends "account/email/email_confirmation_message.html" %}
+{% load i18n %}
+{% block content %}
+  <p class="text" style="{{ p }}{{ font }}">{% blocktrans trimmed %}Thanks for signing up for Čárky. Confirm that {{ email }} is your address.{% endblocktrans %}</p>
+  <p class="text" style="{{ p }}{{ font }}">{% trans "Then wait for an admin to approve you." %}</p>
+{% endblock %}
+{% block note %}<p class="muted line" style="{{ note }}{{ font }}">{% trans "If the sign-up wasn't you, ignore this email." %}</p>{% endblock %}

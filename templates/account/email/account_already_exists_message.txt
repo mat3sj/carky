@@ -1,0 +1,8 @@
+{% extends "emails/layout.txt" %}
+{% load i18n %}
+{% block heading %}{% trans "You already have an account" %}{% endblock %}
+{% block content %}{% blocktrans trimmed %}Someone, probably you, tried to sign up with {{ email }}, but an account with this address already exists.{% endblocktrans %}
+
+{% trans "Just sign in. If you don't remember your password, set a new one:" %}{% endblock %}
+{% block action %}{% trans "Set a new password" context "button" %}: {{ password_reset_url }}{% endblock %}
+{% block note %}{% trans "If you don't know what this is about, ignore this email. Your account is fine." %}{% endblock %}

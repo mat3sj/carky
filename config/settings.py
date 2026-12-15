@@ -15,7 +15,8 @@ DEBUG = env('DJANGO_DEBUG') == '1'
 SECRET_KEY = env('DJANGO_SECRET_KEY', 'dev-only-insecure-key' if DEBUG else '')
 ALLOWED_HOSTS = env('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
 CSRF_TRUSTED_ORIGINS = [f'https://{host}' for host in ALLOWED_HOSTS]
-# Links in emails sent outside a request (the approval email from the Mr. Paralympia sync).
+# Links in emails (accounts/templatetags/emails.py), which can't always take the address from a request: the
+# approval email from the Mr. Paralympia sync is sent outside one.
 SITE_URL = env('SITE_URL', f'https://{ALLOWED_HOSTS[0]}')
 
 INSTALLED_APPS = [
@@ -138,6 +139,7 @@ ACCOUNT_LOGIN_ON_EMAIL_CONFIRMATION = True
 ACCOUNT_CONFIRM_EMAIL_ON_GET = True
 ACCOUNT_LOGOUT_ON_GET = False
 ACCOUNT_FORMS = {'signup': 'accounts.forms.SignupForm'}
+ACCOUNT_EMAIL_SUBJECT_PREFIX = ''  # the sender's name says where an email comes from
 SOCIALACCOUNT_AUTO_SIGNUP = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True

@@ -1,0 +1,1 @@
+{% load i18n %}{% autoescape off %}{% blocktrans with email=user.email %}New registration: {{ email }}{% endblocktrans %}{% endautoescape %}

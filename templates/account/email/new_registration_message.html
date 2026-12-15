@@ -1,0 +1,10 @@
+{% extends "emails/layout.html" %}
+{% load i18n emails %}
+{% block preheader %}{% blocktrans with email=user.email %}{{ email }} is waiting for approval.{% endblocktrans %}{% endblock %}
+{% block heading %}{% trans "New registration" %}{% endblock %}
+{% block content %}
+  <p class="text" style="{{ p }}{{ font }}">{% blocktrans with email=user.email %}{{ email }} is waiting for your approval.{% endblocktrans %}</p>
+  {% if user.get_full_name %}<p class="muted" style="{{ small }}{{ font }}">{% trans "Name" %}: {{ user.get_full_name }}</p>{% endif %}
+{% endblock %}
+{% block action %}{% absolute_url 'admin:accounts_user_changelist' as changelist_url %}{% with url=changelist_url|add:'?is_approved__exact=0' %}{% trans "Go to approvals" as label %}{% include "emails/_button.html" %}{% endwith %}{% endblock %}
+{% block note %}<p class="muted line" style="{{ note }}{{ font }}">{% trans "You get this email as an admin of Čárky." %}</p>{% endblock %}
