@@ -121,8 +121,9 @@ def save_rules(rules):
 def sync(all_days=False):
     """Every minute the days Mr. Paralympia still takes changes for, with all_days the whole current challenge.
 
-    Never a day before the challenge started: those belong to an older challenge, which the API no longer lists, so
-    their records would look deleted in Mr. Paralympia.
+    The open days can reach into the warm-up before the start, but the whole challenge starts on its start date: the
+    days before it can belong to an older challenge, which the API no longer lists, so their records would look
+    deleted in Mr. Paralympia.
     """
     state = call_api('GET', '')
     approve_paralympia_users(set(state['approved_emails']))

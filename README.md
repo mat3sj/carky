@@ -57,7 +57,8 @@ Worker `sync` (`python manage.py sync_paralympia --forever`) se každou minutu p
 - Do Mr. Paralympia jdou jen dny, které tam ještě nejsou zamčené. Starší změny zůstanou jen v Čárkách.
 - Každá šedesátá synchronizace (jednou za hodinu) projde celou výzvu, ne jen otevřené dny.
   Ručně: `python manage.py sync_paralympia --all-days`.
-- Dny před startem aktuální výzvy se nesynchronizují.
+- Rozcvička před startem se synchronizuje, dokud jsou její dny v Mr. Paralympia otevřené. Průchod celou výzvou
+  ale začíná až startem: starší dny můžou patřit předchozí výzvě, kterou API už nevrací.
 
 Hráč Mr. Paralympia zapisuje jeho cviky podle jeho pravidel, ve dnech výzvy (od startu do konce):
 
