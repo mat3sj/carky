@@ -15,6 +15,6 @@
   {{ redirect_field }}
   <button type="submit">{% trans "Sign up" %}</button>
 </form>
-<p>{% trans "After signing up you confirm your email and wait until an admin approves you." %}</p>
+<p>{% trans "After signing up you confirm your email and wait until an admin approves you. There's just one admin, so give them a moment." %}</p>
 <p>{% url 'account_login' as login_url %}{% blocktrans %}Already have an account? <a href="{{ login_url }}">Sign in</a>.{% endblocktrans %}</p>
 {% endblock %}

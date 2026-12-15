@@ -3,7 +3,7 @@
 {% block preheader %}{% trans "Your account is approved, you can start tallying." %}{% endblock %}
 {% block heading %}{% trans "Time to tally" %}{% endblock %}
 {% block content %}
-  <p class="text" style="{{ p }}{{ font }}">{% trans "An admin approved your account. Now you can tally whatever you do, every day." %}</p>
+  <p class="text" style="{{ p }}{{ font }}">{% trans "An admin approved your account. Now you can tally whatever you do, every day. Fourth coffee included." %}</p>
 {% endblock %}
 {% block action %}{% absolute_url 'home' as url %}{% trans "Open Čárky" as label %}{% include "emails/_button.html" %}{% endblock %}
 {% block note %}<p class="muted line" style="{{ note }}{{ font }}">{% trans "Tip: under #activities, switch on what you want to track and set your own goals." %}</p>{% endblock %}

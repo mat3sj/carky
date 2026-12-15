@@ -3,7 +3,7 @@
 {% block title %}{% trans "Waiting for approval" %}{% endblock %}
 {% block main %}
 <h1>{% trans "Almost there" %}</h1>
-<p>{% trans "An admin has to approve your account. You will get an email once it happens." %}</p>
+<p>{% trans "An admin has to approve your account. You will get an email once it happens. Until then, paper works too." %}</p>
 <p>{% trans "Only you and the app's admin will see your records." %}</p>
 <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button class="btn wide" type="submit">{% trans "Sign out" %}</button></form>
 {% endblock %}

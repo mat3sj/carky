@@ -1,6 +1,6 @@
 {% extends "emails/layout.txt" %}
 {% load i18n emails %}
-{% block heading %}{% trans "New registration" %}{% endblock %}
+{% block heading %}{% trans "Someone new wants to tally" %}{% endblock %}
 {% block content %}{% blocktrans with email=user.email %}{{ email }} is waiting for your approval.{% endblocktrans %}{% if user.get_full_name %}
 {% trans "Name" %}: {{ user.get_full_name }}{% endif %}{% endblock %}
 {% block action %}{% trans "Go to approvals" %}: {% absolute_url 'admin:accounts_user_changelist' %}?is_approved__exact=0{% endblock %}
