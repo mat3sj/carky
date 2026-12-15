@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:19+0100\n"
+"POT-Creation-Date: 2026-12-15 11:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,15 +16,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-#: accounts/emails.py:11
-msgid "Čárky: your account is approved"
-msgstr ""
-
-#: accounts/emails.py:12
-#, python-format
-msgid "An admin approved your account. Sign in here: %(url)s"
-msgstr ""
 
 #: accounts/forms.py:41
 msgid "The anti-bot check failed. Reload the page and try again."
@@ -50,11 +41,11 @@ msgstr ""
 msgid "Profile saved."
 msgstr ""
 
-#: config/settings.py:109
+#: config/settings.py:110
 msgid "Czech"
 msgstr ""
 
-#: config/settings.py:110
+#: config/settings.py:111
 msgid "English"
 msgstr ""
 
@@ -390,6 +381,210 @@ msgstr ""
 msgid "or by email"
 msgstr ""
 
+#: templates/account/email/account_already_exists_message.html:3
+msgid "Just sign in, no need to sign up again."
+msgstr ""
+
+#: templates/account/email/account_already_exists_message.html:4
+#: templates/account/email/account_already_exists_message.txt:3
+#: templates/account/email/account_already_exists_subject.txt:1
+msgid "You already have an account"
+msgstr ""
+
+#: templates/account/email/account_already_exists_message.html:6
+#: templates/account/email/account_already_exists_message.txt:4
+#, python-format
+msgid ""
+"Someone, probably you, tried to sign up with %(email)s, but an account with "
+"this address already exists."
+msgstr ""
+
+#: templates/account/email/account_already_exists_message.html:7
+#: templates/account/email/account_already_exists_message.txt:6
+msgid "Just sign in. If you don't remember your password, set a new one:"
+msgstr ""
+
+#: templates/account/email/account_already_exists_message.html:9
+#: templates/account/email/account_already_exists_message.txt:7
+#: templates/account/email/password_reset_key_message.html:8
+#: templates/account/email/password_reset_key_message.txt:5
+msgctxt "button"
+msgid "Set a new password"
+msgstr ""
+
+#: templates/account/email/account_already_exists_message.html:10
+#: templates/account/email/account_already_exists_message.txt:8
+msgid ""
+"If you don't know what this is about, ignore this email. Your account is "
+"fine."
+msgstr ""
+
+#: templates/account/email/account_approved_message.html:3
+msgid "Your account is approved, you can start tallying."
+msgstr ""
+
+#: templates/account/email/account_approved_message.html:4
+#: templates/account/email/account_approved_message.txt:3
+msgid "Time to tally"
+msgstr ""
+
+#: templates/account/email/account_approved_message.html:6
+#: templates/account/email/account_approved_message.txt:4
+msgid ""
+"An admin approved your account. Now you can tally whatever you do, every day."
+msgstr ""
+
+#: templates/account/email/account_approved_message.html:8
+#: templates/account/email/account_approved_message.txt:5
+msgid "Open Čárky"
+msgstr ""
+
+#: templates/account/email/account_approved_message.html:9
+#: templates/account/email/account_approved_message.txt:6
+msgid ""
+"Tip: under #activities, switch on what you want to track and set your own "
+"goals."
+msgstr ""
+
+#: templates/account/email/account_approved_subject.txt:1
+msgid "Your account is approved"
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:3
+msgid "One click and it's done."
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:4
+#: templates/account/email/email_confirmation_message.txt:3
+#: templates/account/email/email_confirmation_subject.txt:1
+msgid "Confirm your email"
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:6
+#: templates/account/email/email_confirmation_message.txt:4
+#, python-format
+msgid "Confirm that %(email)s is your address."
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:8
+#: templates/account/email/email_confirmation_message.txt:5
+msgid "Confirm email"
+msgstr ""
+
+#: templates/account/email/email_confirmation_message.html:9
+#: templates/account/email/email_confirmation_message.txt:6
+#: templates/account/email/unknown_account_message.html:10
+#: templates/account/email/unknown_account_message.txt:8
+msgid "If you don't know what this is about, ignore this email."
+msgstr ""
+
+#: templates/account/email/email_confirmation_signup_message.html:4
+#: templates/account/email/email_confirmation_signup_message.txt:3
+#, python-format
+msgid ""
+"Thanks for signing up for Čárky. Confirm that %(email)s is your address."
+msgstr ""
+
+#: templates/account/email/email_confirmation_signup_message.html:5
+#: templates/account/email/email_confirmation_signup_message.txt:5
+msgid "Then wait for an admin to approve you."
+msgstr ""
+
+#: templates/account/email/email_confirmation_signup_message.html:7
+#: templates/account/email/email_confirmation_signup_message.txt:6
+msgid "If the sign-up wasn't you, ignore this email."
+msgstr ""
+
+#: templates/account/email/new_registration_message.html:3
+#, python-format
+msgid "%(email)s is waiting for approval."
+msgstr ""
+
+#: templates/account/email/new_registration_message.html:4
+#: templates/account/email/new_registration_message.txt:3
+msgid "New registration"
+msgstr ""
+
+#: templates/account/email/new_registration_message.html:6
+#: templates/account/email/new_registration_message.txt:4
+#, python-format
+msgid "%(email)s is waiting for your approval."
+msgstr ""
+
+#: templates/account/email/new_registration_message.html:7
+#: templates/account/email/new_registration_message.txt:5
+msgid "Name"
+msgstr ""
+
+#: templates/account/email/new_registration_message.html:9
+#: templates/account/email/new_registration_message.txt:6
+msgid "Go to approvals"
+msgstr ""
+
+#: templates/account/email/new_registration_message.html:10
+#: templates/account/email/new_registration_message.txt:7
+msgid "You get this email as an admin of Čárky."
+msgstr ""
+
+#: templates/account/email/new_registration_subject.txt:1
+#, python-format
+msgid "New registration: %(email)s"
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:3
+msgid "Someone asked for a new password for your account."
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:4
+#: templates/account/email/password_reset_key_message.txt:3
+#: templates/account/email/password_reset_key_subject.txt:1
+msgid "Set a new password"
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:6
+#: templates/account/email/password_reset_key_message.txt:4
+#, python-format
+msgid ""
+"Someone, probably you, asked for a new password for the account %(email)s."
+msgstr ""
+
+#: templates/account/email/password_reset_key_message.html:9
+#: templates/account/email/password_reset_key_message.txt:6
+msgid ""
+"If you don't know what this is about, do nothing and your password stays the "
+"same."
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:3
+msgid "Someone asked for a new password, but there is no account."
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:4
+#: templates/account/email/unknown_account_message.txt:3
+#: templates/account/email/unknown_account_subject.txt:1
+msgid "No account with this email"
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:6
+#: templates/account/email/unknown_account_message.txt:4
+#, python-format
+msgid ""
+"Someone, probably you, asked for a new password for %(email)s, but there is "
+"no account with this address."
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:7
+#: templates/account/email/unknown_account_message.txt:6
+msgid ""
+"Maybe your account uses another address. If you don't have one yet, sign up:"
+msgstr ""
+
+#: templates/account/email/unknown_account_message.html:9
+#: templates/account/email/unknown_account_message.txt:7
+msgctxt "button"
+msgid "Sign up"
+msgstr ""
+
 #: templates/account/login.html:3 templates/account/login.html:5
 #: templates/account/login.html:13
 msgid "Sign in"
@@ -481,6 +676,15 @@ msgstr ""
 
 #: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:25
 msgid "Sign out"
+msgstr ""
+
+#: templates/emails/_button.html:8
+msgid "If the button doesn't work, copy this link into your browser:"
+msgstr ""
+
+#: templates/emails/layout.html:40 templates/layouts/app.html:7
+#: templates/layouts/entrance.html:6
+msgid "If it isn't tallied, it doesn't count."
 msgstr ""
 
 #: templates/gym/_block.html:5
@@ -1054,10 +1258,6 @@ msgstr ""
 #: templates/habits/usage.html:62
 #, python-format
 msgid "tracked by %(count)s"
-msgstr ""
-
-#: templates/layouts/app.html:7 templates/layouts/entrance.html:6
-msgid "If it isn't tallied, it doesn't count."
 msgstr ""
 
 #: templates/layouts/app.html:9

@@ -1,0 +1,63 @@
+{% load i18n emails %}{% get_current_language as LANGUAGE_CODE %}{% absolute_url 'home' as home_url %}<!doctype html>
+{% comment %}
+  Every HTML email: the sign-in page's look, a card on the sidebar's pine green. Email clients drop most CSS, so the styles
+  are inline (the variables below); the <style> only adds the dark mode, for the clients that know it.
+{% endcomment %}
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>Čárky</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      body, .page { background: #121a17 !important; }
+      .card { background: #1a1d21 !important; border-color: #35373b !important; }
+      .text { color: #d1d2d3 !important; }
+      .muted { color: #9b9c9f !important; }
+      .line { border-color: #35373b !important; }
+      .link { color: #4fb0e8 !important; }
+    }
+    @media (max-width: 520px) {
+      .card { padding: 24px 20px !important; }
+    }
+  </style>
+</head>
+{% with font="font-family:Lato,'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;" %}
+{% with h1="margin:0 0 14px;font-size:21px;line-height:1.25;font-weight:900;color:#1d1c1d;" p="margin:0 0 14px;font-size:15px;line-height:1.55;color:#1d1c1d;" small="margin:0;font-size:13px;line-height:1.5;color:#5f6662;" note="margin:22px 0 0;padding-top:16px;border-top:1px solid #e0e5e2;font-size:13px;line-height:1.5;color:#5f6662;" link="color:#1264a3;" %}
+<body style="margin:0;padding:0;background:#173f33;{{ font }}">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">{% block preheader %}{% endblock %}&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;</div>
+  <table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#173f33;">
+    <tr>
+      <td align="center" style="padding:36px 16px 32px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;">
+          <tr>
+            <td align="center" style="padding:0 0 18px;{{ font }}">
+              <a href="{{ home_url }}" style="color:#ffffff;text-decoration:none;font-size:24px;line-height:1.2;font-weight:900;"><img src="{% absolute_static 'icons/apple-touch-icon.png' %}" width="52" height="52" alt="" style="display:block;margin:0 auto 6px;border:0;border-radius:12px;">Čárky</a>
+              <div style="margin-top:4px;font-size:13px;line-height:1.4;color:#cfe0d8;">{% trans "If it isn't tallied, it doesn't count." %}</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="card" style="background:#ffffff;border:1px solid #e0e5e2;border-radius:10px;padding:30px 28px;{{ font }}">
+              <h1 class="text" style="{{ h1 }}{{ font }}">{% block heading %}{% endblock %}</h1>
+              {% block content %}{% endblock %}
+              {% block action %}{% endblock %}
+              {% block note %}{% endblock %}
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:18px 8px 0;font-size:12px;line-height:1.5;color:#cfe0d8;{{ font }}">
+              <a href="{{ home_url }}" style="color:#ffffff;font-weight:700;text-decoration:none;">Čárky</a> · <a href="{{ home_url }}" style="color:#cfe0d8;">{% site_domain %}</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+{% endwith %}
+{% endwith %}
+</html>

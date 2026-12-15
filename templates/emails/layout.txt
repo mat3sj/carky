@@ -1,0 +1,12 @@
+{% load emails %}{% autoescape off %}{% block heading %}{% endblock %}
+
+{% block content %}{% endblock %}
+
+{% block action %}{% endblock %}
+
+{% block note %}{% endblock %}
+
+--
+Čárky
+{% absolute_url 'home' %}
+{% endautoescape %}

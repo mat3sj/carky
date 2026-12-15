@@ -1,0 +1,10 @@
+{% extends "emails/layout.html" %}
+{% load i18n %}
+{% block preheader %}{% trans "Someone asked for a new password, but there is no account." %}{% endblock %}
+{% block heading %}{% trans "No account with this email" %}{% endblock %}
+{% block content %}
+  <p class="text" style="{{ p }}{{ font }}">{% blocktrans trimmed %}Someone, probably you, asked for a new password for {{ email }}, but there is no account with this address.{% endblocktrans %}</p>
+  <p class="text" style="{{ p }}{{ font }}">{% trans "Maybe your account uses another address. If you don't have one yet, sign up:" %}</p>
+{% endblock %}
+{% block action %}{% trans "Sign up" context "button" as label %}{% include "emails/_button.html" with url=signup_url %}{% endblock %}
+{% block note %}<p class="muted line" style="{{ note }}{{ font }}">{% trans "If you don't know what this is about, ignore this email." %}</p>{% endblock %}

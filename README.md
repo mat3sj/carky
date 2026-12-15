@@ -7,6 +7,10 @@ Každý si zapne, co chce sledovat, nastaví si vlastní cíle a každý den od�
 
 - Registrace e-mailem a heslem (s ověřením e-mailu a Cloudflare Turnstile proti botům) nebo přes Google.
   Nový účet schvaluje admin; kdo je schválený v Mr. Paralympia, toho synchronizace schválí sama.
+- E-maily (ověření adresy, nové heslo, schválení účtu, upozornění adminům) vypadají jako přihlašovací stránka:
+  rám je `templates/emails/layout.html`, jednotlivé e-maily jsou v `templates/account/email/`. Ty od allauth
+  přepisují jeho šablony pod stejnými jmény, vlastní posílá `accounts/emails.py`. Každý má i textovou verzi
+  a odkazy v nich staví `SITE_URL`. Mr. Paralympia má stejné, jen ve svých barvách.
 - Každý vidí jen své záznamy. Admin vidí přehled kohokoli (jen ke čtení, `používání`) a opravuje v Django adminu.
 - **Aktivity** jsou společné pro všechny. Kdo přidá novou, má ji zapnutou on, ostatním se ukáže vypnutá
   s cedulkou „Nové“. Duplicity hlídá porovnání názvů bez diakritiky a velikosti písmen.

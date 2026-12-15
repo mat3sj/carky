@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 20:19+0100\n"
+"POT-Creation-Date: 2026-12-15 11:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,15 +17,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : (n >= 2 && n "
 "<= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;\n"
-
-#: accounts/emails.py:11
-msgid "Čárky: your account is approved"
-msgstr "Čárky: tvůj účet je schválený"
-
-#: accounts/emails.py:12
-#, python-format
-msgid "An admin approved your account. Sign in here: %(url)s"
-msgstr "Admin schválil tvůj účet. Přihlas se tady: %(url)s"
 
 #: accounts/forms.py:41
 msgid "The anti-bot check failed. Reload the page and try again."
@@ -52,11 +43,11 @@ msgstr "hraje Mr. Paralympia"
 msgid "Profile saved."
 msgstr "Profil je uložený."
 
-#: config/settings.py:109
+#: config/settings.py:110
 msgid "Czech"
 msgstr "Čeština"
 
-#: config/settings.py:110
+#: config/settings.py:111
 msgid "English"
 msgstr "Angličtina"
 
@@ -392,6 +383,218 @@ msgstr "Pokračovat přes Google"
 msgid "or by email"
 msgstr "nebo e-mailem"
 
+#: templates/account/email/account_already_exists_message.html:3
+msgid "Just sign in, no need to sign up again."
+msgstr "Stačí se přihlásit, registrovat se znovu nemusíš."
+
+#: templates/account/email/account_already_exists_message.html:4
+#: templates/account/email/account_already_exists_message.txt:3
+#: templates/account/email/account_already_exists_subject.txt:1
+msgid "You already have an account"
+msgstr "Účet už máš"
+
+#: templates/account/email/account_already_exists_message.html:6
+#: templates/account/email/account_already_exists_message.txt:4
+#, python-format
+msgid ""
+"Someone, probably you, tried to sign up with %(email)s, but an account with "
+"this address already exists."
+msgstr ""
+"Někdo, nejspíš ty, se zkusil zaregistrovat s adresou %(email)s, ale účet s "
+"ní už existuje."
+
+#: templates/account/email/account_already_exists_message.html:7
+#: templates/account/email/account_already_exists_message.txt:6
+msgid "Just sign in. If you don't remember your password, set a new one:"
+msgstr "Stačí se přihlásit. Jestli si nepamatuješ heslo, nastav si nové:"
+
+#: templates/account/email/account_already_exists_message.html:9
+#: templates/account/email/account_already_exists_message.txt:7
+#: templates/account/email/password_reset_key_message.html:8
+#: templates/account/email/password_reset_key_message.txt:5
+msgctxt "button"
+msgid "Set a new password"
+msgstr "Nastavit nové heslo"
+
+#: templates/account/email/account_already_exists_message.html:10
+#: templates/account/email/account_already_exists_message.txt:8
+msgid ""
+"If you don't know what this is about, ignore this email. Your account is "
+"fine."
+msgstr ""
+"Jestli nevíš, o co jde, tenhle e-mail ignoruj. S tvým účtem je všechno v "
+"pořádku."
+
+#: templates/account/email/account_approved_message.html:3
+msgid "Your account is approved, you can start tallying."
+msgstr "Tvůj účet je schválený, můžeš začít čárkovat."
+
+#: templates/account/email/account_approved_message.html:4
+#: templates/account/email/account_approved_message.txt:3
+msgid "Time to tally"
+msgstr "Můžeš čárkovat"
+
+#: templates/account/email/account_approved_message.html:6
+#: templates/account/email/account_approved_message.txt:4
+msgid ""
+"An admin approved your account. Now you can tally whatever you do, every day."
+msgstr ""
+"Admin schválil tvůj účet. Teď už si můžeš každý den čárkovat, co uděláš."
+
+#: templates/account/email/account_approved_message.html:8
+#: templates/account/email/account_approved_message.txt:5
+msgid "Open Čárky"
+msgstr "Otevřít Čárky"
+
+#: templates/account/email/account_approved_message.html:9
+#: templates/account/email/account_approved_message.txt:6
+msgid ""
+"Tip: under #activities, switch on what you want to track and set your own "
+"goals."
+msgstr "Tip: V sekci #aktivity si zapni, co chceš sledovat, a nastav si vlastní cíle."
+
+#: templates/account/email/account_approved_subject.txt:1
+msgid "Your account is approved"
+msgstr "Tvůj účet je schválený"
+
+#: templates/account/email/email_confirmation_message.html:3
+msgid "One click and it's done."
+msgstr "Stačí jedno kliknutí."
+
+#: templates/account/email/email_confirmation_message.html:4
+#: templates/account/email/email_confirmation_message.txt:3
+#: templates/account/email/email_confirmation_subject.txt:1
+msgid "Confirm your email"
+msgstr "Potvrď svůj e-mail"
+
+#: templates/account/email/email_confirmation_message.html:6
+#: templates/account/email/email_confirmation_message.txt:4
+#, python-format
+msgid "Confirm that %(email)s is your address."
+msgstr "Potvrď, že adresa %(email)s je tvoje."
+
+#: templates/account/email/email_confirmation_message.html:8
+#: templates/account/email/email_confirmation_message.txt:5
+msgid "Confirm email"
+msgstr "Potvrdit e-mail"
+
+#: templates/account/email/email_confirmation_message.html:9
+#: templates/account/email/email_confirmation_message.txt:6
+#: templates/account/email/unknown_account_message.html:10
+#: templates/account/email/unknown_account_message.txt:8
+msgid "If you don't know what this is about, ignore this email."
+msgstr "Jestli nevíš, o co jde, tenhle e-mail ignoruj."
+
+#: templates/account/email/email_confirmation_signup_message.html:4
+#: templates/account/email/email_confirmation_signup_message.txt:3
+#, python-format
+msgid ""
+"Thanks for signing up for Čárky. Confirm that %(email)s is your address."
+msgstr "Díky za registraci do Čárek. Potvrď, že adresa %(email)s je tvoje."
+
+#: templates/account/email/email_confirmation_signup_message.html:5
+#: templates/account/email/email_confirmation_signup_message.txt:5
+msgid "Then wait for an admin to approve you."
+msgstr "Pak počkáš, až tě admin schválí."
+
+#: templates/account/email/email_confirmation_signup_message.html:7
+#: templates/account/email/email_confirmation_signup_message.txt:6
+msgid "If the sign-up wasn't you, ignore this email."
+msgstr "Jestli registrace nebyla od tebe, tenhle e-mail ignoruj."
+
+#: templates/account/email/new_registration_message.html:3
+#, python-format
+msgid "%(email)s is waiting for approval."
+msgstr "%(email)s čeká na schválení."
+
+#: templates/account/email/new_registration_message.html:4
+#: templates/account/email/new_registration_message.txt:3
+msgid "New registration"
+msgstr "Nová registrace"
+
+#: templates/account/email/new_registration_message.html:6
+#: templates/account/email/new_registration_message.txt:4
+#, python-format
+msgid "%(email)s is waiting for your approval."
+msgstr "%(email)s čeká na tvoje schválení."
+
+#: templates/account/email/new_registration_message.html:7
+#: templates/account/email/new_registration_message.txt:5
+msgid "Name"
+msgstr "Jméno"
+
+#: templates/account/email/new_registration_message.html:9
+#: templates/account/email/new_registration_message.txt:6
+msgid "Go to approvals"
+msgstr "Přejít ke schvalování"
+
+#: templates/account/email/new_registration_message.html:10
+#: templates/account/email/new_registration_message.txt:7
+msgid "You get this email as an admin of Čárky."
+msgstr "Tenhle e-mail ti chodí, protože jsi admin Čárek."
+
+#: templates/account/email/new_registration_subject.txt:1
+#, python-format
+msgid "New registration: %(email)s"
+msgstr "Nová registrace: %(email)s"
+
+#: templates/account/email/password_reset_key_message.html:3
+msgid "Someone asked for a new password for your account."
+msgstr "Někdo chce nové heslo k tvému účtu."
+
+#: templates/account/email/password_reset_key_message.html:4
+#: templates/account/email/password_reset_key_message.txt:3
+#: templates/account/email/password_reset_key_subject.txt:1
+msgid "Set a new password"
+msgstr "Nastav si nové heslo"
+
+#: templates/account/email/password_reset_key_message.html:6
+#: templates/account/email/password_reset_key_message.txt:4
+#, python-format
+msgid ""
+"Someone, probably you, asked for a new password for the account %(email)s."
+msgstr "Někdo, nejspíš ty, chce nové heslo k účtu %(email)s."
+
+#: templates/account/email/password_reset_key_message.html:9
+#: templates/account/email/password_reset_key_message.txt:6
+msgid ""
+"If you don't know what this is about, do nothing and your password stays the "
+"same."
+msgstr "Jestli nevíš, o co jde, nic nedělej a heslo zůstane stejné."
+
+#: templates/account/email/unknown_account_message.html:3
+msgid "Someone asked for a new password, but there is no account."
+msgstr "Někdo chtěl nové heslo, ale účet neexistuje."
+
+#: templates/account/email/unknown_account_message.html:4
+#: templates/account/email/unknown_account_message.txt:3
+#: templates/account/email/unknown_account_subject.txt:1
+msgid "No account with this email"
+msgstr "S tímhle e-mailem účet nemáš"
+
+#: templates/account/email/unknown_account_message.html:6
+#: templates/account/email/unknown_account_message.txt:4
+#, python-format
+msgid ""
+"Someone, probably you, asked for a new password for %(email)s, but there is "
+"no account with this address."
+msgstr ""
+"Někdo, nejspíš ty, chtěl nové heslo pro %(email)s, ale účet s touhle adresou "
+"neexistuje."
+
+#: templates/account/email/unknown_account_message.html:7
+#: templates/account/email/unknown_account_message.txt:6
+msgid ""
+"Maybe your account uses another address. If you don't have one yet, sign up:"
+msgstr ""
+"Možná máš účet pod jinou adresou. Jestli ho ještě nemáš, zaregistruj se:"
+
+#: templates/account/email/unknown_account_message.html:9
+#: templates/account/email/unknown_account_message.txt:7
+msgctxt "button"
+msgid "Sign up"
+msgstr "Zaregistrovat se"
+
 #: templates/account/login.html:3 templates/account/login.html:5
 #: templates/account/login.html:13
 msgid "Sign in"
@@ -417,7 +620,7 @@ msgstr ""
 #: templates/account/signup.html:3 templates/account/signup.html:6
 #: templates/account/signup.html:16
 msgid "Sign up"
-msgstr "Registrace"
+msgstr "Zaregistrovat se"
 
 #: templates/account/signup.html:13
 msgid "Password again"
@@ -486,6 +689,15 @@ msgstr "Tvoje záznamy uvidíš jen ty a admin aplikace."
 #: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:25
 msgid "Sign out"
 msgstr "Odhlásit"
+
+#: templates/emails/_button.html:8
+msgid "If the button doesn't work, copy this link into your browser:"
+msgstr "Kdyby tlačítko nefungovalo, zkopíruj si tenhle odkaz do prohlížeče:"
+
+#: templates/emails/layout.html:40 templates/layouts/app.html:7
+#: templates/layouts/entrance.html:6
+msgid "If it isn't tallied, it doesn't count."
+msgstr "Co se nezapíše, to se nepočítá."
 
 #: templates/gym/_block.html:5
 msgid "New record"
@@ -1088,10 +1300,6 @@ msgstr "bez anglického názvu"
 #, python-format
 msgid "tracked by %(count)s"
 msgstr "sleduje %(count)s"
-
-#: templates/layouts/app.html:7 templates/layouts/entrance.html:6
-msgid "If it isn't tallied, it doesn't count."
-msgstr "Co se nezapíše, to se nepočítá."
 
 #: templates/layouts/app.html:9
 msgid "Habits"

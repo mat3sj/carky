@@ -1,0 +1,6 @@
+{% extends "emails/layout.txt" %}
+{% load i18n %}
+{% block heading %}{% trans "Confirm your email" %}{% endblock %}
+{% block content %}{% blocktrans trimmed %}Confirm that {{ email }} is your address.{% endblocktrans %}{% endblock %}
+{% block action %}{% trans "Confirm email" %}: {{ activate_url }}{% endblock %}
+{% block note %}{% trans "If you don't know what this is about, ignore this email." %}{% endblock %}

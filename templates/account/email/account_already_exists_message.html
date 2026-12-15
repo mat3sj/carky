@@ -1,0 +1,10 @@
+{% extends "emails/layout.html" %}
+{% load i18n %}
+{% block preheader %}{% trans "Just sign in, no need to sign up again." %}{% endblock %}
+{% block heading %}{% trans "You already have an account" %}{% endblock %}
+{% block content %}
+  <p class="text" style="{{ p }}{{ font }}">{% blocktrans trimmed %}Someone, probably you, tried to sign up with {{ email }}, but an account with this address already exists.{% endblocktrans %}</p>
+  <p class="text" style="{{ p }}{{ font }}">{% trans "Just sign in. If you don't remember your password, set a new one:" %}</p>
+{% endblock %}
+{% block action %}{% trans "Set a new password" context "button" as label %}{% include "emails/_button.html" with url=password_reset_url %}{% endblock %}
+{% block note %}<p class="muted line" style="{{ note }}{{ font }}">{% trans "If you don't know what this is about, ignore this email. Your account is fine." %}</p>{% endblock %}

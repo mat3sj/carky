@@ -1,0 +1,9 @@
+{% extends "emails/layout.html" %}
+{% load i18n %}
+{% block preheader %}{% trans "One click and it's done." %}{% endblock %}
+{% block heading %}{% trans "Confirm your email" %}{% endblock %}
+{% block content %}
+  <p class="text" style="{{ p }}{{ font }}">{% blocktrans trimmed %}Confirm that {{ email }} is your address.{% endblocktrans %}</p>
+{% endblock %}
+{% block action %}{% trans "Confirm email" as label %}{% include "emails/_button.html" with url=activate_url %}{% endblock %}
+{% block note %}<p class="muted line" style="{{ note }}{{ font }}">{% trans "If you don't know what this is about, ignore this email." %}</p>{% endblock %}
