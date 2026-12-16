@@ -22,7 +22,7 @@
 
   {% if waiting %}
     <section class="card">
-      <h2 class="card-title">{% trans "Waiting for approval" %}<a class="hint" href="{% url 'admin:accounts_user_changelist' %}?is_approved__exact=0">{% trans "Approve in Django admin" %}</a></h2>
+      <h2 class="card-title">{% trans "Waiting for approval" %}<a class="hint" href="{% url 'approvals' %}">{% trans "Approve" %}</a></h2>
       <ul class="plain-list">
         {% for waiting_user in waiting %}<li>{{ waiting_user.email }} <span class="hint">{{ waiting_user.date_joined|date:"j. n. Y H:i" }}</span></li>{% endfor %}
       </ul>

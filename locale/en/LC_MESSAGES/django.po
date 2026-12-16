@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 12:42+0100\n"
+"POT-Creation-Date: 2026-12-16 09:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,8 +37,22 @@ msgstr ""
 msgid "plays Mr. Paralympia"
 msgstr ""
 
-#: accounts/views.py:24
+#: accounts/views.py:27
 msgid "Profile saved."
+msgstr ""
+
+#: accounts/views.py:50
+#, python-format
+msgid "%(user)s approved."
+msgstr ""
+
+#: accounts/views.py:53
+#, python-format
+msgid "Registration %(email)s deleted."
+msgstr ""
+
+#: accounts/views.py:83
+msgid "Django admin is for admins only."
 msgstr ""
 
 #: config/settings.py:110
@@ -626,7 +640,46 @@ msgstr ""
 msgid "Already have an account? <a href=\"%(login_url)s\">Sign in</a>."
 msgstr ""
 
-#: templates/accounts/profile.html:3 templates/layouts/app.html:43
+#: templates/accounts/approvals.html:3
+msgid "Approvals"
+msgstr ""
+
+#: templates/accounts/approvals.html:4 templates/layouts/app.html:19
+msgid "approvals"
+msgstr ""
+
+#: templates/accounts/approvals.html:5 templates/habits/usage.html:5
+#: templates/layouts/app.html:17
+msgid "Admin only"
+msgstr ""
+
+#: templates/accounts/approvals.html:9
+#: templates/accounts/waiting_for_approval.html:3
+#: templates/habits/usage.html:12 templates/habits/usage.html:25
+msgid "Waiting for approval"
+msgstr ""
+
+#: templates/accounts/approvals.html:9
+msgid "verified email only"
+msgstr ""
+
+#: templates/accounts/approvals.html:20 templates/habits/usage.html:25
+msgid "Approve"
+msgstr ""
+
+#: templates/accounts/approvals.html:21
+msgid "Delete this registration?"
+msgstr ""
+
+#: templates/accounts/approvals.html:21
+msgid "Reject"
+msgstr ""
+
+#: templates/accounts/approvals.html:25
+msgid "Nobody is waiting."
+msgstr ""
+
+#: templates/accounts/profile.html:3 templates/layouts/app.html:44
 msgid "Profile"
 msgstr ""
 
@@ -658,11 +711,6 @@ msgstr ""
 msgid "Save profile"
 msgstr ""
 
-#: templates/accounts/waiting_for_approval.html:3
-#: templates/habits/usage.html:12 templates/habits/usage.html:25
-msgid "Waiting for approval"
-msgstr ""
-
 #: templates/accounts/waiting_for_approval.html:5
 msgid "Almost there"
 msgstr ""
@@ -677,7 +725,7 @@ msgstr ""
 msgid "Only you and the app's admin will see your records."
 msgstr ""
 
-#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:25
+#: templates/accounts/waiting_for_approval.html:8 templates/layouts/app.html:26
 msgid "Sign out"
 msgstr ""
 
@@ -826,7 +874,7 @@ msgstr ""
 msgid "You haven't logged this exercise yet. The chart is bored."
 msgstr ""
 
-#: templates/gym/workout.html:3 templates/layouts/app.html:42
+#: templates/gym/workout.html:3 templates/layouts/app.html:43
 msgid "Gym"
 msgstr ""
 
@@ -1000,7 +1048,7 @@ msgid ""
 msgstr ""
 
 #: templates/habits/activities.html:3 templates/habits/overview.html:21
-#: templates/habits/usage.html:36 templates/layouts/app.html:41
+#: templates/habits/usage.html:36 templates/layouts/app.html:42
 msgid "Activities"
 msgstr ""
 
@@ -1085,7 +1133,7 @@ msgstr ""
 msgid "Stays on while you play Mr. Paralympia"
 msgstr ""
 
-#: templates/habits/day.html:3 templates/layouts/app.html:39
+#: templates/habits/day.html:3 templates/layouts/app.html:40
 msgid "My day"
 msgstr ""
 
@@ -1094,7 +1142,7 @@ msgid "my-day"
 msgstr ""
 
 #: templates/habits/overview.html:3 templates/habits/usage.html:45
-#: templates/layouts/app.html:40
+#: templates/layouts/app.html:41
 msgid "Overview"
 msgstr ""
 
@@ -1193,10 +1241,6 @@ msgstr ""
 msgid "usage"
 msgstr ""
 
-#: templates/habits/usage.html:5 templates/layouts/app.html:17
-msgid "Admin only"
-msgstr ""
-
 #: templates/habits/usage.html:9
 msgid "Approved users"
 msgstr ""
@@ -1219,10 +1263,6 @@ msgstr ""
 
 #: templates/habits/usage.html:20
 msgid "today"
-msgstr ""
-
-#: templates/habits/usage.html:25
-msgid "Approve in Django admin"
 msgstr ""
 
 #: templates/habits/usage.html:33

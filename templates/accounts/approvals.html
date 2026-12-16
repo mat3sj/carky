@@ -1,0 +1,29 @@
+{% extends "layouts/app.html" %}
+{% load i18n %}
+{% block title %}{% trans "Approvals" %}{% endblock %}
+{% block heading %}⚙ {% trans "approvals" %}{% endblock %}
+{% block subheading %}{% trans "Admin only" %}{% endblock %}
+{% block main %}
+<div class="stack">
+  <section class="card">
+    <h2 class="card-title">{% trans "Waiting for approval" %} <span class="pill {% if waiting %}warn{% else %}neutral{% endif %}">{{ waiting|length }}</span><span class="hint">{% trans "verified email only" %}</span></h2>
+    {% for waiting_user in waiting %}
+      <div class="waiting">
+        {% include "partials/avatar.html" with user=waiting_user %}
+        <div class="name">
+          <b>{{ waiting_user }}</b>
+          <small>{% if waiting_user.get_full_name %}{{ waiting_user.email }} · {% endif %}{{ waiting_user.date_joined|date:"j. n. Y H:i" }}</small>
+        </div>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="user" value="{{ waiting_user.id }}">
+          <button class="btn primary" name="action" value="approve">{% trans "Approve" %}</button>
+          <button class="btn danger" name="action" value="reject" onclick="return confirm('{% trans "Delete this registration?" %}')">{% trans "Reject" %}</button>
+        </form>
+      </div>
+    {% empty %}
+      <div class="waiting"><span class="hint">{% trans "Nobody is waiting." %}</span></div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

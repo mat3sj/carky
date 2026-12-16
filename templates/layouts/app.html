@@ -15,7 +15,8 @@
         <a class="nav-link {% if url_name == 'profile' %}on{% endif %}" href="{% url 'profile' %}"><span class="hash">@</span>{% trans "profile" %}</a>
         {% if user.is_staff %}
           <div class="group">{% trans "Admin only" %}</div>
-          <a class="nav-link {% if url_name == 'usage' or url_name == 'user_overview' %}on{% endif %}" href="{% url 'usage' %}"><span class="hash">⚙</span>{% trans "usage" %}{% if waiting_for_approval_count %}<span class="badge">{{ waiting_for_approval_count }}</span>{% endif %}</a>
+          <a class="nav-link {% if url_name == 'usage' or url_name == 'user_overview' %}on{% endif %}" href="{% url 'usage' %}"><span class="hash">⚙</span>{% trans "usage" %}</a>
+          <a class="nav-link {% if url_name == 'approvals' %}on{% endif %}" href="{% url 'approvals' %}"><span class="hash">⚙</span>{% trans "approvals" %}{% if waiting_for_approval_count %}<span class="badge">{{ waiting_for_approval_count }}</span>{% endif %}</a>
           <a class="nav-link" href="{% url 'admin:index' %}"><span class="hash">⚙</span>django admin</a>
         {% endif %}
       </nav>
@@ -42,7 +43,7 @@
         {% if has_gym_log %}<a class="{% if url_name == 'gym_workout' or url_name == 'gym_exercise' %}on{% endif %}" href="{% url 'gym_workout' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/></svg>{% trans "Gym" %}</a>{% endif %}
         <a class="{% if url_name == 'profile' %}on{% endif %}" href="{% url 'profile' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>{% trans "Profile" %}</a>
         {% if user.is_staff %}
-          <a class="{% if url_name == 'usage' or url_name == 'user_overview' %}on{% endif %}" href="{% url 'usage' %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Admin</a>
+          <a class="{% if url_name == 'usage' or url_name == 'user_overview' or url_name == 'approvals' %}on{% endif %}" href="{% if waiting_for_approval_count %}{% url 'approvals' %}{% else %}{% url 'usage' %}{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Admin</a>
         {% endif %}
       </nav>
     </div>
