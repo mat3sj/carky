@@ -37,7 +37,7 @@
         <tbody>
           {% for listed_user in users %}
             <tr>
-              <td><b>{{ listed_user }}</b>{% if listed_user.get_full_name %}<br><span class="hint">{{ listed_user.email }}</span>{% endif %}</td>
+              <td><b>{{ listed_user }}</b>{% if listed_user.nickname %} „{{ listed_user.nickname }}“{% endif %}{% if listed_user.get_full_name %}<br><span class="hint">{{ listed_user.email }}</span>{% endif %}</td>
               <td>{{ listed_user.last_date|date:"j. n. Y"|default:"–" }}</td>
               <td class="num">{{ listed_user.logged_days }}</td>
               <td class="num">{{ listed_user.tracked_count }}</td>

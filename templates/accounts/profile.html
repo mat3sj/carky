@@ -12,6 +12,11 @@
     <div class="field"><label for="{{ form.last_name.id_for_label }}">{% trans "Last name" %}</label>{{ form.last_name }}{{ form.last_name.errors }}</div>
   </div>
   <div class="field">
+    <label for="{{ form.nickname.id_for_label }}">{% trans "Nickname" %}</label>{{ form.nickname }}
+    <span class="hint">{% trans "Shows in the sidebar instead of your name." %}</span>
+    {{ form.nickname.errors }}
+  </div>
+  <div class="field">
     <label for="{{ form.language.id_for_label }}">{% trans "Language" %}</label>{{ form.language }}
     <span class="hint">{% trans "Saved to your account. Browser and system settings are ignored." %}</span>
   </div>
