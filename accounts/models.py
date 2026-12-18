@@ -43,6 +43,7 @@ class User(AbstractUser):
 
     username = None
     email = models.EmailField(_('email'), unique=True)
+    nickname = models.CharField(_('nickname'), max_length=30, blank=True)
     language = models.CharField(_('language'), max_length=2, choices=LANGUAGE_CHOICES, default='cs')
     is_approved = models.BooleanField(_('approved'), default=False)
     # Kept up to date by the sync: a paid player of the current Mr. Paralympia challenge with the same email.
@@ -58,6 +59,11 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.get_full_name() or self.email
+
+    @property
+    def display_name(self):
+        """The nickname where the app greets the user, else the name."""
+        return self.nickname or str(self)
 
     @property
     def initials(self):

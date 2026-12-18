@@ -122,3 +122,19 @@ class AdminLoginTests(TestCase):
         response = self.client.get('/admin/login/', {'next': '/admin/'})
 
         self.assertRedirects(response, reverse('home'), fetch_redirect_response=False)
+
+
+class NicknameTests(TestCase):
+    def setUp(self):
+        self.anna = create_user('anna@example.cz', is_approved=True, first_name='Anna', last_name='Nová')
+        self.client.force_login(self.anna)
+
+    def test_the_sidebar_shows_the_name_until_a_nickname_is_saved(self):
+        self.assertContains(self.client.get(reverse('profile')), '<span>Anna Nová</span>')
+
+        self.client.post(reverse('profile'), {'first_name': 'Anna', 'last_name': 'Nová', 'nickname': 'Čárkařka', 'language': 'cs'})
+
+        self.anna.refresh_from_db()
+        self.assertEqual(self.anna.nickname, 'Čárkařka')
+        self.assertContains(self.client.get(reverse('profile')), '<span>Čárkařka</span>')
+

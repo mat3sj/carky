@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 09:39+0100\n"
+"POT-Creation-Date: 2026-12-16 11:35+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,14 +28,18 @@ msgid "email"
 msgstr "e-mail"
 
 #: accounts/models.py:46
+msgid "nickname"
+msgstr "přezdívka"
+
+#: accounts/models.py:47
 msgid "language"
 msgstr "jazyk"
 
-#: accounts/models.py:47
+#: accounts/models.py:48
 msgid "approved"
 msgstr "schválený"
 
-#: accounts/models.py:49
+#: accounts/models.py:50
 msgid "plays Mr. Paralympia"
 msgstr "hraje Mr. Paralympia"
 
@@ -712,18 +716,26 @@ msgid "Last name"
 msgstr "Příjmení"
 
 #: templates/accounts/profile.html:15
+msgid "Nickname"
+msgstr "Přezdívka"
+
+#: templates/accounts/profile.html:16
+msgid "Shows in the sidebar instead of your name."
+msgstr "V postranním panelu se ukáže místo jména."
+
+#: templates/accounts/profile.html:20
 msgid "Language"
 msgstr "Jazyk"
 
-#: templates/accounts/profile.html:16
+#: templates/accounts/profile.html:21
 msgid "Saved to your account. Browser and system settings are ignored."
 msgstr "Uloží se k účtu. Nastavení prohlížeče a systému se ignoruje."
 
-#: templates/accounts/profile.html:18
+#: templates/accounts/profile.html:23
 msgid "Only you and the app's admin can see your records."
 msgstr "Tvoje záznamy vidíš jen ty a admin aplikace."
 
-#: templates/accounts/profile.html:19
+#: templates/accounts/profile.html:24
 msgid "Save profile"
 msgstr "Uložit profil"
 

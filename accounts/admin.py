@@ -13,7 +13,7 @@ class UserAdmin(DjangoUserAdmin):
     actions = ['approve']
     fieldsets = [
         (None, {'fields': ['email', 'password']}),
-        ('Profile', {'fields': ['first_name', 'last_name', 'language']}),
+        ('Profile', {'fields': ['first_name', 'last_name', 'nickname', 'language']}),
         ('Access', {'fields': ['is_approved', 'is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions']}),
         ('Mr. Paralympia', {'fields': ['is_paralympia_player']}),
         ('Dates', {'fields': ['last_login', 'date_joined']}),
