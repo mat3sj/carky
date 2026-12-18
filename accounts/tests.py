@@ -138,3 +138,17 @@ class NicknameTests(TestCase):
         self.assertEqual(self.anna.nickname, 'Čárkařka')
         self.assertContains(self.client.get(reverse('profile')), '<span>Čárkařka</span>')
 
+
+class FaviconTests(TestCase):
+    def test_pages_link_the_icon(self):
+        response = self.client.get(reverse('account_login'))
+
+        self.assertContains(response, 'rel="icon" href="/static/icons/favicon.ico"')
+        self.assertContains(response, 'rel="icon" href="/static/icons/favicon.svg" type="image/svg+xml"')
+
+    def test_favicon_ico_leads_to_the_icon_for_signed_in_users_too(self):
+        self.client.force_login(get_user_model().objects.create_user('anna@example.cz'))
+
+        response = self.client.get('/favicon.ico')
+
+        self.assertRedirects(response, '/static/icons/favicon.ico', fetch_redirect_response=False)
