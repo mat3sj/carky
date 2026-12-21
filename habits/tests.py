@@ -273,6 +273,35 @@ class ViewsTests(TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertEqual(list(activity.trackers.all()), [self.anna])
 
+    def test_the_author_renames_their_activity_while_nobody_else_uses_it(self):
+        juggling = create_activity('Žonglování', created_by=self.anna)
+        juggling.trackers.add(self.anna)
+        url = reverse('activities')
+        prefix = f'name-{juggling.id}'
+        self.assertContains(self.client.get(url), f'name="{prefix}-name_cs"')
+
+        response = self.client.post(url, {
+            'action': 'rename', 'activity': juggling.id, f'{prefix}-name_cs': 'kliky', f'{prefix}-name_en': '',
+        })
+        self.assertContains(response, 'už existuje')
+        juggling.refresh_from_db()
+        self.assertEqual(juggling.name_cs, 'Žonglování')
+
+        response = self.client.post(url, {
+            'action': 'rename', 'activity': juggling.id,
+            f'{prefix}-name_cs': 'Žonglování se třemi míčky', f'{prefix}-name_en': 'Juggling',
+        })
+        self.assertRedirects(response, f'{url}#activity-{juggling.id}')
+        juggling.refresh_from_db()
+        self.assertEqual((juggling.name_cs, juggling.name_en), ('Žonglování se třemi míčky', 'Juggling'))
+
+        juggling.trackers.add(self.boris)
+        self.assertNotContains(self.client.get(url), f'name="{prefix}-name_cs"')
+        response = self.client.post(url, {'action': 'rename', 'activity': juggling.id, f'{prefix}-name_cs': 'X'})
+        self.assertEqual(response.status_code, 403)
+        # Nobody renames an activity they didn't add.
+        self.assertNotContains(self.client.get(url), f'name="name-{self.pushups.id}-name_cs"')
+
     def test_switch_and_goal(self):
         url = reverse('activities')
         self.client.post(url, {'action': 'track', 'activity': self.pushups.id})

@@ -16,6 +16,8 @@ Každý si zapne, co chce sledovat, nastaví si vlastní cíle a každý den od�
   s cedulkou „Nové“. Duplicity hlídá porovnání názvů bez diakritiky a velikosti písmen.
   Novou aktivitu si autor může nechat jen pro sebe (`Activity.is_private`): ostatní ji nevidí a můžou si založit
   společnou se stejným názvem. Názvy jsou jedinečné mezi společnými a mezi soukromými jednoho autora.
+  Autor svou aktivitu přejmenuje, dokud je jen jeho: soukromou kdykoli, společnou, dokud ji nikdo další nezapnul
+  a nemá v ní záznam (`Activity.can_be_renamed_by`).
 - Nový uživatel dostane zapnutých pět aktivit s `is_default`: spánek, kroky, vodu, sportovní aktivitu a čtení
   (`habits/migrations/0009_catalog_update.py`). Ostatní si zapne sám.
 - **Cíle**: aktivita má výchozí cíl, každý si ho může přepsat: alespoň / nejvýše / bez cíle, za den / týden / měsíc.

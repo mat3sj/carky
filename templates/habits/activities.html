@@ -46,6 +46,24 @@
             {% if row.is_new %}<span class="tag new">{% trans "New" %}</span>{% endif %}
             <small>{% if row.is_paralympia and not row.is_tracked %}{% trans "hidden, what you log in Mr. Paralympia still counts" %}{% else %}{% trans "goal" %}: {{ row.goal|default_if_none:_("no goal") }}{% if row.is_paralympia %} · {% trans "during the challenge Mr. Paralympia's points instead" %}{% endif %}{% endif %}</small>
           </div>
+          {% if row.name_form %}
+            <details class="goal-edit"{% if row.is_name_open %} open{% endif %}>
+              <summary class="btn">{% trans "Rename" %}</summary>
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="rename">
+                <input type="hidden" name="activity" value="{{ row.activity.id }}">
+                {% with form=row.name_form %}
+                  <div class="two-fields">
+                    <div class="field"><label for="{{ form.name_cs.id_for_label }}">{{ form.name_cs.label }} <span class="required">*</span></label>{{ form.name_cs }}{{ form.name_cs.errors }}</div>
+                    <div class="field"><label for="{{ form.name_en.id_for_label }}">{{ form.name_en.label }}</label>{{ form.name_en }}{{ form.name_en.errors }}</div>
+                  </div>
+                {% endwith %}
+                <p class="hint">{% if row.activity.is_private %}{% trans "Your records and goals stay, under the new name." %}{% else %}{% trans "You can rename it until someone else switches it on." %}{% endif %}</p>
+                <div><button class="btn primary" type="submit">{% trans "Save name" %}</button></div>
+              </form>
+            </details>
+          {% endif %}
           <details class="goal-edit"{% if row.is_goal_open %} open{% endif %}>
             <summary class="btn">{% trans "Goal" %}</summary>
             <form method="post">

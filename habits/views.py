@@ -6,6 +6,7 @@ from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Max, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -15,7 +16,7 @@ from django.utils.translation import gettext as _
 
 from gym.models import Workout
 from habits.amounts import format_amount, plain, short_amount
-from habits.forms import ActivityForm, DayForm, GoalForm
+from habits.forms import ActivityForm, ActivityNameForm, DayForm, GoalForm
 from habits.models import AT_LEAST, AT_MOST, DAY, MONTH, WEEK, Activity, Challenge, Record
 from habits.progress import ONE_DAY, Journal, date_range, is_judged, period_bounds
 
@@ -336,14 +337,17 @@ def user_overview(request, user_id):
     return render_overview(request, owner, is_own=owner == request.user)
 
 
-def activities_context(user, journal, bound_goal_form=None, bound_goal_activity=None, activity_form=None):
+def activities_context(user, journal, bound_activity=None, bound_form=None, activity_form=None):
+    """bound_form is a goal or name form of bound_activity that didn't validate, shown open with its errors."""
     tracked_ids = {activity.id for activity in tracked_activities(user, journal.challenge)}
     is_new_after = timezone.now() - datetime.timedelta(days=NEW_ACTIVITY_DAYS)
     rows = []
     for activity in journal.activities:
         current_goal = journal.goal_on(activity, journal.today)
-        if activity == bound_goal_activity:
-            goal_form = bound_goal_form
+        is_goal_open = activity == bound_activity and isinstance(bound_form, GoalForm)
+        is_name_open = activity == bound_activity and isinstance(bound_form, ActivityNameForm)
+        if is_goal_open:
+            goal_form = bound_form
         else:
             goal_form = GoalForm(prefix=f'goal-{activity.id}', initial={
                 'direction': current_goal.direction if current_goal else '',
@@ -358,7 +362,12 @@ def activities_context(user, journal, bound_goal_form=None, bound_goal_activity=
             'is_new': activity.created_at > is_new_after and activity.created_by_id not in (None, user.id),
             'goal': current_goal,
             'goal_form': goal_form,
-            'is_goal_open': activity == bound_goal_activity,
+            'is_goal_open': is_goal_open,
+            'name_form': bound_form if is_name_open else (
+                ActivityNameForm(instance=activity, user=user, prefix=f'name-{activity.id}')
+                if activity.can_be_renamed_by(user) else None
+            ),
+            'is_name_open': is_name_open,
             'history': journal.activity_id_2_goals[activity.id],
         })
     return {
@@ -408,10 +417,20 @@ def activities(request):
             form = GoalForm(request.POST, prefix=f'goal-{activity.id}')
             if not form.is_valid():
                 return render(request, 'habits/activities.html', activities_context(
-                    user, journal, bound_goal_form=form, bound_goal_activity=activity,
+                    user, journal, bound_activity=activity, bound_form=form,
                 ))
             form.save(user, activity, journal)
             messages.success(request, _('Goal for %(name)s saved, valid from today.') % {'name': activity.name})
+        elif action == 'rename':
+            if not activity.can_be_renamed_by(user):
+                raise PermissionDenied
+            form = ActivityNameForm(request.POST, instance=activity, user=user, prefix=f'name-{activity.id}')
+            if not form.is_valid():
+                return render(request, 'habits/activities.html', activities_context(
+                    user, journal, bound_activity=activity, bound_form=form,
+                ))
+            activity = form.save()
+            messages.success(request, _('Renamed to %(name)s.') % {'name': activity.name})
         return redirect(f'{reverse("activities")}#activity-{activity.id}')
     return render(request, 'habits/activities.html', activities_context(user, journal))
 

@@ -136,6 +136,14 @@ class Activity(NamedInTwoLanguages, models.Model):
             return 1 if self.unit == 'km' else 0
         return 2
 
+    def can_be_renamed_by(self, user):
+        """Its author renames it while it is theirs alone: only for them, or shared and nobody else has used it."""
+        if self.created_by_id is None or self.created_by_id != user.id:
+            return False
+        if self.is_private:
+            return True
+        return not self.trackers.exclude(pk=user.pk).exists() and not self.records.exclude(user=user).exists()
+
     @property
     def default_goal(self):
         return Goal(

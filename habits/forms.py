@@ -99,13 +99,35 @@ def simplified(name):
     return ' '.join(without_accents.lower().split())
 
 
+NAME_LABELS = {
+    'name_cs': _('Name in Czech'),
+    'name_en': _('Name in English (optional)'),
+}
+
+
+def check_names_are_free(form, user, cleaned_data):
+    """No other activity the user can see may have either name, in either language."""
+    taken_names = {
+        simplified(name): activity
+        for activity in Activity.objects.visible_to(user).exclude(pk=form.instance.pk)
+        for name in [activity.name_cs, activity.name_en]
+        if name
+    }
+    for name_field in ['name_cs', 'name_en']:
+        name = cleaned_data.get(name_field)
+        existing_activity = taken_names.get(simplified(name)) if name else None
+        if existing_activity:
+            form.add_error(name_field, _('“%(name)s” already exists, just switch it on.') % {
+                'name': existing_activity.name,
+            })
+
+
 class ActivityForm(forms.ModelForm):
     class Meta:
         model = Activity
         fields = ['name_cs', 'name_en', 'category', 'is_yes_no', 'unit', 'step', 'is_private']
         labels = {
-            'name_cs': _('Name in Czech'),
-            'name_en': _('Name in English (optional)'),
+            **NAME_LABELS,
             'is_yes_no': _('Done or not, without a number'),
             'unit': _('Unit (optional), e.g. km, min, l'),
             'step': _('Step of the − and + buttons'),
@@ -123,20 +145,26 @@ class ActivityForm(forms.ModelForm):
 
     def clean(self):
         cleaned_data = super().clean()
-        taken_names = {
-            simplified(name): activity
-            for activity in Activity.objects.visible_to(self.user)
-            for name in [activity.name_cs, activity.name_en]
-            if name
-        }
-        for name_field in ['name_cs', 'name_en']:
-            name = cleaned_data.get(name_field)
-            existing_activity = taken_names.get(simplified(name)) if name else None
-            if existing_activity:
-                self.add_error(name_field, _('“%(name)s” already exists, just switch it on.') % {
-                    'name': existing_activity.name,
-                })
+        check_names_are_free(self, self.user, cleaned_data)
         if cleaned_data.get('is_yes_no'):
             cleaned_data['unit'] = ''
             cleaned_data['step'] = Decimal(1)
+        return cleaned_data
+
+
+class ActivityNameForm(forms.ModelForm):
+    """Renames the user's own activity."""
+
+    class Meta:
+        model = Activity
+        fields = ['name_cs', 'name_en']
+        labels = NAME_LABELS
+
+    def __init__(self, *args, user, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean(self):
+        cleaned_data = super().clean()
+        check_names_are_free(self, self.user, cleaned_data)
         return cleaned_data
