@@ -69,6 +69,9 @@ Hráč Mr. Paralympia zapisuje jeho cviky podle jeho pravidel, ve dnech výzvy (
 - Den, který Mr. Paralympia zamkl, jde v Čárkách u jeho cviků jen číst.
 - Jeho cviky má hráč zapnuté všechny, protože se mu body sčítají ze všech. Synchronizace mu je zapne, jakmile
   se do výzvy přidá, a taky každý cvik, který výzva přidá později. Po konci výzvy zůstanou zapnuté, vypne si je sám.
+- Cvik, který nedělá (třeba plavání), si hráč vypnutím skryje (`Activity.hidden_by`) a synchronizace mu ho
+  už nezapne. Body se mu z něj počítají dál: co zapíše v Mr. Paralympia, se stáhne a v den se záznamem se cvik
+  ukáže i v jeho dni.
 
 Zapíná se vyplněním `PARALYMPIA_URL` a `PARALYMPIA_SYNC_TOKEN` (stejná hodnota jako `SYNC_TOKEN` v Mr. Paralympia).
 

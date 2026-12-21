@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 11:35+0100\n"
+"POT-Creation-Date: 2026-12-21 22:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -155,7 +155,7 @@ msgstr "partie"
 msgid "what is logged"
 msgstr "co se zapisuje"
 
-#: gym/models.py:58 habits/models.py:189
+#: gym/models.py:58 habits/models.py:191
 msgid "date"
 msgstr "datum"
 
@@ -258,7 +258,7 @@ msgstr "Jen pro mě, ostatní ji neuvidí"
 msgid "“%(name)s” already exists, just switch it on."
 msgstr "„%(name)s“ už existuje, stačí ji zapnout."
 
-#: habits/models.py:16 habits/models.py:169 templates/habits/_day_panel.html:98
+#: habits/models.py:16 habits/models.py:171 templates/habits/_day_panel.html:98
 #: templates/habits/activities.html:47
 msgid "no goal"
 msgstr "bez cíle"
@@ -355,40 +355,49 @@ msgstr "pořadí"
 msgid "only for its author"
 msgstr "jen pro autora"
 
-#: habits/models.py:152
+#: habits/models.py:154
 msgid "valid from"
 msgstr "platí od"
 
-#: habits/models.py:153 templates/habits/activities.html:47
+#: habits/models.py:155 templates/habits/activities.html:47
 msgid "goal"
 msgstr "cíl"
 
-#: habits/models.py:154
+#: habits/models.py:156
 msgid "target"
 msgstr "hodnota"
 
-#: habits/models.py:155
+#: habits/models.py:157
 msgid "period"
 msgstr "období"
 
-#: habits/models.py:171
+#: habits/models.py:173
 msgid "none at all"
 msgstr "vůbec ne"
 
-#: habits/models.py:173
+#: habits/models.py:175
 msgid "every day"
 msgstr "každý den"
 
-#: habits/models.py:190
+#: habits/models.py:192
 msgid "value"
 msgstr "hodnota"
 
-#: habits/views.py:380
+#: habits/views.py:389
 #, python-format
 msgid "%(name)s added and switched on. Set its goal below."
 msgstr "Aktivita %(name)s je přidaná a zapnutá. Níže jí nastav cíl."
 
-#: habits/views.py:398
+#: habits/views.py:402
+#, python-format
+msgid ""
+"%(name)s hidden. What you log in Mr. Paralympia still counts towards your "
+"points."
+msgstr ""
+"Cvik %(name)s je skrytý. Co zapíšeš v Mr. Paralympia, se ti do bodů počítá "
+"dál."
+
+#: habits/views.py:414
 #, python-format
 msgid "Goal for %(name)s saved, valid from today."
 msgstr "Cíl pro %(name)s je uložený, platí od dneška."
@@ -1156,6 +1165,10 @@ msgid "New"
 msgstr "Nové"
 
 #: templates/habits/activities.html:47
+msgid "hidden, what you log in Mr. Paralympia still counts"
+msgstr "skrytý, co zapíšeš v Mr. Paralympia, se počítá dál"
+
+#: templates/habits/activities.html:47
 msgid "during the challenge Mr. Paralympia's points instead"
 msgstr "během výzvy místo něj body z Mr. Paralympia"
 
@@ -1185,8 +1198,8 @@ msgid "Save goal"
 msgstr "Uložit cíl"
 
 #: templates/habits/activities.html:75
-msgid "Stays on while you play Mr. Paralympia"
-msgstr "Zůstává zapnutá, dokud hraješ Mr. Paralympia"
+msgid "Switch it off to hide it if you don’t do it"
+msgstr "Když ho neděláš, vypnutím ho skryješ"
 
 #: templates/habits/day.html:3 templates/layouts/app.html:40
 msgid "My day"
@@ -1403,3 +1416,6 @@ msgstr "Jiný den"
 #: templates/partials/day_nav.html:10
 msgid "Next day"
 msgstr "Další den"
+
+#~ msgid "Stays on while you play Mr. Paralympia"
+#~ msgstr "Zůstává zapnutá, dokud hraješ Mr. Paralympia"

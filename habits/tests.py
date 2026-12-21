@@ -462,6 +462,14 @@ class SyncTests(TestCase):
         self.sync()
         self.assertEqual(set(self.anna.tracked_activities.all()), {self.pushups, self.running, squats})
 
+    def test_a_hidden_exercise_stays_off_and_still_syncs(self):
+        self.anna.tracked_activities.clear()
+        self.running.hidden_by.add(self.anna)
+        self.state['entries'] = [self.entry(self.running, TODAY, '3')]
+        self.sync()
+        self.assertEqual(set(self.anna.tracked_activities.all()), {self.pushups})
+        self.assertEqual(self.values(), {('running', TODAY): (Decimal(3), Decimal(3))})
+
     def test_approves_users_approved_in_paralympia(self):
         waiting = User.objects.create_user(email='Boris@Example.cz', password='secret-password')
         EmailAddress.objects.create(user=waiting, email=waiting.email, verified=True, primary=True)
@@ -566,6 +574,26 @@ class ParalympiaRulesTests(TestCase):
         response = self.client.get(reverse('day'))
         self.assertNotContains(response, 'id="day-paralympia"')
         self.assertNotContains(response, f'name="activity-{self.running.id}"')
+
+    def test_a_player_hides_an_exercise_they_dont_do(self):
+        url = reverse('activities')
+        response = self.client.post(url, {'action': 'track', 'activity': self.running.id}, follow=True)
+        self.assertEqual(list(self.anna.hidden_activities.all()), [self.running])
+        self.assertContains(response, 'skrytý, co zapíšeš v Mr. Paralympia, se počítá dál')
+        self.assertNotContains(self.client.get(reverse('day')), f'name="activity-{self.running.id}"')
+
+        # Logged in Mr. Paralympia: the day shows it, and its points count anyway.
+        yesterday = TODAY - ONE_DAY
+        record(self.anna, self.running, yesterday, 1)
+        response = self.client.get(reverse('day', args=[yesterday.isoformat()]))
+        self.assertContains(response, f'name="activity-{self.running.id}"')
+        journal = Journal(self.anna, [self.pushups], MONDAY, TODAY, TODAY, self.challenge)
+        self.assertEqual(journal.paralympia_points(yesterday), 20)
+
+        self.client.post(url, {'action': 'track', 'activity': self.running.id})
+        self.assertFalse(self.anna.hidden_activities.exists())
+        self.assertTrue(self.anna.tracked_activities.filter(pk=self.running.pk).exists())
+        self.assertContains(self.client.get(reverse('day')), f'name="activity-{self.running.id}"')
 
     def test_overview_and_activities(self):
         record(self.anna, self.pushups, TODAY - ONE_DAY, 60)

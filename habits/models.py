@@ -96,6 +96,8 @@ class Activity(NamedInTwoLanguages, models.Model):
     # Only its author sees it; the others can't switch it on, and may add a shared activity of the same name.
     is_private = models.BooleanField(_('only for its author'), default=False)
     trackers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='tracked_activities', blank=True)
+    # Mr. Paralympia players who don't do the exercise: it stays off for them, and the sync doesn't switch it on.
+    hidden_by = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='hidden_activities', blank=True)
 
     objects = ActivityQuerySet.as_manager()
 

@@ -44,7 +44,7 @@
             {% if row.activity.paralympia_key %}<span class="tag mp" title="{% trans 'Syncs with Mr. Paralympia if you play there' %}">⇄ Mr. Paralympia</span>{% endif %}
             {% if row.activity.is_private %}<span class="tag private" title="{% trans 'The others don’t see it' %}">{% trans "only for me" %}</span>{% endif %}
             {% if row.is_new %}<span class="tag new">{% trans "New" %}</span>{% endif %}
-            <small>{% trans "goal" %}: {{ row.goal|default_if_none:_("no goal") }}{% if row.is_paralympia %} · {% trans "during the challenge Mr. Paralympia's points instead" %}{% endif %}</small>
+            <small>{% if row.is_paralympia and not row.is_tracked %}{% trans "hidden, what you log in Mr. Paralympia still counts" %}{% else %}{% trans "goal" %}: {{ row.goal|default_if_none:_("no goal") }}{% if row.is_paralympia %} · {% trans "during the challenge Mr. Paralympia's points instead" %}{% endif %}{% endif %}</small>
           </div>
           <details class="goal-edit"{% if row.is_goal_open %} open{% endif %}>
             <summary class="btn">{% trans "Goal" %}</summary>
@@ -72,7 +72,7 @@
             {% csrf_token %}
             <input type="hidden" name="action" value="track">
             <input type="hidden" name="activity" value="{{ row.activity.id }}">
-            <button class="switch" type="submit" role="switch" aria-checked="{{ row.is_tracked|yesno:'true,false' }}" aria-label="{{ row.activity.name }}"{% if row.is_paralympia %} disabled title="{% trans 'Stays on while you play Mr. Paralympia' %}"{% endif %}></button>
+            <button class="switch" type="submit" role="switch" aria-checked="{{ row.is_tracked|yesno:'true,false' }}" aria-label="{{ row.activity.name }}"{% if row.is_paralympia %} title="{% trans 'Switch it off to hide it if you don’t do it' %}"{% endif %}></button>
           </form>
         </div>
       {% endfor %}

@@ -37,12 +37,21 @@ def parse_date(date_text, today):
         raise Http404
 
 
-def tracked_activities(user, challenge):
-    """What the user tracks; a Mr. Paralympia player tracks all its exercises, as its minimum adds them all up."""
+def tracked_activities(user, challenge, date=None):
+    """What the user tracks. A Mr. Paralympia player tracks all its exercises but the ones they hid, as its minimum
+    adds them all up; a hidden one still shows on the date when it has a record then (logged in Mr. Paralympia)."""
     activities = Activity.objects.filter(trackers=user)
     if challenge is not None:
+        hidden_ids = set(user.hidden_activities.values_list('id', flat=True))
+        if date is not None:
+            hidden_ids -= set(
+                Record.objects
+                .filter(user=user, activity__in=hidden_ids, date=date, value__gt=0)
+                .values_list('activity_id', flat=True)
+            )
         activities = Activity.objects \
             .filter(Q(trackers=user) | Q(paralympia_points__isnull=False)) \
+            .exclude(id__in=hidden_ids) \
             .distinct()
     return list(activities)
 
@@ -175,7 +184,7 @@ def day(request, date_text=''):
     today = timezone.localdate()
     date = parse_date(date_text, today)
     challenge = Challenge.of(request.user)
-    activities = tracked_activities(request.user, challenge)
+    activities = tracked_activities(request.user, challenge, date)
     # The autosave on "my day" asks for the panel back instead of a redirect.
     is_autosave = request.headers.get('X-Autosave') == '1'
     form = DayForm(
@@ -344,7 +353,7 @@ def activities_context(user, journal, bound_goal_form=None, bound_goal_activity=
         rows.append({
             'activity': activity,
             'is_tracked': activity.id in tracked_ids,
-            # A player's Mr. Paralympia exercises stay on: its daily minimum adds them all up.
+            # A player switches off an exercise of Mr. Paralympia by hiding it: the sync would switch it on again.
             'is_paralympia': journal.challenge is not None and activity.paralympia_points is not None,
             'is_new': activity.created_at > is_new_after and activity.created_by_id not in (None, user.id),
             'goal': current_goal,
@@ -384,10 +393,17 @@ def activities(request):
             return render(request, 'habits/activities.html', activities_context(user, journal, activity_form=form))
         activity = get_object_or_404(Activity.objects.visible_to(user), pk=request.POST.get('activity'))
         if action == 'track':
-            if activity.trackers.filter(pk=user.pk).exists():
+            is_paralympia = journal.challenge is not None and activity.paralympia_points is not None
+            if activity.id in {tracked.id for tracked in tracked_activities(user, journal.challenge)}:
                 activity.trackers.remove(user)
+                if is_paralympia:
+                    activity.hidden_by.add(user)
+                    messages.success(request, _(
+                        '%(name)s hidden. What you log in Mr. Paralympia still counts towards your points.'
+                    ) % {'name': activity.name})
             else:
                 activity.trackers.add(user)
+                activity.hidden_by.remove(user)
         elif action == 'goal':
             form = GoalForm(request.POST, prefix=f'goal-{activity.id}')
             if not form.is_valid():
