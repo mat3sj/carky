@@ -28,6 +28,7 @@ PATHS_ALLOWED_BEFORE_APPROVAL = (
     '/profile/',
     '/waiting-for-approval/',
     '/language/',
+    '/summaries/',
     '/admin/',
     '/favicon.ico',
     settings.STATIC_URL,

@@ -1,0 +1,14 @@
+{% extends "layouts/entrance.html" %}
+{% load i18n %}
+{% block title %}{% trans "Summary emails" %}{% endblock %}
+{% block main %}
+{% if is_done %}
+  <h1>{% if is_month %}{% trans "No more monthly summaries" %}{% elif is_quarter %}{% trans "No more quarterly summaries" %}{% else %}{% trans "No more yearly summaries" %}{% endif %}</h1>
+  <p>{% trans "Done. You can switch it on again, or change the others, in your profile." %}</p>
+  <a class="btn wide" href="{% url 'profile' %}">{% trans "Open the profile" %}</a>
+{% else %}
+  <h1>{% if is_month %}{% trans "Stop the monthly summary?" %}{% elif is_quarter %}{% trans "Stop the quarterly summary?" %}{% else %}{% trans "Stop the yearly summary?" %}{% endif %}</h1>
+  <p>{% trans "The other summaries keep coming. You can change them all in your profile." %}</p>
+  <form method="post"><button class="btn primary wide" type="submit">{% trans "Stop it" %}</button></form>
+{% endif %}
+{% endblock %}

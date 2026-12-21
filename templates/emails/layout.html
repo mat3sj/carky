@@ -20,6 +20,9 @@
       .muted { color: #9b9c9f !important; }
       .line { border-color: #35373b !important; }
       .link { color: #4fb0e8 !important; }
+      .tile { background: #222529 !important; }
+      .good { color: #4fcf9b !important; }
+      .bad { color: #f0567c !important; }
     }
     @media (max-width: 520px) {
       .card { padding: 24px 20px !important; }
@@ -42,6 +45,7 @@
           </tr>
           <tr>
             <td class="card" style="background:#ffffff;border:1px solid #e0e5e2;border-radius:10px;padding:30px 28px;{{ font }}">
+              {% block eyebrow %}{% endblock %}
               <h1 class="text" style="{{ h1 }}{{ font }}">{% block heading %}{% endblock %}</h1>
               {% block content %}{% endblock %}
               {% block action %}{% endblock %}

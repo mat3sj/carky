@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 22:27+0100\n"
+"POT-Creation-Date: 2026-12-21 22:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -41,6 +41,18 @@ msgstr ""
 msgid "plays Mr. Paralympia"
 msgstr ""
 
+#: accounts/models.py:52
+msgid "monthly summary"
+msgstr ""
+
+#: accounts/models.py:53
+msgid "quarterly summary"
+msgstr ""
+
+#: accounts/models.py:54
+msgid "yearly summary"
+msgstr ""
+
 #: accounts/views.py:27
 msgid "Profile saved."
 msgstr ""
@@ -59,11 +71,11 @@ msgstr ""
 msgid "Django admin is for admins only."
 msgstr ""
 
-#: config/settings.py:110
+#: config/settings.py:111
 msgid "Czech"
 msgstr ""
 
-#: config/settings.py:111
+#: config/settings.py:112
 msgid "English"
 msgstr ""
 
@@ -259,8 +271,9 @@ msgstr ""
 msgid "Goal"
 msgstr ""
 
-#: habits/export.py:123 templates/gym/workout.html:3
-#: templates/layouts/app.html:43
+#: habits/export.py:123 summaries/emails.py:302 templates/gym/workout.html:3
+#: templates/layouts/app.html:43 templates/summaries/summary.html:148
+#: templates/summaries/summary.txt:18
 msgid "Gym"
 msgstr ""
 
@@ -313,8 +326,8 @@ msgstr ""
 msgid "Only for me, the others won’t see it"
 msgstr ""
 
-#: habits/models.py:16 habits/models.py:179 templates/habits/_day_panel.html:98
-#: templates/habits/activities.html:47
+#: habits/models.py:16 habits/models.py:179 summaries/stats.py:223
+#: templates/habits/_day_panel.html:98 templates/habits/activities.html:47
 msgid "no goal"
 msgstr ""
 
@@ -459,6 +472,277 @@ msgstr ""
 #, python-format
 msgid "Renamed to %(name)s."
 msgstr ""
+
+#: summaries/emails.py:49
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:70
+#, python-format
+msgid "Q%(number)s %(year)s"
+msgstr ""
+
+#: summaries/emails.py:80
+#, python-format
+msgid "%(period)s in Čárky: %(count)s day with a record"
+msgid_plural "%(period)s in Čárky: %(count)s days with a record"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:85
+#, python-format
+msgid "%(period)s in Čárky"
+msgstr ""
+
+#: summaries/emails.py:86
+#, python-format
+msgid "Your year %(period)s in Čárky"
+msgstr ""
+
+#: summaries/emails.py:95
+msgid "the same as last month"
+msgstr ""
+
+#: summaries/emails.py:95
+msgid "the same as last quarter"
+msgstr ""
+
+#: summaries/emails.py:96
+msgid "the same as last year"
+msgstr ""
+
+#: summaries/emails.py:97
+msgid "compared with last month"
+msgstr ""
+
+#: summaries/emails.py:97
+msgid "compared with last quarter"
+msgstr ""
+
+#: summaries/emails.py:98
+msgid "compared with last year"
+msgstr ""
+
+#: summaries/emails.py:99
+#, python-format
+msgid "%(count)s percentage point"
+msgid_plural "%(count)s percentage points"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:110
+#, python-format
+msgid "the only daily goal met"
+msgid_plural "all %(count)s daily goals met"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:112
+#, python-format
+msgid "%(met)s of %(count)s daily goal met"
+msgid_plural "%(met)s of %(count)s daily goals met"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:129
+#, python-format
+msgid "%(points)s points, the minimum met on %(met)s of %(days)s day."
+msgid_plural "%(points)s points, the minimum met on %(met)s of %(days)s days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:134
+#, python-format
+msgid "Most of them came from %(name)s."
+msgstr ""
+
+#: summaries/emails.py:142
+#, python-format
+msgid "%(count)s workout"
+msgid_plural "%(count)s workouts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:151
+#, python-format
+msgid "%(tonnes)s t lifted"
+msgstr ""
+
+#: summaries/emails.py:154
+#, python-format
+msgid "about one elephant"
+msgid_plural "about %(count)s elephants"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:171
+#, python-format
+msgid "%(count)s marathons"
+msgstr ""
+
+#: summaries/emails.py:177 summaries/emails.py:187
+msgid "of daily goals met"
+msgstr ""
+
+#: summaries/emails.py:178
+#, python-format
+msgid "best: %(month)s"
+msgstr ""
+
+#: summaries/emails.py:184
+msgid "day with a record"
+msgid_plural "days with a record"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:189
+msgid "longest streak"
+msgstr ""
+
+#: summaries/emails.py:205
+msgid "Monthly summary"
+msgstr ""
+
+#: summaries/emails.py:205
+msgid "Quarterly summary"
+msgstr ""
+
+#: summaries/emails.py:205
+msgid "The year in tally marks"
+msgstr ""
+
+#: summaries/emails.py:208
+#, python-format
+msgid "%(count)s day of %(total)s with a record"
+msgid_plural "%(count)s days of %(total)s with a record"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:222
+msgid "The arrow compares with last month; on the right, how the goal went."
+msgstr ""
+
+#: summaries/emails.py:223
+msgid "The arrow compares with last quarter; on the right, how the goal went."
+msgstr ""
+
+#: summaries/emails.py:224
+msgid "The arrow compares with last year; on the right, how the goal went."
+msgstr ""
+
+#: summaries/emails.py:232
+msgid "The monthly summary comes on the first day of a month."
+msgstr ""
+
+#: summaries/emails.py:233
+msgid ""
+"The quarterly summary comes on the first day of January, April, July and "
+"October."
+msgstr ""
+
+#: summaries/emails.py:234
+msgid "The yearly summary comes on the first of January."
+msgstr ""
+
+#: summaries/emails.py:259
+#, python-format
+msgid "%(met)s of %(count)s week"
+msgid_plural "%(met)s of %(count)s weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:269
+#, python-format
+msgid ""
+"%(name)s: the daily goal met on %(percent)s %% of the days. How about "
+"%(smaller)s instead of %(target)s? A smaller goal you meet counts for more "
+"than a big one you don’t."
+msgstr ""
+
+#: summaries/emails.py:275
+#, python-format
+msgid "%(count)s tally mark"
+msgid_plural "%(count)s tally marks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:279
+#, python-format
+msgid "on %(count)s day with a record. Every record is one tally mark."
+msgid_plural "on %(count)s days with a record. Every record is one tally mark."
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/emails.py:291
+msgid "Longest streak"
+msgstr ""
+
+#: summaries/emails.py:294
+msgid "Best month"
+msgstr ""
+
+#: summaries/emails.py:294
+#, python-format
+msgid "%(month)s, %(percent)s %% of daily goals"
+msgstr ""
+
+#: summaries/emails.py:299
+msgid "Most faithful"
+msgstr ""
+
+#: summaries/emails.py:304
+msgid "Heaviest lift"
+msgstr ""
+
+#: summaries/stats.py:59
+msgid "new"
+msgstr ""
+
+#: summaries/stats.py:73
+#, python-format
+msgid "%(count)s rep"
+msgid_plural "%(count)s reps"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/stats.py:220
+msgid "Mr. Paralympia points"
+msgstr ""
+
+#: summaries/stats.py:229
+msgid "within the limit"
+msgstr ""
+
+#: summaries/stats.py:230
+#, python-format
+msgid "over the limit once"
+msgid_plural "over the limit %(count)s×"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/stats.py:232
+#, python-format
+msgid "%(met)s/%(total)s day"
+msgid_plural "%(met)s/%(total)s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/stats.py:246
+#, python-format
+msgid "%(met)s/%(total)s week"
+msgid_plural "%(met)s/%(total)s weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: summaries/stats.py:247
+#, python-format
+msgid "%(met)s/%(total)s month"
+msgid_plural "%(met)s/%(total)s months"
+msgstr[0] ""
+msgstr[1] ""
 
 #: templates/account/_google_button.html:4
 msgid "Continue with Google"
@@ -784,25 +1068,46 @@ msgstr ""
 msgid "Saved to your account. Browser and system settings are ignored."
 msgstr ""
 
-#: templates/accounts/profile.html:23
-msgid "Only you and the app's admin can see your records."
+#: templates/accounts/profile.html:24 templates/summaries/unsubscribe.html:3
+msgid "Summary emails"
 msgstr ""
 
-#: templates/accounts/profile.html:24
-msgid "Save profile"
+#: templates/accounts/profile.html:25
+msgid ""
+"How it went, sent to your email. Only when you logged something in that time."
+msgstr ""
+
+#: templates/accounts/profile.html:26
+msgid "Monthly, on the first day of a month"
+msgstr ""
+
+#: templates/accounts/profile.html:27
+msgid "Quarterly, on the first day of January, April, July and October"
 msgstr ""
 
 #: templates/accounts/profile.html:28
+msgid "Yearly, on the first of January"
+msgstr ""
+
+#: templates/accounts/profile.html:30
+msgid "Only you and the app's admin can see your records."
+msgstr ""
+
+#: templates/accounts/profile.html:31
+msgid "Save profile"
+msgstr ""
+
+#: templates/accounts/profile.html:35
 msgid "Your data"
 msgstr ""
 
-#: templates/accounts/profile.html:29
+#: templates/accounts/profile.html:36
 msgid ""
 "Everything you have logged, in one Excel file: a row for every day, every "
 "record, your goals and the gym log. Opens in Google Sheets and Numbers too."
 msgstr ""
 
-#: templates/accounts/profile.html:30
+#: templates/accounts/profile.html:37
 msgid "Download for Excel (.xlsx)"
 msgstr ""
 
@@ -828,7 +1133,7 @@ msgstr ""
 msgid "If the button doesn't work, copy this link into your browser:"
 msgstr ""
 
-#: templates/emails/layout.html:40 templates/layouts/app.html:7
+#: templates/emails/layout.html:43 templates/layouts/app.html:7
 #: templates/layouts/entrance.html:6
 msgid "If it isn't tallied, it doesn't count."
 msgstr ""
@@ -1136,6 +1441,7 @@ msgstr ""
 
 #: templates/habits/activities.html:3 templates/habits/overview.html:21
 #: templates/habits/usage.html:36 templates/layouts/app.html:42
+#: templates/summaries/summary.html:114 templates/summaries/summary.txt:10
 msgid "Activities"
 msgstr ""
 
@@ -1439,4 +1745,164 @@ msgstr ""
 
 #: templates/partials/day_nav.html:10
 msgid "Next day"
+msgstr ""
+
+#: templates/summaries/_legend.html:1
+msgid "all daily goals"
+msgstr ""
+
+#: templates/summaries/_legend.html:1
+msgid "most"
+msgstr ""
+
+#: templates/summaries/_legend.html:1
+msgid "something"
+msgstr ""
+
+#: templates/summaries/_legend.html:1
+msgid "nothing logged"
+msgstr ""
+
+#: templates/summaries/summary.html:7
+#, python-format
+msgid "Daily goals met: %(percent)s %%"
+msgstr ""
+
+#: templates/summaries/summary.html:13 templates/summaries/summary.txt:6
+#, python-format
+msgid "Daily goals met: %(percent)s %%."
+msgstr ""
+
+#: templates/summaries/summary.html:33
+msgid "Calendar"
+msgstr ""
+
+#: templates/summaries/summary.html:44
+msgid "Daily goals met, month by month"
+msgstr ""
+
+#: templates/summaries/summary.html:63
+msgid "BETTER"
+msgstr ""
+
+#: templates/summaries/summary.html:71
+msgid "WORSE"
+msgstr ""
+
+#: templates/summaries/summary.html:78
+msgid "The first month of the quarter against the last one."
+msgstr ""
+
+#: templates/summaries/summary.html:82
+msgid "Week by week"
+msgstr ""
+
+#: templates/summaries/summary.html:96
+msgid "A bar is a week; dark when its goal was met."
+msgstr ""
+
+#: templates/summaries/summary.html:101
+msgid "The whole year, day by day"
+msgstr ""
+
+#: templates/summaries/summary.html:129 templates/summaries/summary.txt:13
+msgid "Records of the year"
+msgstr ""
+
+#: templates/summaries/summary.html:142
+msgid "BEST DAY"
+msgstr ""
+
+#: templates/summaries/summary.html:149
+msgid "New personal bests:"
+msgstr ""
+
+#: templates/summaries/summary.html:158
+msgid "From the first workout to the best:"
+msgstr ""
+
+#: templates/summaries/summary.html:167
+msgid "With weights, the estimated one-rep maximum."
+msgstr ""
+
+#: templates/summaries/summary.html:179
+msgid "AN IDEA FOR THE NEXT QUARTER"
+msgstr ""
+
+#: templates/summaries/summary.html:181
+msgid "Change the goal"
+msgstr ""
+
+#: templates/summaries/summary.html:186 templates/summaries/summary.txt:26
+msgid "Open the overview"
+msgstr ""
+
+#: templates/summaries/summary.html:187
+#, python-format
+msgid ""
+"Change which summaries you get in your <a class=\"link\" href="
+"\"%(profile_url)s\" style=\"%(link)s\">profile</a>, or <a class=\"link\" "
+"href=\"%(unsubscribe_url)s\" style=\"%(link)s\">stop this one with a click</"
+"a>."
+msgstr ""
+
+#: templates/summaries/summary.html:187
+#, python-format
+msgid ""
+"All your records: <a class=\"link\" href=\"%(export_url)s\" style=\"%(link)s"
+"\">download them for Excel</a>."
+msgstr ""
+
+#: templates/summaries/summary.txt:16
+msgid "Best day"
+msgstr ""
+
+#: templates/summaries/summary.txt:28
+msgid "Change which summaries you get in your profile"
+msgstr ""
+
+#: templates/summaries/summary.txt:29
+msgid "Stop this summary"
+msgstr ""
+
+#: templates/summaries/unsubscribe.html:6
+msgid "No more monthly summaries"
+msgstr ""
+
+#: templates/summaries/unsubscribe.html:6
+msgid "No more quarterly summaries"
+msgstr ""
+
+#: templates/summaries/unsubscribe.html:6
+msgid "No more yearly summaries"
+msgstr ""
+
+#: templates/summaries/unsubscribe.html:7
+msgid ""
+"Done. You can switch it on again, or change the others, in your profile."
+msgstr ""
+
+#: templates/summaries/unsubscribe.html:8
+msgid "Open the profile"
+msgstr ""
+
+#: templates/summaries/unsubscribe.html:10
+msgid "Stop the monthly summary?"
+msgstr ""
+
+#: templates/summaries/unsubscribe.html:10
+msgid "Stop the quarterly summary?"
+msgstr ""
+
+#: templates/summaries/unsubscribe.html:10
+msgid "Stop the yearly summary?"
+msgstr ""
+
+#: templates/summaries/unsubscribe.html:11
+msgid ""
+"The other summaries keep coming. You can change them all in your profile."
+msgstr ""
+
+#: templates/summaries/unsubscribe.html:12
+msgid "Stop it"
 msgstr ""

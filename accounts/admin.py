@@ -16,6 +16,7 @@ class UserAdmin(DjangoUserAdmin):
         ('Profile', {'fields': ['first_name', 'last_name', 'nickname', 'language']}),
         ('Access', {'fields': ['is_approved', 'is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions']}),
         ('Mr. Paralympia', {'fields': ['is_paralympia_player']}),
+        ('Summaries', {'fields': ['gets_monthly_summary', 'gets_quarterly_summary', 'gets_yearly_summary']}),
         ('Dates', {'fields': ['last_login', 'date_joined']}),
     ]
     add_fieldsets = [

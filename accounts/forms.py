@@ -45,4 +45,7 @@ class SignupForm(AllauthSignupForm):
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ['first_name', 'last_name', 'nickname', 'language']
+        fields = [
+            'first_name', 'last_name', 'nickname', 'language',
+            'gets_monthly_summary', 'gets_quarterly_summary', 'gets_yearly_summary',
+        ]

@@ -29,6 +29,17 @@ Každý si zapne, co chce sledovat, nastaví si vlastní cíle a každý den od�
   ze záznamů a cílů při každém zobrazení (`habits/progress.py`).
 - **Export**: na profilu si každý stáhne všechno, co zapsal, jako `.xlsx` (`habits/export.py`): list po dnech
   (řádek den, sloupec aktivita), všechny záznamy pod sebou, cíle a deník z posilovny.
+- **E-mailová shrnutí** (aplikace `summaries`): měsíční, čtvrtletní a roční „Rok v čárkách“. Kalendář nebo mřížka
+  roku podle splněných denních cílů, aktivity se srovnáním s minulým obdobím a výsledkem cíle, nejlepší den, série,
+  posilovna (rekordy, posun odhadu maxima), Mr. Paralympia a ve čtvrtletí návrh na menší cíl, který se nedaří.
+  Počítá se to jako přehled: denní cíle na dnech se záznamem, minimum Mr. Paralympia jako jeden denní cíl.
+  - Na profilu si je každý zapne a vypne; výchozí jsou měsíční a roční. Každý e-mail má odkaz (a hlavičku
+    `List-Unsubscribe`), kterým se ten druh zruší jedním kliknutím, i bez přihlášení.
+  - Posílá je worker `carky-sync` jednou za hodinu, od 7:00 prvního dne po skončení měsíce, čtvrtletí nebo roku
+    a ještě týden potom (`summaries.models.SentSummary` hlídá, aby šlo každé jen jednou). Když jich vyjde víc na
+    jeden den (1. ledna), přijde jen to největší. Kdo za období nic nezapsal, nedostane nic.
+  - Ukázka komukoli: `python manage.py send_summaries --user anna@example.cz --kind month [--date 2027-03-01]
+    [--to kam@example.cz]`.
 - Čeština je výchozí, angličtinu si uživatel přepne ručně. Aktivita bez anglického názvu se ukáže česky.
 - Výchozí aktivity a cíle zakládá datová migrace `habits/migrations/0002_default_activities.py`.
 

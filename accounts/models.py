@@ -48,6 +48,10 @@ class User(AbstractUser):
     is_approved = models.BooleanField(_('approved'), default=False)
     # Kept up to date by the sync: a paid player of the current Mr. Paralympia challenge with the same email.
     is_paralympia_player = models.BooleanField(_('plays Mr. Paralympia'), default=False)
+    # Which summaries of how it went come by email (the summaries app); each email can switch its own off.
+    gets_monthly_summary = models.BooleanField(_('monthly summary'), default=True)
+    gets_quarterly_summary = models.BooleanField(_('quarterly summary'), default=False)
+    gets_yearly_summary = models.BooleanField(_('yearly summary'), default=True)
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []
