@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 22:25+0100\n"
+"POT-Creation-Date: 2026-12-21 22:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -88,7 +88,7 @@ msgstr ""
 msgid "Name in English (optional)"
 msgstr ""
 
-#: gym/forms.py:141
+#: gym/forms.py:141 habits/export.py:124
 msgid "Muscle group"
 msgstr ""
 
@@ -219,8 +219,65 @@ msgstr ""
 msgid "longest, s"
 msgstr ""
 
-#: habits/forms.py:65 templates/habits/activities.html:68
+#: habits/export.py:63
+msgid "By day"
+msgstr ""
+
+#: habits/export.py:64 habits/export.py:75 habits/export.py:124
+msgid "Date"
+msgstr ""
+
+#: habits/export.py:74
+msgid "Records"
+msgstr ""
+
+#: habits/export.py:75 templates/habits/overview.html:36
+msgid "Category"
+msgstr ""
+
+#: habits/export.py:75 habits/export.py:95 templates/habits/overview.html:36
+msgid "Activity"
+msgstr ""
+
+#: habits/export.py:75
+msgid "Value"
+msgstr ""
+
+#: habits/export.py:75
+msgid "Unit"
+msgstr ""
+
+#: habits/export.py:94
+msgid "Goals"
+msgstr ""
+
+#: habits/export.py:95
+msgid "Valid from"
+msgstr ""
+
+#: habits/export.py:95 habits/forms.py:65 templates/habits/activities.html:68
 msgid "Goal"
+msgstr ""
+
+#: habits/export.py:123 templates/gym/workout.html:3
+#: templates/layouts/app.html:43
+msgid "Gym"
+msgstr ""
+
+#: habits/export.py:124
+msgid "Exercise"
+msgstr ""
+
+#: habits/export.py:124
+msgid "Reps"
+msgstr ""
+
+#: habits/export.py:124
+msgid "Seconds"
+msgstr ""
+
+#: habits/export.py:124 templates/gym/_workout_panel.html:54
+msgid "Note"
 msgstr ""
 
 #: habits/forms.py:67
@@ -381,24 +438,24 @@ msgstr ""
 msgid "value"
 msgstr ""
 
-#: habits/views.py:398
+#: habits/views.py:399
 #, python-format
 msgid "%(name)s added and switched on. Set its goal below."
 msgstr ""
 
-#: habits/views.py:411
+#: habits/views.py:412
 #, python-format
 msgid ""
 "%(name)s hidden. What you log in Mr. Paralympia still counts towards your "
 "points."
 msgstr ""
 
-#: habits/views.py:423
+#: habits/views.py:424
 #, python-format
 msgid "Goal for %(name)s saved, valid from today."
 msgstr ""
 
-#: habits/views.py:433
+#: habits/views.py:434
 #, python-format
 msgid "Renamed to %(name)s."
 msgstr ""
@@ -735,6 +792,20 @@ msgstr ""
 msgid "Save profile"
 msgstr ""
 
+#: templates/accounts/profile.html:28
+msgid "Your data"
+msgstr ""
+
+#: templates/accounts/profile.html:29
+msgid ""
+"Everything you have logged, in one Excel file: a row for every day, every "
+"record, your goals and the gym log. Opens in Google Sheets and Numbers too."
+msgstr ""
+
+#: templates/accounts/profile.html:30
+msgid "Download for Excel (.xlsx)"
+msgstr ""
+
 #: templates/accounts/waiting_for_approval.html:5
 msgid "Almost there"
 msgstr ""
@@ -815,10 +886,6 @@ msgstr ""
 msgid "Add an exercise"
 msgstr ""
 
-#: templates/gym/_workout_panel.html:54
-msgid "Note"
-msgstr ""
-
 #: templates/gym/_workout_panel.html:57
 msgid "Adding sets needs JavaScript."
 msgstr ""
@@ -896,10 +963,6 @@ msgstr ""
 
 #: templates/gym/exercise.html:50
 msgid "You haven't logged this exercise yet. The chart is bored."
-msgstr ""
-
-#: templates/gym/workout.html:3 templates/layouts/app.html:43
-msgid "Gym"
 msgstr ""
 
 #: templates/habits/_day_panel.html:11
@@ -1227,14 +1290,6 @@ msgstr ""
 
 #: templates/habits/overview.html:27
 msgid "Later"
-msgstr ""
-
-#: templates/habits/overview.html:36
-msgid "Category"
-msgstr ""
-
-#: templates/habits/overview.html:36
-msgid "Activity"
 msgstr ""
 
 #: templates/habits/overview.html:40

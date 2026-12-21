@@ -8,7 +8,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Max, Q
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -16,6 +16,7 @@ from django.utils.translation import gettext as _
 
 from gym.models import Workout
 from habits.amounts import format_amount, plain, short_amount
+from habits.export import CONTENT_TYPE, export_workbook
 from habits.forms import ActivityForm, ActivityNameForm, DayForm, GoalForm
 from habits.models import AT_LEAST, AT_MOST, DAY, MONTH, WEEK, Activity, Challenge, Record
 from habits.progress import ONE_DAY, Journal, date_range, is_judged, period_bounds
@@ -433,6 +434,15 @@ def activities(request):
             messages.success(request, _('Renamed to %(name)s.') % {'name': activity.name})
         return redirect(f'{reverse("activities")}#activity-{activity.id}')
     return render(request, 'habits/activities.html', activities_context(user, journal))
+
+
+@login_required
+def export(request):
+    """Everything the user logged, to download as an Excel workbook."""
+    response = HttpResponse(export_workbook(request.user), content_type=CONTENT_TYPE)
+    filename = f'carky-{timezone.localdate().isoformat()}.xlsx'
+    response['Content-Disposition'] = f'attachment; filename="{filename}"'
+    return response
 
 
 @staff_member_required

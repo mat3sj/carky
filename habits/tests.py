@@ -1,4 +1,5 @@
 import datetime
+import io
 from decimal import Decimal
 from unittest import mock
 
@@ -7,8 +8,10 @@ from django.core import mail
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone, translation
+from openpyxl import load_workbook
 
 from accounts.models import User
+from gym.models import Exercise, Set, Workout
 from habits import paralympia
 from habits.forms import ActivityForm, DayForm, GoalForm
 from habits.models import AT_LEAST, AT_MOST, DAY, WEEK, Activity, Challenge, Goal, Record
@@ -325,6 +328,53 @@ class ViewsTests(TestCase):
         self.assertContains(self.client.get(reverse('day')), checklist_item)
         record(self.anna, bathroom, MONDAY, 1)
         self.assertNotContains(self.client.get(reverse('day')), checklist_item)
+
+
+@mock.patch('django.utils.timezone.localdate', lambda *args: TODAY)
+class ExportTests(TestCase):
+    def setUp(self):
+        self.anna = create_user()
+        self.client.force_login(self.anna)
+
+    def download(self):
+        response = self.client.get(reverse('export'))
+        self.assertEqual(response['Content-Disposition'], 'attachment; filename="carky-2027-03-17.xlsx"')
+        workbook = load_workbook(io.BytesIO(response.content))
+        return {sheet.title: [list(row) for row in sheet.iter_rows(values_only=True)] for sheet in workbook}
+
+    def test_exports_everything_the_user_logged(self):
+        pushups = Activity.objects.get(name_cs='Kliky')
+        water = Activity.objects.get(name_cs='Voda')
+        record(self.anna, pushups, MONDAY, 40)
+        record(self.anna, water, MONDAY, '1.5')
+        record(self.anna, pushups, TODAY, 25)
+        record(self.anna, water, TODAY, 0)  # a zero kept for the sync is no record
+        record(create_user('boris@example.cz'), pushups, TODAY, 99)
+        Goal.objects.create(user=self.anna, activity=pushups, valid_from=MONDAY, direction=AT_LEAST, target=30)
+        workout = Workout.objects.create(user=self.anna, date=TODAY, note='Těžké')
+        Set.objects.create(workout=workout, exercise=Exercise.objects.get(name_cs='Bench press'), position=0,
+                           weight=Decimal('62.5'), reps=8)
+
+        sheets = self.download()
+
+        self.assertEqual(list(sheets), ['Po dnech', 'Záznamy', 'Cíle', 'Posilovna'])
+        monday = datetime.datetime.combine(MONDAY, datetime.time())
+        today = datetime.datetime.combine(TODAY, datetime.time())
+        self.assertEqual(sheets['Po dnech'], [
+            ['Datum', 'Kliky', f'Voda ({water.unit})'],
+            [monday, 40, 1.5],
+            [today, 25, None],
+        ])
+        self.assertEqual(sheets['Záznamy'][1:], [
+            [monday, 'Sport', 'Kliky', 40, None],
+            [monday, 'Životní styl', 'Voda', 1.5, water.unit],
+            [today, 'Sport', 'Kliky', 25, None],
+        ])
+        self.assertEqual(sheets['Cíle'][1:], [[monday, 'Kliky', 'alespoň 30 za den']])
+        self.assertEqual(sheets['Posilovna'][1:], [[today, 'Bench press', 'Prsa', 62.5, 8, None, 'Těžké']])
+
+    def test_an_empty_export_still_opens(self):
+        self.assertEqual(list(self.download()), ['Po dnech', 'Záznamy', 'Cíle'])
 
 
 class MergeTests(TestCase):

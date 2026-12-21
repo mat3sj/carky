@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 22:25+0100\n"
+"POT-Creation-Date: 2026-12-21 22:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -90,7 +90,7 @@ msgstr "Název česky"
 msgid "Name in English (optional)"
 msgstr "Název anglicky (nepovinné)"
 
-#: gym/forms.py:141
+#: gym/forms.py:141 habits/export.py:124
 msgid "Muscle group"
 msgstr "Partie"
 
@@ -221,9 +221,66 @@ msgstr "nejvíc opakování v sérii"
 msgid "longest, s"
 msgstr "nejdéle, s"
 
-#: habits/forms.py:65 templates/habits/activities.html:68
+#: habits/export.py:63
+msgid "By day"
+msgstr "Po dnech"
+
+#: habits/export.py:64 habits/export.py:75 habits/export.py:124
+msgid "Date"
+msgstr "Datum"
+
+#: habits/export.py:74
+msgid "Records"
+msgstr "Záznamy"
+
+#: habits/export.py:75 templates/habits/overview.html:36
+msgid "Category"
+msgstr "Kategorie"
+
+#: habits/export.py:75 habits/export.py:95 templates/habits/overview.html:36
+msgid "Activity"
+msgstr "Aktivita"
+
+#: habits/export.py:75
+msgid "Value"
+msgstr "Hodnota"
+
+#: habits/export.py:75
+msgid "Unit"
+msgstr "Jednotka"
+
+#: habits/export.py:94
+msgid "Goals"
+msgstr "Cíle"
+
+#: habits/export.py:95
+msgid "Valid from"
+msgstr "Platí od"
+
+#: habits/export.py:95 habits/forms.py:65 templates/habits/activities.html:68
 msgid "Goal"
 msgstr "Cíl"
+
+#: habits/export.py:123 templates/gym/workout.html:3
+#: templates/layouts/app.html:43
+msgid "Gym"
+msgstr "Posilovna"
+
+#: habits/export.py:124
+msgid "Exercise"
+msgstr "Cvik"
+
+#: habits/export.py:124
+msgid "Reps"
+msgstr "Opakování"
+
+#: habits/export.py:124
+msgid "Seconds"
+msgstr "Sekundy"
+
+#: habits/export.py:124 templates/gym/_workout_panel.html:54
+msgid "Note"
+msgstr "Poznámka"
 
 #: habits/forms.py:67
 msgid "How much"
@@ -383,12 +440,12 @@ msgstr "každý den"
 msgid "value"
 msgstr "hodnota"
 
-#: habits/views.py:398
+#: habits/views.py:399
 #, python-format
 msgid "%(name)s added and switched on. Set its goal below."
 msgstr "Aktivita %(name)s je přidaná a zapnutá. Níže jí nastav cíl."
 
-#: habits/views.py:411
+#: habits/views.py:412
 #, python-format
 msgid ""
 "%(name)s hidden. What you log in Mr. Paralympia still counts towards your "
@@ -397,12 +454,12 @@ msgstr ""
 "Cvik %(name)s je skrytý. Co zapíšeš v Mr. Paralympia, se ti do bodů počítá "
 "dál."
 
-#: habits/views.py:423
+#: habits/views.py:424
 #, python-format
 msgid "Goal for %(name)s saved, valid from today."
 msgstr "Cíl pro %(name)s je uložený, platí od dneška."
 
-#: habits/views.py:433
+#: habits/views.py:434
 #, python-format
 msgid "Renamed to %(name)s."
 msgstr "Přejmenováno na %(name)s."
@@ -753,6 +810,23 @@ msgstr "Tvoje záznamy vidíš jen ty a admin aplikace."
 msgid "Save profile"
 msgstr "Uložit profil"
 
+#: templates/accounts/profile.html:28
+msgid "Your data"
+msgstr "Tvoje data"
+
+#: templates/accounts/profile.html:29
+msgid ""
+"Everything you have logged, in one Excel file: a row for every day, every "
+"record, your goals and the gym log. Opens in Google Sheets and Numbers too."
+msgstr ""
+"Všechno, co máš v Čárkách zapsané, v jednom excelovém souboru: řádek za "
+"každý den, všechny záznamy, tvoje cíle i deník z posilovny. Otevřou ho i "
+"Google Tabulky nebo Numbers."
+
+#: templates/accounts/profile.html:30
+msgid "Download for Excel (.xlsx)"
+msgstr "Stáhnout pro Excel (.xlsx)"
+
 #: templates/accounts/waiting_for_approval.html:5
 msgid "Almost there"
 msgstr "Skoro hotovo"
@@ -839,10 +913,6 @@ msgstr "Zatím neuloženo, schované v prohlížeči, zkouším to znovu…"
 msgid "Add an exercise"
 msgstr "Přidat cvik"
 
-#: templates/gym/_workout_panel.html:54
-msgid "Note"
-msgstr "Poznámka"
-
 #: templates/gym/_workout_panel.html:57
 msgid "Adding sets needs JavaScript."
 msgstr "Přidávání sérií potřebuje JavaScript."
@@ -927,10 +997,6 @@ msgstr ""
 #: templates/gym/exercise.html:50
 msgid "You haven't logged this exercise yet. The chart is bored."
 msgstr "Tenhle cvik zatím nemáš zapsaný. Graf se nudí."
-
-#: templates/gym/workout.html:3 templates/layouts/app.html:43
-msgid "Gym"
-msgstr "Posilovna"
 
 #: templates/habits/_day_panel.html:11
 msgid "Yesterday is empty. A day off?"
@@ -1275,14 +1341,6 @@ msgstr "Dříve"
 #: templates/habits/overview.html:27
 msgid "Later"
 msgstr "Později"
-
-#: templates/habits/overview.html:36
-msgid "Category"
-msgstr "Kategorie"
-
-#: templates/habits/overview.html:36
-msgid "Activity"
-msgstr "Aktivita"
 
 #: templates/habits/overview.html:40
 msgid "Met"

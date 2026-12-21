@@ -27,6 +27,8 @@ Každý si zapne, co chce sledovat, nastaví si vlastní cíle a každý den od�
   včera a dnes jsou na jedno kliknutí. Týdenní a měsíční cíle, které ještě nejsou splněné, ukazuje checklist.
 - **Přehled** po týdnech a měsících, po aktivitách nebo po kategoriích. Nic se neukládá, všechno se počítá
   ze záznamů a cílů při každém zobrazení (`habits/progress.py`).
+- **Export**: na profilu si každý stáhne všechno, co zapsal, jako `.xlsx` (`habits/export.py`): list po dnech
+  (řádek den, sloupec aktivita), všechny záznamy pod sebou, cíle a deník z posilovny.
 - Čeština je výchozí, angličtinu si uživatel přepne ručně. Aktivita bez anglického názvu se ukáže česky.
 - Výchozí aktivity a cíle zakládá datová migrace `habits/migrations/0002_default_activities.py`.
 
