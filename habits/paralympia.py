@@ -70,19 +70,22 @@ def mark_players(player_emails):
 
 def track_challenge_exercises(players):
     """Players have the challenge's exercises switched on: from the sync after they join it, and from the sync after it
-    adds one. They stay on after the challenge, for the player to switch off."""
+    adds one. They stay on after the challenge, for the player to switch off. An exercise a player hid stays off."""
     Tracking = Activity.trackers.through
+    Hiding = Activity.hidden_by.through
     exercise_ids = set(Activity.objects.filter(paralympia_points__isnull=False).values_list('id', flat=True))
-    tracked = set(
-        Tracking.objects
+    tracked_or_hidden = {
+        pair
+        for through in [Tracking, Hiding]
+        for pair in through.objects
         .filter(user__in=players, activity_id__in=exercise_ids)
         .values_list('user_id', 'activity_id')
-    )
+    }
     Tracking.objects.bulk_create([
         Tracking(user_id=player.id, activity_id=exercise_id)
         for player in players
         for exercise_id in exercise_ids
-        if (player.id, exercise_id) not in tracked
+        if (player.id, exercise_id) not in tracked_or_hidden
     ])
 
 

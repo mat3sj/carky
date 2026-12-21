@@ -6,7 +6,7 @@ from decimal import Decimal
 
 from django.db.models import Max
 
-from habits.models import AT_MOST, DAY, MONTH, WEEK, Goal, Record
+from habits.models import AT_MOST, DAY, MONTH, WEEK, Activity, Goal, Record
 
 ONE_DAY = datetime.timedelta(days=1)
 
@@ -62,11 +62,14 @@ class Journal:
         self.activities = activities
         self.today = today
         self.challenge = challenge
+        # The points count every exercise of the challenge, also the ones the player hid.
+        self.paralympia_exercises = list(Activity.objects.filter(paralympia_points__isnull=False)) if challenge else []
         # Weekly and monthly goals look at whole weeks and months, so the records cover them too.
         first_date = min(period_bounds(WEEK, first_date)[0], period_bounds(MONTH, first_date)[0])
         last_date = min(max(period_bounds(WEEK, last_date)[1], period_bounds(MONTH, last_date)[1]), today)
+        activity_ids = {activity.id for activity in [*activities, *self.paralympia_exercises]}
         records = Record.objects \
-            .filter(user=user, activity__in=activities, date__range=(first_date, last_date)) \
+            .filter(user=user, activity__in=activity_ids, date__range=(first_date, last_date)) \
             .values_list('activity_id', 'date', 'value')
         self.values = {(activity_id, date): value for activity_id, date, value in records}
         self.logged_dates = {date for (_activity_id, date), value in self.values.items() if value}
@@ -130,11 +133,12 @@ class Journal:
 
     @property
     def paralympia_activities(self):
+        """The challenge's exercises the user sees; paralympia_points counts the hidden ones too."""
         return [activity for activity in self.activities if activity.paralympia_points is not None]
 
     def paralympia_points(self, date):
         return sum(
-            (activity.paralympia_points_for(self.value(activity, date)) for activity in self.paralympia_activities),
+            (activity.paralympia_points_for(self.value(activity, date)) for activity in self.paralympia_exercises),
             Decimal(0),
         )
 

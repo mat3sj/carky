@@ -16,6 +16,8 @@ Každý si zapne, co chce sledovat, nastaví si vlastní cíle a každý den od�
   s cedulkou „Nové“. Duplicity hlídá porovnání názvů bez diakritiky a velikosti písmen.
   Novou aktivitu si autor může nechat jen pro sebe (`Activity.is_private`): ostatní ji nevidí a můžou si založit
   společnou se stejným názvem. Názvy jsou jedinečné mezi společnými a mezi soukromými jednoho autora.
+  Autor svou aktivitu přejmenuje, dokud je jen jeho: soukromou kdykoli, společnou, dokud ji nikdo další nezapnul
+  a nemá v ní záznam (`Activity.can_be_renamed_by`).
 - Nový uživatel dostane zapnutých pět aktivit s `is_default`: spánek, kroky, vodu, sportovní aktivitu a čtení
   (`habits/migrations/0009_catalog_update.py`). Ostatní si zapne sám.
 - **Cíle**: aktivita má výchozí cíl, každý si ho může přepsat: alespoň / nejvýše / bez cíle, za den / týden / měsíc.
@@ -25,6 +27,8 @@ Každý si zapne, co chce sledovat, nastaví si vlastní cíle a každý den od�
   včera a dnes jsou na jedno kliknutí. Týdenní a měsíční cíle, které ještě nejsou splněné, ukazuje checklist.
 - **Přehled** po týdnech a měsících, po aktivitách nebo po kategoriích. Nic se neukládá, všechno se počítá
   ze záznamů a cílů při každém zobrazení (`habits/progress.py`).
+- **Export**: na profilu si každý stáhne všechno, co zapsal, jako `.xlsx` (`habits/export.py`): list po dnech
+  (řádek den, sloupec aktivita), všechny záznamy pod sebou, cíle a deník z posilovny.
 - Čeština je výchozí, angličtinu si uživatel přepne ručně. Aktivita bez anglického názvu se ukáže česky.
 - Výchozí aktivity a cíle zakládá datová migrace `habits/migrations/0002_default_activities.py`.
 
@@ -69,6 +73,9 @@ Hráč Mr. Paralympia zapisuje jeho cviky podle jeho pravidel, ve dnech výzvy (
 - Den, který Mr. Paralympia zamkl, jde v Čárkách u jeho cviků jen číst.
 - Jeho cviky má hráč zapnuté všechny, protože se mu body sčítají ze všech. Synchronizace mu je zapne, jakmile
   se do výzvy přidá, a taky každý cvik, který výzva přidá později. Po konci výzvy zůstanou zapnuté, vypne si je sám.
+- Cvik, který nedělá (třeba plavání), si hráč vypnutím skryje (`Activity.hidden_by`) a synchronizace mu ho
+  už nezapne. Body se mu z něj počítají dál: co zapíše v Mr. Paralympia, se stáhne a v den se záznamem se cvik
+  ukáže i v jeho dni.
 
 Zapíná se vyplněním `PARALYMPIA_URL` a `PARALYMPIA_SYNC_TOKEN` (stejná hodnota jako `SYNC_TOKEN` v Mr. Paralympia).
 

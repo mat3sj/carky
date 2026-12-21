@@ -6,8 +6,9 @@ from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Max, Q
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -15,7 +16,8 @@ from django.utils.translation import gettext as _
 
 from gym.models import Workout
 from habits.amounts import format_amount, plain, short_amount
-from habits.forms import ActivityForm, DayForm, GoalForm
+from habits.export import CONTENT_TYPE, export_workbook
+from habits.forms import ActivityForm, ActivityNameForm, DayForm, GoalForm
 from habits.models import AT_LEAST, AT_MOST, DAY, MONTH, WEEK, Activity, Challenge, Record
 from habits.progress import ONE_DAY, Journal, date_range, is_judged, period_bounds
 
@@ -37,12 +39,21 @@ def parse_date(date_text, today):
         raise Http404
 
 
-def tracked_activities(user, challenge):
-    """What the user tracks; a Mr. Paralympia player tracks all its exercises, as its minimum adds them all up."""
+def tracked_activities(user, challenge, date=None):
+    """What the user tracks. A Mr. Paralympia player tracks all its exercises but the ones they hid, as its minimum
+    adds them all up; a hidden one still shows on the date when it has a record then (logged in Mr. Paralympia)."""
     activities = Activity.objects.filter(trackers=user)
     if challenge is not None:
+        hidden_ids = set(user.hidden_activities.values_list('id', flat=True))
+        if date is not None:
+            hidden_ids -= set(
+                Record.objects
+                .filter(user=user, activity__in=hidden_ids, date=date, value__gt=0)
+                .values_list('activity_id', flat=True)
+            )
         activities = Activity.objects \
             .filter(Q(trackers=user) | Q(paralympia_points__isnull=False)) \
+            .exclude(id__in=hidden_ids) \
             .distinct()
     return list(activities)
 
@@ -175,7 +186,7 @@ def day(request, date_text=''):
     today = timezone.localdate()
     date = parse_date(date_text, today)
     challenge = Challenge.of(request.user)
-    activities = tracked_activities(request.user, challenge)
+    activities = tracked_activities(request.user, challenge, date)
     # The autosave on "my day" asks for the panel back instead of a redirect.
     is_autosave = request.headers.get('X-Autosave') == '1'
     form = DayForm(
@@ -327,14 +338,17 @@ def user_overview(request, user_id):
     return render_overview(request, owner, is_own=owner == request.user)
 
 
-def activities_context(user, journal, bound_goal_form=None, bound_goal_activity=None, activity_form=None):
+def activities_context(user, journal, bound_activity=None, bound_form=None, activity_form=None):
+    """bound_form is a goal or name form of bound_activity that didn't validate, shown open with its errors."""
     tracked_ids = {activity.id for activity in tracked_activities(user, journal.challenge)}
     is_new_after = timezone.now() - datetime.timedelta(days=NEW_ACTIVITY_DAYS)
     rows = []
     for activity in journal.activities:
         current_goal = journal.goal_on(activity, journal.today)
-        if activity == bound_goal_activity:
-            goal_form = bound_goal_form
+        is_goal_open = activity == bound_activity and isinstance(bound_form, GoalForm)
+        is_name_open = activity == bound_activity and isinstance(bound_form, ActivityNameForm)
+        if is_goal_open:
+            goal_form = bound_form
         else:
             goal_form = GoalForm(prefix=f'goal-{activity.id}', initial={
                 'direction': current_goal.direction if current_goal else '',
@@ -344,12 +358,17 @@ def activities_context(user, journal, bound_goal_form=None, bound_goal_activity=
         rows.append({
             'activity': activity,
             'is_tracked': activity.id in tracked_ids,
-            # A player's Mr. Paralympia exercises stay on: its daily minimum adds them all up.
+            # A player switches off an exercise of Mr. Paralympia by hiding it: the sync would switch it on again.
             'is_paralympia': journal.challenge is not None and activity.paralympia_points is not None,
             'is_new': activity.created_at > is_new_after and activity.created_by_id not in (None, user.id),
             'goal': current_goal,
             'goal_form': goal_form,
-            'is_goal_open': activity == bound_goal_activity,
+            'is_goal_open': is_goal_open,
+            'name_form': bound_form if is_name_open else (
+                ActivityNameForm(instance=activity, user=user, prefix=f'name-{activity.id}')
+                if activity.can_be_renamed_by(user) else None
+            ),
+            'is_name_open': is_name_open,
             'history': journal.activity_id_2_goals[activity.id],
         })
     return {
@@ -384,20 +403,46 @@ def activities(request):
             return render(request, 'habits/activities.html', activities_context(user, journal, activity_form=form))
         activity = get_object_or_404(Activity.objects.visible_to(user), pk=request.POST.get('activity'))
         if action == 'track':
-            if activity.trackers.filter(pk=user.pk).exists():
+            is_paralympia = journal.challenge is not None and activity.paralympia_points is not None
+            if activity.id in {tracked.id for tracked in tracked_activities(user, journal.challenge)}:
                 activity.trackers.remove(user)
+                if is_paralympia:
+                    activity.hidden_by.add(user)
+                    messages.success(request, _(
+                        '%(name)s hidden. What you log in Mr. Paralympia still counts towards your points.'
+                    ) % {'name': activity.name})
             else:
                 activity.trackers.add(user)
+                activity.hidden_by.remove(user)
         elif action == 'goal':
             form = GoalForm(request.POST, prefix=f'goal-{activity.id}')
             if not form.is_valid():
                 return render(request, 'habits/activities.html', activities_context(
-                    user, journal, bound_goal_form=form, bound_goal_activity=activity,
+                    user, journal, bound_activity=activity, bound_form=form,
                 ))
             form.save(user, activity, journal)
             messages.success(request, _('Goal for %(name)s saved, valid from today.') % {'name': activity.name})
+        elif action == 'rename':
+            if not activity.can_be_renamed_by(user):
+                raise PermissionDenied
+            form = ActivityNameForm(request.POST, instance=activity, user=user, prefix=f'name-{activity.id}')
+            if not form.is_valid():
+                return render(request, 'habits/activities.html', activities_context(
+                    user, journal, bound_activity=activity, bound_form=form,
+                ))
+            activity = form.save()
+            messages.success(request, _('Renamed to %(name)s.') % {'name': activity.name})
         return redirect(f'{reverse("activities")}#activity-{activity.id}')
     return render(request, 'habits/activities.html', activities_context(user, journal))
+
+
+@login_required
+def export(request):
+    """Everything the user logged, to download as an Excel workbook."""
+    response = HttpResponse(export_workbook(request.user), content_type=CONTENT_TYPE)
+    filename = f'carky-{timezone.localdate().isoformat()}.xlsx'
+    response['Content-Disposition'] = f'attachment; filename="{filename}"'
+    return response
 
 
 @staff_member_required

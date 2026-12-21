@@ -1,4 +1,5 @@
 import datetime
+import io
 from decimal import Decimal
 from unittest import mock
 
@@ -7,8 +8,10 @@ from django.core import mail
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone, translation
+from openpyxl import load_workbook
 
 from accounts.models import User
+from gym.models import Exercise, Set, Workout
 from habits import paralympia
 from habits.forms import ActivityForm, DayForm, GoalForm
 from habits.models import AT_LEAST, AT_MOST, DAY, WEEK, Activity, Challenge, Goal, Record
@@ -273,6 +276,35 @@ class ViewsTests(TestCase):
         self.assertEqual(response.status_code, 404)
         self.assertEqual(list(activity.trackers.all()), [self.anna])
 
+    def test_the_author_renames_their_activity_while_nobody_else_uses_it(self):
+        juggling = create_activity('Žonglování', created_by=self.anna)
+        juggling.trackers.add(self.anna)
+        url = reverse('activities')
+        prefix = f'name-{juggling.id}'
+        self.assertContains(self.client.get(url), f'name="{prefix}-name_cs"')
+
+        response = self.client.post(url, {
+            'action': 'rename', 'activity': juggling.id, f'{prefix}-name_cs': 'kliky', f'{prefix}-name_en': '',
+        })
+        self.assertContains(response, 'už existuje')
+        juggling.refresh_from_db()
+        self.assertEqual(juggling.name_cs, 'Žonglování')
+
+        response = self.client.post(url, {
+            'action': 'rename', 'activity': juggling.id,
+            f'{prefix}-name_cs': 'Žonglování se třemi míčky', f'{prefix}-name_en': 'Juggling',
+        })
+        self.assertRedirects(response, f'{url}#activity-{juggling.id}')
+        juggling.refresh_from_db()
+        self.assertEqual((juggling.name_cs, juggling.name_en), ('Žonglování se třemi míčky', 'Juggling'))
+
+        juggling.trackers.add(self.boris)
+        self.assertNotContains(self.client.get(url), f'name="{prefix}-name_cs"')
+        response = self.client.post(url, {'action': 'rename', 'activity': juggling.id, f'{prefix}-name_cs': 'X'})
+        self.assertEqual(response.status_code, 403)
+        # Nobody renames an activity they didn't add.
+        self.assertNotContains(self.client.get(url), f'name="name-{self.pushups.id}-name_cs"')
+
     def test_switch_and_goal(self):
         url = reverse('activities')
         self.client.post(url, {'action': 'track', 'activity': self.pushups.id})
@@ -296,6 +328,53 @@ class ViewsTests(TestCase):
         self.assertContains(self.client.get(reverse('day')), checklist_item)
         record(self.anna, bathroom, MONDAY, 1)
         self.assertNotContains(self.client.get(reverse('day')), checklist_item)
+
+
+@mock.patch('django.utils.timezone.localdate', lambda *args: TODAY)
+class ExportTests(TestCase):
+    def setUp(self):
+        self.anna = create_user()
+        self.client.force_login(self.anna)
+
+    def download(self):
+        response = self.client.get(reverse('export'))
+        self.assertEqual(response['Content-Disposition'], 'attachment; filename="carky-2027-03-17.xlsx"')
+        workbook = load_workbook(io.BytesIO(response.content))
+        return {sheet.title: [list(row) for row in sheet.iter_rows(values_only=True)] for sheet in workbook}
+
+    def test_exports_everything_the_user_logged(self):
+        pushups = Activity.objects.get(name_cs='Kliky')
+        water = Activity.objects.get(name_cs='Voda')
+        record(self.anna, pushups, MONDAY, 40)
+        record(self.anna, water, MONDAY, '1.5')
+        record(self.anna, pushups, TODAY, 25)
+        record(self.anna, water, TODAY, 0)  # a zero kept for the sync is no record
+        record(create_user('boris@example.cz'), pushups, TODAY, 99)
+        Goal.objects.create(user=self.anna, activity=pushups, valid_from=MONDAY, direction=AT_LEAST, target=30)
+        workout = Workout.objects.create(user=self.anna, date=TODAY, note='Těžké')
+        Set.objects.create(workout=workout, exercise=Exercise.objects.get(name_cs='Bench press'), position=0,
+                           weight=Decimal('62.5'), reps=8)
+
+        sheets = self.download()
+
+        self.assertEqual(list(sheets), ['Po dnech', 'Záznamy', 'Cíle', 'Posilovna'])
+        monday = datetime.datetime.combine(MONDAY, datetime.time())
+        today = datetime.datetime.combine(TODAY, datetime.time())
+        self.assertEqual(sheets['Po dnech'], [
+            ['Datum', 'Kliky', f'Voda ({water.unit})'],
+            [monday, 40, 1.5],
+            [today, 25, None],
+        ])
+        self.assertEqual(sheets['Záznamy'][1:], [
+            [monday, 'Sport', 'Kliky', 40, None],
+            [monday, 'Životní styl', 'Voda', 1.5, water.unit],
+            [today, 'Sport', 'Kliky', 25, None],
+        ])
+        self.assertEqual(sheets['Cíle'][1:], [[monday, 'Kliky', 'alespoň 30 za den']])
+        self.assertEqual(sheets['Posilovna'][1:], [[today, 'Bench press', 'Prsa', 62.5, 8, None, 'Těžké']])
+
+    def test_an_empty_export_still_opens(self):
+        self.assertEqual(list(self.download()), ['Po dnech', 'Záznamy', 'Cíle'])
 
 
 class MergeTests(TestCase):
@@ -462,6 +541,14 @@ class SyncTests(TestCase):
         self.sync()
         self.assertEqual(set(self.anna.tracked_activities.all()), {self.pushups, self.running, squats})
 
+    def test_a_hidden_exercise_stays_off_and_still_syncs(self):
+        self.anna.tracked_activities.clear()
+        self.running.hidden_by.add(self.anna)
+        self.state['entries'] = [self.entry(self.running, TODAY, '3')]
+        self.sync()
+        self.assertEqual(set(self.anna.tracked_activities.all()), {self.pushups})
+        self.assertEqual(self.values(), {('running', TODAY): (Decimal(3), Decimal(3))})
+
     def test_approves_users_approved_in_paralympia(self):
         waiting = User.objects.create_user(email='Boris@Example.cz', password='secret-password')
         EmailAddress.objects.create(user=waiting, email=waiting.email, verified=True, primary=True)
@@ -566,6 +653,26 @@ class ParalympiaRulesTests(TestCase):
         response = self.client.get(reverse('day'))
         self.assertNotContains(response, 'id="day-paralympia"')
         self.assertNotContains(response, f'name="activity-{self.running.id}"')
+
+    def test_a_player_hides_an_exercise_they_dont_do(self):
+        url = reverse('activities')
+        response = self.client.post(url, {'action': 'track', 'activity': self.running.id}, follow=True)
+        self.assertEqual(list(self.anna.hidden_activities.all()), [self.running])
+        self.assertContains(response, 'skrytý, co zapíšeš v Mr. Paralympia, se počítá dál')
+        self.assertNotContains(self.client.get(reverse('day')), f'name="activity-{self.running.id}"')
+
+        # Logged in Mr. Paralympia: the day shows it, and its points count anyway.
+        yesterday = TODAY - ONE_DAY
+        record(self.anna, self.running, yesterday, 1)
+        response = self.client.get(reverse('day', args=[yesterday.isoformat()]))
+        self.assertContains(response, f'name="activity-{self.running.id}"')
+        journal = Journal(self.anna, [self.pushups], MONDAY, TODAY, TODAY, self.challenge)
+        self.assertEqual(journal.paralympia_points(yesterday), 20)
+
+        self.client.post(url, {'action': 'track', 'activity': self.running.id})
+        self.assertFalse(self.anna.hidden_activities.exists())
+        self.assertTrue(self.anna.tracked_activities.filter(pk=self.running.pk).exists())
+        self.assertContains(self.client.get(reverse('day')), f'name="activity-{self.running.id}"')
 
     def test_overview_and_activities(self):
         record(self.anna, self.pushups, TODAY - ONE_DAY, 60)

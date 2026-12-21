@@ -11,7 +11,7 @@ class ActivityAdmin(admin.ModelAdmin):
     ]
     list_filter = ['category', 'is_default', 'is_private']
     search_fields = ['name_cs', 'name_en']
-    exclude = ['trackers']
+    exclude = ['trackers', 'hidden_by']
     readonly_fields = ['is_gym_log', 'created_by', 'created_at']
 
 

@@ -96,6 +96,8 @@ class Activity(NamedInTwoLanguages, models.Model):
     # Only its author sees it; the others can't switch it on, and may add a shared activity of the same name.
     is_private = models.BooleanField(_('only for its author'), default=False)
     trackers = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='tracked_activities', blank=True)
+    # Mr. Paralympia players who don't do the exercise: it stays off for them, and the sync doesn't switch it on.
+    hidden_by = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='hidden_activities', blank=True)
 
     objects = ActivityQuerySet.as_manager()
 
@@ -133,6 +135,14 @@ class Activity(NamedInTwoLanguages, models.Model):
         if self.paralympia_key:
             return 1 if self.unit == 'km' else 0
         return 2
+
+    def can_be_renamed_by(self, user):
+        """Its author renames it while it is theirs alone: only for them, or shared and nobody else has used it."""
+        if self.created_by_id is None or self.created_by_id != user.id:
+            return False
+        if self.is_private:
+            return True
+        return not self.trackers.exclude(pk=user.pk).exists() and not self.records.exclude(user=user).exists()
 
     @property
     def default_goal(self):

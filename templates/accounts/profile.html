@@ -23,4 +23,11 @@
   <p class="hint">{% trans "Only you and the app's admin can see your records." %}</p>
   <div><button class="btn primary" type="submit">{% trans "Save profile" %}</button></div>
 </form>
+{% if user.has_app_access %}
+  <section class="export">
+    <h2>{% trans "Your data" %}</h2>
+    <p class="hint">{% trans "Everything you have logged, in one Excel file: a row for every day, every record, your goals and the gym log. Opens in Google Sheets and Numbers too." %}</p>
+    <a class="btn" href="{% url 'export' %}" download>{% trans "Download for Excel (.xlsx)" %}</a>
+  </section>
+{% endif %}
 {% endblock %}
