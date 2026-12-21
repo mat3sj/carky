@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 22:27+0100\n"
+"POT-Creation-Date: 2026-12-21 22:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -43,6 +43,18 @@ msgstr "schválený"
 msgid "plays Mr. Paralympia"
 msgstr "hraje Mr. Paralympia"
 
+#: accounts/models.py:52
+msgid "monthly summary"
+msgstr "měsíční shrnutí"
+
+#: accounts/models.py:53
+msgid "quarterly summary"
+msgstr "čtvrtletní shrnutí"
+
+#: accounts/models.py:54
+msgid "yearly summary"
+msgstr "roční shrnutí"
+
 #: accounts/views.py:27
 msgid "Profile saved."
 msgstr "Profil je uložený."
@@ -61,11 +73,11 @@ msgstr "Registrace %(email)s smazána."
 msgid "Django admin is for admins only."
 msgstr "Django admin je jen pro adminy."
 
-#: config/settings.py:110
+#: config/settings.py:111
 msgid "Czech"
 msgstr "Čeština"
 
-#: config/settings.py:111
+#: config/settings.py:112
 msgid "English"
 msgstr "Angličtina"
 
@@ -261,8 +273,9 @@ msgstr "Platí od"
 msgid "Goal"
 msgstr "Cíl"
 
-#: habits/export.py:123 templates/gym/workout.html:3
-#: templates/layouts/app.html:43
+#: habits/export.py:123 summaries/emails.py:302 templates/gym/workout.html:3
+#: templates/layouts/app.html:43 templates/summaries/summary.html:148
+#: templates/summaries/summary.txt:18
 msgid "Gym"
 msgstr "Posilovna"
 
@@ -315,8 +328,8 @@ msgstr "Krok tlačítek − a +"
 msgid "Only for me, the others won’t see it"
 msgstr "Jen pro mě, ostatní ji neuvidí"
 
-#: habits/models.py:16 habits/models.py:179 templates/habits/_day_panel.html:98
-#: templates/habits/activities.html:47
+#: habits/models.py:16 habits/models.py:179 summaries/stats.py:223
+#: templates/habits/_day_panel.html:98 templates/habits/activities.html:47
 msgid "no goal"
 msgstr "bez cíle"
 
@@ -463,6 +476,315 @@ msgstr "Cíl pro %(name)s je uložený, platí od dneška."
 #, python-format
 msgid "Renamed to %(name)s."
 msgstr "Přejmenováno na %(name)s."
+
+#: summaries/emails.py:49
+#, python-format
+msgid "%(count)s day"
+msgid_plural "%(count)s days"
+msgstr[0] "%(count)s den"
+msgstr[1] "%(count)s dny"
+msgstr[2] "%(count)s dne"
+msgstr[3] "%(count)s dní"
+
+#: summaries/emails.py:70
+#, python-format
+msgid "Q%(number)s %(year)s"
+msgstr "%(number)s. čtvrtletí %(year)s"
+
+#: summaries/emails.py:80
+#, python-format
+msgid "%(period)s in Čárky: %(count)s day with a record"
+msgid_plural "%(period)s in Čárky: %(count)s days with a record"
+msgstr[0] "%(period)s v Čárkách: %(count)s den se záznamem"
+msgstr[1] "%(period)s v Čárkách: %(count)s dny se záznamem"
+msgstr[2] "%(period)s v Čárkách: %(count)s dne se záznamem"
+msgstr[3] "%(period)s v Čárkách: %(count)s dní se záznamem"
+
+#: summaries/emails.py:85
+#, python-format
+msgid "%(period)s in Čárky"
+msgstr "%(period)s v Čárkách"
+
+#: summaries/emails.py:86
+#, python-format
+msgid "Your year %(period)s in Čárky"
+msgstr "Tvůj rok %(period)s v Čárkách"
+
+#: summaries/emails.py:95
+msgid "the same as last month"
+msgstr "stejně jako minulý měsíc"
+
+#: summaries/emails.py:95
+msgid "the same as last quarter"
+msgstr "stejně jako minulé čtvrtletí"
+
+#: summaries/emails.py:96
+msgid "the same as last year"
+msgstr "stejně jako loni"
+
+#: summaries/emails.py:97
+msgid "compared with last month"
+msgstr "proti minulému měsíci"
+
+#: summaries/emails.py:97
+msgid "compared with last quarter"
+msgstr "proti minulému čtvrtletí"
+
+#: summaries/emails.py:98
+msgid "compared with last year"
+msgstr "proti loňsku"
+
+#: summaries/emails.py:99
+#, python-format
+msgid "%(count)s percentage point"
+msgid_plural "%(count)s percentage points"
+msgstr[0] "%(count)s procentní bod"
+msgstr[1] "%(count)s procentní body"
+msgstr[2] "%(count)s procentního bodu"
+msgstr[3] "%(count)s procentních bodů"
+
+#: summaries/emails.py:110
+#, python-format
+msgid "the only daily goal met"
+msgid_plural "all %(count)s daily goals met"
+msgstr[0] "jediný denní cíl splněný"
+msgstr[1] "všechny %(count)s denní cíle splněné"
+msgstr[2] "všech %(count)s denních cílů splněných"
+msgstr[3] "všech %(count)s denních cílů splněných"
+
+#: summaries/emails.py:112
+#, python-format
+msgid "%(met)s of %(count)s daily goal met"
+msgid_plural "%(met)s of %(count)s daily goals met"
+msgstr[0] "%(met)s z %(count)s denního cíle splněno"
+msgstr[1] "%(met)s z %(count)s denních cílů splněno"
+msgstr[2] "%(met)s z %(count)s denních cílů splněno"
+msgstr[3] "%(met)s z %(count)s denních cílů splněno"
+
+#: summaries/emails.py:129
+#, python-format
+msgid "%(points)s points, the minimum met on %(met)s of %(days)s day."
+msgid_plural "%(points)s points, the minimum met on %(met)s of %(days)s days."
+msgstr[0] "%(points)s bodů, minimum splněné %(met)s z %(days)s dne."
+msgstr[1] "%(points)s bodů, minimum splněné %(met)s z %(days)s dnů."
+msgstr[2] "%(points)s bodů, minimum splněné %(met)s z %(days)s dne."
+msgstr[3] "%(points)s bodů, minimum splněné %(met)s z %(days)s dní."
+
+#: summaries/emails.py:134
+#, python-format
+msgid "Most of them came from %(name)s."
+msgstr "Nejvíc jich přinesl cvik %(name)s."
+
+#: summaries/emails.py:142
+#, python-format
+msgid "%(count)s workout"
+msgid_plural "%(count)s workouts"
+msgstr[0] "%(count)s trénink"
+msgstr[1] "%(count)s tréninky"
+msgstr[2] "%(count)s tréninku"
+msgstr[3] "%(count)s tréninků"
+
+#: summaries/emails.py:151
+#, python-format
+msgid "%(tonnes)s t lifted"
+msgstr "zvednuto %(tonnes)s t"
+
+#: summaries/emails.py:154
+#, python-format
+msgid "about one elephant"
+msgid_plural "about %(count)s elephants"
+msgstr[0] "asi jeden slon"
+msgstr[1] "asi %(count)s sloni"
+msgstr[2] "asi %(count)s slona"
+msgstr[3] "asi %(count)s slonů"
+
+#: summaries/emails.py:171
+#, python-format
+msgid "%(count)s marathons"
+msgstr "%(count)s× maraton"
+
+#: summaries/emails.py:177 summaries/emails.py:187
+msgid "of daily goals met"
+msgstr "denních cílů splněno"
+
+#: summaries/emails.py:178
+#, python-format
+msgid "best: %(month)s"
+msgstr "nejlepší: %(month)s"
+
+#: summaries/emails.py:184
+msgid "day with a record"
+msgid_plural "days with a record"
+msgstr[0] "den se záznamem"
+msgstr[1] "dny se záznamem"
+msgstr[2] "dne se záznamem"
+msgstr[3] "dní se záznamem"
+
+#: summaries/emails.py:189
+msgid "longest streak"
+msgstr "nejdelší série"
+
+#: summaries/emails.py:205
+msgid "Monthly summary"
+msgstr "Měsíční shrnutí"
+
+#: summaries/emails.py:205
+msgid "Quarterly summary"
+msgstr "Čtvrtletní shrnutí"
+
+#: summaries/emails.py:205
+msgid "The year in tally marks"
+msgstr "Rok v čárkách"
+
+#: summaries/emails.py:208
+#, python-format
+msgid "%(count)s day of %(total)s with a record"
+msgid_plural "%(count)s days of %(total)s with a record"
+msgstr[0] "%(count)s den z %(total)s se záznamem"
+msgstr[1] "%(count)s dny z %(total)s se záznamem"
+msgstr[2] "%(count)s dne z %(total)s se záznamem"
+msgstr[3] "%(count)s dní z %(total)s se záznamem"
+
+#: summaries/emails.py:222
+msgid "The arrow compares with last month; on the right, how the goal went."
+msgstr "Šipka: změna proti minulému měsíci. Vpravo: jak dopadl cíl."
+
+#: summaries/emails.py:223
+msgid "The arrow compares with last quarter; on the right, how the goal went."
+msgstr "Šipka: změna proti minulému čtvrtletí. Vpravo: jak dopadl cíl."
+
+#: summaries/emails.py:224
+msgid "The arrow compares with last year; on the right, how the goal went."
+msgstr "Šipka: změna proti loňsku. Vpravo: jak dopadl cíl."
+
+#: summaries/emails.py:232
+msgid "The monthly summary comes on the first day of a month."
+msgstr "Měsíční shrnutí chodí 1. dne v měsíci."
+
+#: summaries/emails.py:233
+msgid ""
+"The quarterly summary comes on the first day of January, April, July and "
+"October."
+msgstr "Čtvrtletní shrnutí chodí 1. ledna, dubna, července a října."
+
+#: summaries/emails.py:234
+msgid "The yearly summary comes on the first of January."
+msgstr "Roční shrnutí chodí 1. ledna."
+
+#: summaries/emails.py:259
+#, python-format
+msgid "%(met)s of %(count)s week"
+msgid_plural "%(met)s of %(count)s weeks"
+msgstr[0] "%(met)s z %(count)s týdne"
+msgstr[1] "%(met)s z %(count)s týdnů"
+msgstr[2] "%(met)s z %(count)s týdne"
+msgstr[3] "%(met)s z %(count)s týdnů"
+
+#: summaries/emails.py:269
+#, python-format
+msgid ""
+"%(name)s: the daily goal met on %(percent)s %% of the days. How about "
+"%(smaller)s instead of %(target)s? A smaller goal you meet counts for more "
+"than a big one you don’t."
+msgstr ""
+"%(name)s: denní cíl splněný jen %(percent)s %% dní. Co zkusit %(smaller)s "
+"místo %(target)s? Menší cíl, který plníš, se počítá víc než velký, který ne."
+
+#: summaries/emails.py:275
+#, python-format
+msgid "%(count)s tally mark"
+msgid_plural "%(count)s tally marks"
+msgstr[0] "%(count)s čárka"
+msgstr[1] "%(count)s čárky"
+msgstr[2] "%(count)s čárky"
+msgstr[3] "%(count)s čárek"
+
+#: summaries/emails.py:279
+#, python-format
+msgid "on %(count)s day with a record. Every record is one tally mark."
+msgid_plural "on %(count)s days with a record. Every record is one tally mark."
+msgstr[0] "za %(count)s den se záznamem. Každý zápis je jedna čárka."
+msgstr[1] "za %(count)s dny se záznamem. Každý zápis je jedna čárka."
+msgstr[2] "za %(count)s dne se záznamem. Každý zápis je jedna čárka."
+msgstr[3] "za %(count)s dní se záznamem. Každý zápis je jedna čárka."
+
+#: summaries/emails.py:291
+msgid "Longest streak"
+msgstr "Nejdelší série"
+
+#: summaries/emails.py:294
+msgid "Best month"
+msgstr "Nejlepší měsíc"
+
+#: summaries/emails.py:294
+#, python-format
+msgid "%(month)s, %(percent)s %% of daily goals"
+msgstr "%(month)s, %(percent)s %% denních cílů"
+
+#: summaries/emails.py:299
+msgid "Most faithful"
+msgstr "Nejvěrnější aktivita"
+
+#: summaries/emails.py:304
+msgid "Heaviest lift"
+msgstr "Nejtěžší zvedání"
+
+#: summaries/stats.py:59
+msgid "new"
+msgstr "nové"
+
+#: summaries/stats.py:73
+#, python-format
+msgid "%(count)s rep"
+msgid_plural "%(count)s reps"
+msgstr[0] "%(count)s opakování"
+msgstr[1] "%(count)s opakování"
+msgstr[2] "%(count)s opakování"
+msgstr[3] "%(count)s opakování"
+
+#: summaries/stats.py:220
+msgid "Mr. Paralympia points"
+msgstr "body Mr. Paralympia"
+
+#: summaries/stats.py:229
+msgid "within the limit"
+msgstr "v limitu"
+
+#: summaries/stats.py:230
+#, python-format
+msgid "over the limit once"
+msgid_plural "over the limit %(count)s×"
+msgstr[0] "jednou přes limit"
+msgstr[1] "%(count)s× přes limit"
+msgstr[2] "%(count)s× přes limit"
+msgstr[3] "%(count)s× přes limit"
+
+#: summaries/stats.py:232
+#, python-format
+msgid "%(met)s/%(total)s day"
+msgid_plural "%(met)s/%(total)s days"
+msgstr[0] "%(met)s/%(total)s den"
+msgstr[1] "%(met)s/%(total)s dny"
+msgstr[2] "%(met)s/%(total)s dne"
+msgstr[3] "%(met)s/%(total)s dní"
+
+#: summaries/stats.py:246
+#, python-format
+msgid "%(met)s/%(total)s week"
+msgid_plural "%(met)s/%(total)s weeks"
+msgstr[0] "%(met)s/%(total)s týden"
+msgstr[1] "%(met)s/%(total)s týdny"
+msgstr[2] "%(met)s/%(total)s týdne"
+msgstr[3] "%(met)s/%(total)s týdnů"
+
+#: summaries/stats.py:247
+#, python-format
+msgid "%(met)s/%(total)s month"
+msgid_plural "%(met)s/%(total)s months"
+msgstr[0] "%(met)s/%(total)s měsíc"
+msgstr[1] "%(met)s/%(total)s měsíce"
+msgstr[2] "%(met)s/%(total)s měsíce"
+msgstr[3] "%(met)s/%(total)s měsíců"
 
 #: templates/account/_google_button.html:4
 msgid "Continue with Google"
@@ -802,19 +1124,42 @@ msgstr "Jazyk"
 msgid "Saved to your account. Browser and system settings are ignored."
 msgstr "Uloží se k účtu. Nastavení prohlížeče a systému se ignoruje."
 
-#: templates/accounts/profile.html:23
+#: templates/accounts/profile.html:24 templates/summaries/unsubscribe.html:3
+msgid "Summary emails"
+msgstr "E-mailová shrnutí"
+
+#: templates/accounts/profile.html:25
+msgid ""
+"How it went, sent to your email. Only when you logged something in that time."
+msgstr ""
+"Jak se ti dařilo, poslané na tvůj e-mail. Přijde jen tehdy, když máš za to "
+"období něco zapsaného."
+
+#: templates/accounts/profile.html:26
+msgid "Monthly, on the first day of a month"
+msgstr "Měsíční, 1. dne v měsíci"
+
+#: templates/accounts/profile.html:27
+msgid "Quarterly, on the first day of January, April, July and October"
+msgstr "Čtvrtletní, 1. ledna, dubna, července a října"
+
+#: templates/accounts/profile.html:28
+msgid "Yearly, on the first of January"
+msgstr "Roční „Rok v čárkách“, 1. ledna"
+
+#: templates/accounts/profile.html:30
 msgid "Only you and the app's admin can see your records."
 msgstr "Tvoje záznamy vidíš jen ty a admin aplikace."
 
-#: templates/accounts/profile.html:24
+#: templates/accounts/profile.html:31
 msgid "Save profile"
 msgstr "Uložit profil"
 
-#: templates/accounts/profile.html:28
+#: templates/accounts/profile.html:35
 msgid "Your data"
 msgstr "Tvoje data"
 
-#: templates/accounts/profile.html:29
+#: templates/accounts/profile.html:36
 msgid ""
 "Everything you have logged, in one Excel file: a row for every day, every "
 "record, your goals and the gym log. Opens in Google Sheets and Numbers too."
@@ -823,7 +1168,7 @@ msgstr ""
 "každý den, všechny záznamy, tvoje cíle i deník z posilovny. Otevřou ho i "
 "Google Tabulky nebo Numbers."
 
-#: templates/accounts/profile.html:30
+#: templates/accounts/profile.html:37
 msgid "Download for Excel (.xlsx)"
 msgstr "Stáhnout pro Excel (.xlsx)"
 
@@ -851,7 +1196,7 @@ msgstr "Odhlásit"
 msgid "If the button doesn't work, copy this link into your browser:"
 msgstr "Kdyby tlačítko nefungovalo, zkopíruj si tenhle odkaz do prohlížeče:"
 
-#: templates/emails/layout.html:40 templates/layouts/app.html:7
+#: templates/emails/layout.html:43 templates/layouts/app.html:7
 #: templates/layouts/entrance.html:6
 msgid "If it isn't tallied, it doesn't count."
 msgstr "Co se nezapíše, to se nepočítá."
@@ -1178,6 +1523,7 @@ msgstr ""
 
 #: templates/habits/activities.html:3 templates/habits/overview.html:21
 #: templates/habits/usage.html:36 templates/layouts/app.html:42
+#: templates/summaries/summary.html:114 templates/summaries/summary.txt:10
 msgid "Activities"
 msgstr "Aktivity"
 
@@ -1495,6 +1841,171 @@ msgstr "Jiný den"
 #: templates/partials/day_nav.html:10
 msgid "Next day"
 msgstr "Další den"
+
+#: templates/summaries/_legend.html:1
+msgid "all daily goals"
+msgstr "všechny denní cíle"
+
+#: templates/summaries/_legend.html:1
+msgid "most"
+msgstr "většina"
+
+#: templates/summaries/_legend.html:1
+msgid "something"
+msgstr "něco"
+
+#: templates/summaries/_legend.html:1
+msgid "nothing logged"
+msgstr "nic nezapsáno"
+
+#: templates/summaries/summary.html:7
+#, python-format
+msgid "Daily goals met: %(percent)s %%"
+msgstr "Denní cíle splněné z %(percent)s %%"
+
+#: templates/summaries/summary.html:13 templates/summaries/summary.txt:6
+#, python-format
+msgid "Daily goals met: %(percent)s %%."
+msgstr "Denní cíle splněné z %(percent)s %%."
+
+#: templates/summaries/summary.html:33
+msgid "Calendar"
+msgstr "Kalendář"
+
+#: templates/summaries/summary.html:44
+msgid "Daily goals met, month by month"
+msgstr "Splněné denní cíle po měsících"
+
+#: templates/summaries/summary.html:63
+msgid "BETTER"
+msgstr "LEPŠÍ"
+
+#: templates/summaries/summary.html:71
+msgid "WORSE"
+msgstr "HORŠÍ"
+
+#: templates/summaries/summary.html:78
+msgid "The first month of the quarter against the last one."
+msgstr "První měsíc čtvrtletí proti poslednímu."
+
+#: templates/summaries/summary.html:82
+msgid "Week by week"
+msgstr "Týden po týdnu"
+
+#: templates/summaries/summary.html:96
+msgid "A bar is a week; dark when its goal was met."
+msgstr "Sloupeček je týden, tmavý znamená splněný cíl."
+
+#: templates/summaries/summary.html:101
+msgid "The whole year, day by day"
+msgstr "Celý rok, den po dni"
+
+#: templates/summaries/summary.html:129 templates/summaries/summary.txt:13
+msgid "Records of the year"
+msgstr "Rekordy roku"
+
+#: templates/summaries/summary.html:142
+msgid "BEST DAY"
+msgstr "NEJLEPŠÍ DEN"
+
+#: templates/summaries/summary.html:149
+msgid "New personal bests:"
+msgstr "Nové osobní rekordy:"
+
+#: templates/summaries/summary.html:158
+msgid "From the first workout to the best:"
+msgstr "Od prvního tréninku k nejlepšímu:"
+
+#: templates/summaries/summary.html:167
+msgid "With weights, the estimated one-rep maximum."
+msgstr "U vah odhad maxima na jedno opakování."
+
+#: templates/summaries/summary.html:179
+msgid "AN IDEA FOR THE NEXT QUARTER"
+msgstr "NÁPAD NA DALŠÍ ČTVRTLETÍ"
+
+#: templates/summaries/summary.html:181
+msgid "Change the goal"
+msgstr "Upravit cíl"
+
+#: templates/summaries/summary.html:186 templates/summaries/summary.txt:26
+msgid "Open the overview"
+msgstr "Otevřít přehled"
+
+#: templates/summaries/summary.html:187
+#, python-format
+msgid ""
+"Change which summaries you get in your <a class=\"link\" href="
+"\"%(profile_url)s\" style=\"%(link)s\">profile</a>, or <a class=\"link\" "
+"href=\"%(unsubscribe_url)s\" style=\"%(link)s\">stop this one with a click</"
+"a>."
+msgstr ""
+"Která shrnutí chodí, nastavíš v <a class=\"link\" href=\"%(profile_url)s\" "
+"style=\"%(link)s\">profilu</a>, tohle zrušíš <a class=\"link\" href="
+"\"%(unsubscribe_url)s\" style=\"%(link)s\">jedním kliknutím</a>."
+
+#: templates/summaries/summary.html:187
+#, python-format
+msgid ""
+"All your records: <a class=\"link\" href=\"%(export_url)s\" style=\"%(link)s"
+"\">download them for Excel</a>."
+msgstr ""
+"Všechny záznamy si <a class=\"link\" href=\"%(export_url)s\" style=\"%(link)s"
+"\">stáhneš do Excelu</a>."
+
+#: templates/summaries/summary.txt:16
+msgid "Best day"
+msgstr "Nejlepší den"
+
+#: templates/summaries/summary.txt:28
+msgid "Change which summaries you get in your profile"
+msgstr "Která shrnutí chodí, nastavíš v profilu"
+
+#: templates/summaries/summary.txt:29
+msgid "Stop this summary"
+msgstr "Zrušit tohle shrnutí"
+
+#: templates/summaries/unsubscribe.html:6
+msgid "No more monthly summaries"
+msgstr "Měsíční shrnutí už nepřijdou"
+
+#: templates/summaries/unsubscribe.html:6
+msgid "No more quarterly summaries"
+msgstr "Čtvrtletní shrnutí už nepřijdou"
+
+#: templates/summaries/unsubscribe.html:6
+msgid "No more yearly summaries"
+msgstr "Roční shrnutí už nepřijdou"
+
+#: templates/summaries/unsubscribe.html:7
+msgid ""
+"Done. You can switch it on again, or change the others, in your profile."
+msgstr "Hotovo. Znovu zapnout, nebo nastavit ta ostatní, jde v profilu."
+
+#: templates/summaries/unsubscribe.html:8
+msgid "Open the profile"
+msgstr "Otevřít profil"
+
+#: templates/summaries/unsubscribe.html:10
+msgid "Stop the monthly summary?"
+msgstr "Zrušit měsíční shrnutí?"
+
+#: templates/summaries/unsubscribe.html:10
+msgid "Stop the quarterly summary?"
+msgstr "Zrušit čtvrtletní shrnutí?"
+
+#: templates/summaries/unsubscribe.html:10
+msgid "Stop the yearly summary?"
+msgstr "Zrušit roční shrnutí?"
+
+#: templates/summaries/unsubscribe.html:11
+msgid ""
+"The other summaries keep coming. You can change them all in your profile."
+msgstr "Ostatní shrnutí chodí dál. Všechna nastavíš v profilu."
+
+#: templates/summaries/unsubscribe.html:12
+msgid "Stop it"
+msgstr "Zrušit"
 
 #~ msgid "Stays on while you play Mr. Paralympia"
 #~ msgstr "Zůstává zapnutá, dokud hraješ Mr. Paralympia"

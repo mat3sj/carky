@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'accounts',
     'habits',
     'gym',
+    'summaries',
 ]
 
 MIDDLEWARE = [

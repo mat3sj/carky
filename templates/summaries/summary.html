@@ -1,0 +1,187 @@
+{% extends "emails/layout.html" %}
+{% load i18n %}
+{% comment %}
+  A month, quarter or year: summaries.emails.context gives everything, already in words. Tables, not flex or grid:
+  email clients (Outlook above all) lay out tables only.
+{% endcomment %}
+{% block preheader %}{% if percent is not None %}{% blocktrans %}Daily goals met: {{ percent }} %{% endblocktrans %}{% if comparison %} ({{ comparison }}){% endif %}{% endif %}{% endblock %}
+{% block eyebrow %}<div style="margin:0 0 8px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:{% if kind == 'year' %}#c2412b{% else %}#007a5a{% endif %};{{ font }}">{{ eyebrow }} · {{ period }}</div>{% endblock %}
+{% block heading %}{{ heading }}{% endblock %}
+{% block content %}
+{% with h2="margin:26px 0 8px;font-size:15px;line-height:1.3;font-weight:900;color:#1d1c1d;" cell="padding:8px 0;border-top:1px solid #e0e5e2;font-size:14px;line-height:1.4;color:#1d1c1d;" %}
+  {% if lead %}<p class="text" style="{{ p }}{{ font }}">{{ lead }}</p>
+  {% elif percent is not None %}<p class="text" style="{{ p }}{{ font }}">{% blocktrans %}Daily goals met: {{ percent }} %.{% endblocktrans %}{% if comparison %} <span style="white-space:nowrap;">{{ comparison }}</span>.{% endif %}</p>{% endif %}
+
+  {% if tiles %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 0;">
+    <tr>
+      {% for tile in tiles %}
+        <td valign="top" width="{% if kind == 'year' %}50{% else %}{% widthratio 100 tiles|length 1 %}{% endif %}%" style="padding:0 {% if not forloop.last %}8px{% else %}0{% endif %} 8px 0;">
+          <div class="tile" style="background:#f6f7f6;border-radius:8px;padding:12px;">
+            <div class="good" style="font-size:22px;line-height:1.2;font-weight:900;color:#00694d;{{ font }}">{{ tile.value }}</div>
+            <div class="text" style="font-size:12.5px;line-height:1.35;font-weight:700;color:#1d1c1d;{{ font }}">{{ tile.label }}</div>
+            {% if tile.note %}<div class="muted" style="font-size:12px;line-height:1.35;color:#5f6662;{{ font }}">{{ tile.note }}</div>{% endif %}
+          </div>
+        </td>
+        {% if forloop.counter == 2 and kind == 'year' and not forloop.last %}</tr><tr>{% endif %}
+      {% endfor %}
+    </tr>
+  </table>
+  {% endif %}
+
+  {% if weeks %}
+  <h2 class="text" style="{{ h2 }}{{ font }}">{% trans "Calendar" %}</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="4" border="0" style="margin:0 -4px;table-layout:fixed;">
+    <tr>{% for name in weekdays %}<td align="center" class="muted" style="font-size:11px;font-weight:700;color:#5f6662;{{ font }}">{{ name }}</td>{% endfor %}</tr>
+    {% for week in weeks %}
+      <tr>{% for day in week %}<td align="center" height="30" style="height:30px;border-radius:5px;font-size:12px;font-weight:700;{% if day %}background:{{ day.color }};color:{{ day.text_color }};{% endif %}{{ font }}">{% if day %}{{ day.day }}{% endif %}</td>{% endfor %}</tr>
+    {% endfor %}
+  </table>
+  {% include "summaries/_legend.html" %}
+  {% endif %}
+
+  {% if kind == 'quarter' %}
+  <h2 class="text" style="{{ h2 }}{{ font }}">{% trans "Daily goals met, month by month" %}</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;">
+    <tr>
+      {% for month in months %}
+        <td valign="bottom" align="center" height="130" style="height:130px;padding:0 12px;border-bottom:1px solid #e0e5e2;">
+          <div class="text" style="font-size:15px;font-weight:900;color:#1d1c1d;padding-bottom:6px;{{ font }}">{{ month.percent }}</div>
+          <div style="height:{{ month.height }}px;background:{{ month.color }};border-radius:6px 6px 0 0;font-size:0;line-height:0;">&nbsp;</div>
+        </td>
+      {% endfor %}
+    </tr>
+    <tr>{% for month in months %}<td align="center" class="muted" style="padding-top:6px;font-size:13px;color:#5f6662;{{ font }}">{{ month.label }}</td>{% endfor %}</tr>
+  </table>
+
+  {% if changes.better or changes.worse %}
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:18px;table-layout:fixed;">
+    <tr>
+      {% if changes.better %}
+      <td valign="top" style="padding-right:6px;">
+        <div style="background:#e1f3ea;border-radius:8px;padding:12px 14px;">
+          <div style="font-size:12px;font-weight:900;letter-spacing:.06em;color:#00694d;padding-bottom:4px;{{ font }}">▲ {% trans "BETTER" %}</div>
+          {% for item in changes.better %}<div style="font-size:14px;line-height:1.5;color:#1d1c1d;{{ font }}"><b>{{ item.activity.name }}</b> {{ item.before }} → {{ item.after }}</div>{% endfor %}
+        </div>
+      </td>
+      {% endif %}
+      {% if changes.worse %}
+      <td valign="top" style="padding-left:6px;">
+        <div style="background:#fde7ee;border-radius:8px;padding:12px 14px;">
+          <div style="font-size:12px;font-weight:900;letter-spacing:.06em;color:#b0123f;padding-bottom:4px;{{ font }}">▼ {% trans "WORSE" %}</div>
+          {% for item in changes.worse %}<div style="font-size:14px;line-height:1.5;color:#1d1c1d;{{ font }}"><b>{{ item.activity.name }}</b> {{ item.before }} → {{ item.after }}</div>{% endfor %}
+        </div>
+      </td>
+      {% endif %}
+    </tr>
+  </table>
+  <p class="muted" style="{{ small }}margin-top:6px;{{ font }}">{% trans "The first month of the quarter against the last one." %}</p>
+  {% endif %}
+
+  {% if week_rows %}
+  <h2 class="text" style="{{ h2 }}{{ font }}">{% trans "Week by week" %}</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    {% for row in week_rows %}
+      <tr>
+        <td width="92" class="text" style="{{ cell }}font-weight:700;{{ font }}">{{ row.name }}</td>
+        <td style="{{ cell }}">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;"><tr>
+            {% for bar in row.bars %}<td valign="bottom" height="32" style="height:32px;padding:0 1px;"><div style="height:{{ bar.height }}px;background:{{ bar.color }};border-radius:2px;font-size:0;line-height:0;">&nbsp;</div></td>{% endfor %}
+          </tr></table>
+        </td>
+        <td width="82" align="right" class="muted" style="{{ cell }}font-size:12.5px;color:#5f6662;{{ font }}">{{ row.note }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  <p class="muted" style="{{ small }}margin-top:6px;{{ font }}">{% trans "A bar is a week; dark when its goal was met." %}</p>
+  {% endif %}
+  {% endif %}
+
+  {% if kind == 'year' %}
+  <h2 class="text" style="{{ h2 }}{{ font }}">{% trans "The whole year, day by day" %}</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="1" border="0" style="table-layout:fixed;">
+    {% for month in months %}
+      <tr>
+        <td width="26" class="muted" style="font-size:10px;font-weight:700;color:#5f6662;{{ font }}">{{ month.label }}</td>
+        {% for color in month.colors %}<td height="10" style="height:10px;border-radius:2px;font-size:0;line-height:0;{% if color %}background:{{ color }};{% endif %}">&nbsp;</td>{% endfor %}
+      </tr>
+    {% endfor %}
+  </table>
+  {% include "summaries/_legend.html" %}
+  {% endif %}
+
+  {% if rows %}
+  <h2 class="text" style="{{ h2 }}{{ font }}">{% trans "Activities" %}</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    {% for row in rows %}
+      <tr>
+        <td class="text" style="{{ cell }}font-weight:700;{{ font }}">{{ row.activity.name }}</td>
+        <td align="right" class="text" style="{{ cell }}{{ font }}">{{ row.total }}{% if row.average %}<div class="muted" style="font-size:11.5px;color:#5f6662;">⌀ {{ row.average }}</div>{% endif %}</td>
+        <td align="right" class="{% if row.trend_kind == 'better' %}good{% elif row.trend_kind == 'worse' %}bad{% else %}muted{% endif %}" style="{{ cell }}font-size:12.5px;font-weight:700;color:{% if row.trend_kind == 'better' %}#00694d{% elif row.trend_kind == 'worse' %}#c8164f{% else %}#5f6662{% endif %};white-space:nowrap;padding-left:8px;{{ font }}">{{ row.trend }}</td>
+        <td align="right" class="muted" style="{{ cell }}font-size:12.5px;color:#5f6662;padding-left:8px;{{ font }}">{{ row.goal }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  <p class="muted" style="{{ small }}margin-top:6px;{{ font }}">{{ trend_hint }}</p>
+  {% endif %}
+
+  {% if facts %}
+  <h2 class="text" style="{{ h2 }}{{ font }}">{% trans "Records of the year" %}</h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    {% for label, value in facts %}
+      <tr>
+        <td width="140" class="muted" style="{{ cell }}color:#5f6662;{{ font }}">{{ label }}</td>
+        <td class="text" style="{{ cell }}font-weight:700;{{ font }}">{{ value }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  {% if best_day %}
+  <div class="tile" style="margin-top:20px;background:#f6f7f6;border-radius:8px;padding:12px 16px;">
+    <div class="muted" style="font-size:12px;font-weight:900;letter-spacing:.06em;color:#5f6662;{{ font }}">{% trans "BEST DAY" %}</div>
+    <div class="text" style="font-size:14.5px;line-height:1.5;color:#1d1c1d;{{ font }}"><b>{{ best_day.date }}</b>: {{ best_day.goals }}</div>
+  </div>
+  {% endif %}
+
+  {% if gym and kind != 'year' %}
+  <h2 class="text" style="{{ h2 }}{{ font }}">{% trans "Gym" %}</h2>
+  <p class="text" style="{{ p }}margin-bottom:6px;{{ font }}">{{ gym.workouts }}{% if gym.lifted %}, {{ gym.lifted }}{% endif %}.{% if gym.records %} {% trans "New personal bests:" %}{% endif %}</p>
+  {% if gym.records %}
+  <ul class="text" style="margin:0;padding-left:20px;font-size:14px;line-height:1.6;color:#1d1c1d;{{ font }}">
+    {% for record in gym.records %}<li><b>{{ record.exercise }}</b> {{ record.set }}{% if record.measure != record.set %} <span class="muted" style="color:#5f6662;">({{ record.measure }})</span>{% endif %}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% endif %}
+
+  {% if lifts %}
+  <p class="text" style="{{ p }}margin:14px 0 4px;{{ font }}">{% trans "From the first workout to the best:" %}</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    {% for lift in lifts %}
+      <tr>
+        <td class="text" style="{{ cell }}{{ font }}">{{ lift.exercise.name }}</td>
+        <td align="right" class="text" style="{{ cell }}font-weight:700;{{ font }}">{{ lift.first }} → {{ lift.best }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+  <p class="muted" style="{{ small }}margin-top:6px;{{ font }}">{% trans "With weights, the estimated one-rep maximum." %}</p>
+  {% endif %}
+
+  {% if paralympia %}
+  <div style="margin-top:20px;border:1px solid #e6d3e6;background:#faf3fa;border-radius:8px;padding:12px 16px;">
+    <div style="font-size:12px;font-weight:900;letter-spacing:.06em;color:#8a3a8b;{{ font }}">MR. PARALYMPIA</div>
+    <div style="font-size:14.5px;line-height:1.5;color:#1d1c1d;{{ font }}">{{ paralympia }}</div>
+  </div>
+  {% endif %}
+
+  {% if suggestion %}
+  <div style="margin-top:20px;background:#fdf1d6;border-radius:8px;padding:12px 16px;">
+    <div style="font-size:12px;font-weight:900;letter-spacing:.06em;color:#7a5200;{{ font }}">{% trans "AN IDEA FOR THE NEXT QUARTER" %}</div>
+    <div style="font-size:14.5px;line-height:1.5;color:#1d1c1d;{{ font }}">{{ suggestion }}</div>
+    <a href="{{ suggestion_url }}" style="{{ link }}font-size:14px;font-weight:700;{{ font }}">{% trans "Change the goal" %}</a>
+  </div>
+  {% endif %}
+{% endwith %}
+{% endblock %}
+{% block action %}{% trans "Open the overview" as label %}{% with url=overview_url %}{% include "summaries/_button.html" %}{% endwith %}{% endblock %}
+{% block note %}<p class="muted line" style="{{ note }}{{ font }}">{{ schedule }} {% blocktrans %}Change which summaries you get in your <a class="link" href="{{ profile_url }}" style="{{ link }}">profile</a>, or <a class="link" href="{{ unsubscribe_url }}" style="{{ link }}">stop this one with a click</a>.{% endblocktrans %}{% if kind == 'year' %} {% blocktrans %}All your records: <a class="link" href="{{ export_url }}" style="{{ link }}">download them for Excel</a>.{% endblocktrans %}{% endif %}</p>{% endblock %}

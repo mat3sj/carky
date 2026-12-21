@@ -1,0 +1,29 @@
+{% extends "emails/layout.txt" %}
+{% load i18n %}
+{% block heading %}{{ eyebrow }} · {{ period }}
+{{ heading }}{% endblock %}
+{% block content %}{% if lead %}{{ lead }}
+{% endif %}{% if percent is not None %}{% blocktrans %}Daily goals met: {{ percent }} %.{% endblocktrans %}{% if comparison %} {{ comparison }}.{% endif %}
+{% endif %}{% for tile in tiles %}
+- {{ tile.value }} {{ tile.label }}{% if tile.note %} ({{ tile.note }}){% endif %}{% endfor %}
+{% if rows %}
+{% trans "Activities" %}:{% for row in rows %}
+- {{ row.activity.name }}: {{ row.total }}, {{ row.trend }}, {{ row.goal }}{% endfor %}
+{% endif %}{% if facts %}
+{% trans "Records of the year" %}:{% for label, value in facts %}
+- {{ label }}: {{ value }}{% endfor %}
+{% endif %}{% if best_day %}
+{% trans "Best day" %}: {{ best_day.date }}, {{ best_day.goals }}
+{% endif %}{% if gym %}
+{% trans "Gym" %}: {{ gym.workouts }}{% if gym.lifted %}, {{ gym.lifted }}{% endif %}{% for record in gym.records %}
+- {{ record.exercise }} {{ record.set }}{% endfor %}
+{% endif %}{% if paralympia %}
+Mr. Paralympia: {{ paralympia }}
+{% endif %}{% if suggestion %}
+{{ suggestion }}
+{{ suggestion_url }}
+{% endif %}{% endblock %}
+{% block action %}{% trans "Open the overview" %}: {{ overview_url }}{% endblock %}
+{% block note %}{{ schedule }}
+{% trans "Change which summaries you get in your profile" %}: {{ profile_url }}
+{% trans "Stop this summary" %}: {{ unsubscribe_url }}{% endblock %}

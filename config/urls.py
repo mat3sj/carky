@@ -15,4 +15,5 @@ urlpatterns = [
     path('', include('accounts.urls')),
     path('', include('habits.urls')),
     path('', include('gym.urls')),
+    path('', include('summaries.urls')),
 ]

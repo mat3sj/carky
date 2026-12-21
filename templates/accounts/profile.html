@@ -20,6 +20,13 @@
     <label for="{{ form.language.id_for_label }}">{% trans "Language" %}</label>{{ form.language }}
     <span class="hint">{% trans "Saved to your account. Browser and system settings are ignored." %}</span>
   </div>
+  <fieldset class="field summaries">
+    <legend>{% trans "Summary emails" %}</legend>
+    <span class="hint">{% trans "How it went, sent to your email. Only when you logged something in that time." %}</span>
+    <label class="checkbox">{{ form.gets_monthly_summary }} {% trans "Monthly, on the first day of a month" %}</label>
+    <label class="checkbox">{{ form.gets_quarterly_summary }} {% trans "Quarterly, on the first day of January, April, July and October" %}</label>
+    <label class="checkbox">{{ form.gets_yearly_summary }} {% trans "Yearly, on the first of January" %}</label>
+  </fieldset>
   <p class="hint">{% trans "Only you and the app's admin can see your records." %}</p>
   <div><button class="btn primary" type="submit">{% trans "Save profile" %}</button></div>
 </form>
