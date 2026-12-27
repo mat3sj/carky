@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 PULL = 'pull'
 PUSH = 'push'
 # Mr. Paralympia's units as Čárky shows them; repetitions have none.
-PARALYMPIA_UNIT_2_UNIT = {'km': 'km', 's': 's'}
+PARALYMPIA_UNIT_2_UNIT = {'km': 'km', 'm': 'm', 's': 's', 'min': 'min'}
 
 
 def call_api(method, query='', payload=None):

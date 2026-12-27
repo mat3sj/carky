@@ -131,7 +131,7 @@ class Activity(NamedInTwoLanguages, models.Model):
 
     @property
     def decimal_places(self):
-        """Mr. Paralympia takes whole repetitions and seconds, and kilometres to one decimal place."""
+        """Mr. Paralympia takes whole repetitions, metres, seconds and minutes, and kilometres to one decimal place."""
         if self.paralympia_key:
             return 1 if self.unit == 'km' else 0
         return 2
