@@ -526,6 +526,34 @@ class SyncTests(TestCase):
         self.assertFalse(Challenge.objects.exists())
         self.assertFalse(Activity.objects.filter(paralympia_points__isnull=False).exists())
 
+    def test_syncs_stretching_cycling_and_swimming_both_ways(self):
+        cases = [
+            # (name, key, unit, points, decimal places, pulled, logged here, pushed)
+            ('Protahování', 'stretching', 'min', '1', 0, '20', 15, '15.00'),
+            ('Kolo', 'cycling', 'km', '5', 1, '12.5', Decimal('7.5'), '7.50'),
+            ('Plavání', 'swimming', 'm', '0.1', 0, '1000', 750, '750.00'),
+        ]
+        yesterday = TODAY - ONE_DAY
+        expected_posts, expected_values = [], {}
+        for name, key, unit, points, _places, pulled, logged, pushed in cases:
+            activity = Activity.objects.get(name_cs=name)
+            self.assertEqual((activity.paralympia_key, activity.is_yes_no), (key, False))
+            self.state['challenge']['exercises'].append({'key': key, 'unit': unit, 'points_per_unit': points})
+            self.state['entries'].append(self.entry(activity, yesterday, pulled))
+            record(self.anna, activity, TODAY, logged)
+            expected_posts.append(self.entry(activity, TODAY, pushed))
+            expected_values[key, TODAY] = (logged, logged)
+            expected_values[key, yesterday] = (Decimal(pulled), Decimal(pulled))
+
+        self.sync()
+
+        for name, _key, unit, points, places, *_rest in cases:
+            activity = Activity.objects.get(name_cs=name)
+            rules = (activity.paralympia_points, activity.unit, activity.decimal_places)
+            self.assertEqual(rules, (Decimal(points), unit, places))
+        self.assertCountEqual(self.posted, expected_posts)
+        self.assertEqual(self.values(), expected_values)
+
     def test_players_get_the_challenge_exercises_switched_on(self):
         squats = Activity.objects.get(paralympia_key='squats')
         self.anna.tracked_activities.clear()

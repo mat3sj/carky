@@ -65,7 +65,7 @@ víc než minule, ne denní součet.
 
 Worker `sync` (`python manage.py sync_paralympia --forever`) se každou minutu ptá API Mr. Paralympia
 (`/api/sync/`) a páruje uživatele podle e-mailu. Synchronizují se aktivity s vyplněným `paralympia_key`
-(kliky, dřepy, sedy-lehy, shyby, běh) a jen u hráčů, kteří mají ve výzvě zaplaceno.
+(kliky, dřepy, běh, plavání, protahování a další) a jen u hráčů, kteří mají ve výzvě zaplaceno.
 
 - U každé buňky (uživatel, cvik, den) si Čárky pamatují hodnotu, na které se obě aplikace shodly naposledy
   (`Record.synced_value`). Změna na jedné straně se propíše na druhou, když se změnily obě, vyhrává Mr. Paralympia.
@@ -80,7 +80,8 @@ Hráč Mr. Paralympia zapisuje jeho cviky podle jeho pravidel, ve dnech výzvy (
 - Místo vlastních cílů těch cviků platí jeden denní cíl: minimum bodů z Mr. Paralympia. Body za kus nebo
   za km, jednotky, start, konec a zamykání dnů posílá API, synchronizace je ukládá do `habits.Challenge`
   a `Activity.paralympia_points`.
-- Opakování se zapisují celá, kilometry na jedno desetinné místo (u cviků s `paralympia_key` pro všechny).
+- Opakování, metry, sekundy a minuty se zapisují celé, kilometry na jedno desetinné místo (u cviků
+  s `paralympia_key` pro všechny).
 - Den, který Mr. Paralympia zamkl, jde v Čárkách u jeho cviků jen číst.
 - Jeho cviky má hráč zapnuté všechny, protože se mu body sčítají ze všech. Synchronizace mu je zapne, jakmile
   se do výzvy přidá, a taky každý cvik, který výzva přidá později. Po konci výzvy zůstanou zapnuté, vypne si je sám.
