@@ -53,12 +53,15 @@ class DayForm(forms.Form):
         for activity in self.activities:
             value = Decimal(self.cleaned_data[field_name(activity)] or 0)
             record = self.activity_id_2_record.get(activity.id)
-            if record is None:
-                if value:
-                    Record.objects.create(user=self.user, activity=activity, date=self.date, value=value)
-            elif record.value != value:
-                record.value = value
-                record.save(update_fields=['value', 'updated_at'])
+            if value != (record.value if record else 0):
+                # Another request may have added the record since this form read the day: the page sends a beacon when
+                # it is left, even with an autosave on the way, and the sync writes records too.
+                Record.objects.update_or_create(
+                    user=self.user,
+                    activity=activity,
+                    date=self.date,
+                    defaults={'value': value},
+                )
 
 
 class GoalForm(forms.Form):
