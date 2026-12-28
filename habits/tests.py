@@ -139,6 +139,21 @@ class FormsTests(TestCase):
         form.save()
         return sorted(Record.objects.values_list('value', flat=True))
 
+    def test_two_saves_of_a_day_at_once(self):
+        """The autosave and the beacon of a page being left can both find the day without a record."""
+        first, second = [
+            DayForm(
+                {f'activity-{self.pushups.id}': value},
+                user=self.user, activities=[self.pushups, self.dishes], date=TODAY,
+            )
+            for value in ['20', '25']
+        ]
+        for form in [first, second]:
+            self.assertTrue(form.is_valid(), form.errors)
+            form.save()
+
+        self.assertEqual(Record.objects.get().value, 25)
+
     def test_day_form_writes_only_changes_and_keeps_zeros(self):
         self.assertEqual(self.save_day({}), [])
         self.assertEqual(self.save_day({self.pushups: '12', self.dishes: 'on'}), [1, 12])
